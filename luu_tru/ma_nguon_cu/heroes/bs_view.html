@@ -1,0 +1,25 @@
+<!doctype html><meta charset=utf-8><body style="margin:0;background:#1a1d24">
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script>
+<canvas id=c width=1024 height=1024></canvas>
+<script src="../batson/loader.js"></script>
+<script src="../heroes2/bs_pauld.js"></script>
+<script type=module>
+import * as THREE from 'three';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+const R=new THREE.WebGLRenderer({canvas:document.getElementById('c'),antialias:true,preserveDrawingBuffer:true});R.setSize(1024,1024,false);R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=1.0;
+const S=new THREE.Scene();S.background=new THREE.Color(0x1c1f27);
+const pm=new THREE.PMREMGenerator(R);S.environment=pm.fromScene(new RoomEnvironment(),.04).texture;
+const d=new THREE.DirectionalLight(0xffeedd,2.2);d.position.set(3,6,5);S.add(d);const d2=new THREE.DirectionalLight(0xaabbff,1.6);d2.position.set(-4,4,-5);S.add(d2);
+const g=new THREE.Mesh(new THREE.CircleGeometry(3,40).rotateX(-Math.PI/2),new THREE.MeshStandardMaterial({color:0x2a2d36,roughness:.9}));S.add(g);
+const buf=new Uint8Array(await (await fetch('../batson/Bat_Son_3D.glb')).arrayBuffer());
+const T={Bone:THREE.Bone,Object3D:THREE.Object3D,Group:THREE.Group,Skeleton:THREE.Skeleton,SkinnedMesh:THREE.SkinnedMesh,BufferGeometry:THREE.BufferGeometry,BufferAttribute:THREE.BufferAttribute,Matrix4:THREE.Matrix4,MeshStandardMaterial:THREE.MeshStandardMaterial,Texture:THREE.Texture,Color:THREE.Color};
+const m=await bsBuild(T,buf,null);S.add(m.root);
+const use=new URLSearchParams(location.search).get('pauld')!=='0';
+if(use){const D=await (await fetch('./out/bs_pauld.json')).json();bsPauldAttach(m,D,{Mesh:THREE.Mesh,Group:THREE.Group,BufferGeometry:THREE.BufferGeometry,BufferAttribute:THREE.BufferAttribute,Quaternion:THREE.Quaternion,Vector3:THREE.Vector3})}
+const cam=new THREE.PerspectiveCamera(30,1,.1,100);
+const pose=new Float32Array(m.nb*10);
+window.shot=(az,el,dist,ty,tx=0)=>{const a=az*Math.PI/180,e=el*Math.PI/180;cam.position.set(tx+Math.sin(a)*Math.cos(e)*dist,ty+Math.sin(e)*dist,Math.cos(a)*Math.cos(e)*dist);cam.lookAt(tx,ty,0);R.render(S,cam)};
+window.setPose=(clip,t)=>{bsSample(m.clips[clip],t,pose,false);bsApply(m,pose);m.root.updateMatrixWorld(true);return Object.keys(m.clips).join(',')};
+window.setPose('02_Chem_Ngang',0);
+window.ready=true;
+</script>

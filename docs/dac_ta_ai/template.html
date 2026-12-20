@@ -1,0 +1,30 @@
+<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Elysion-9 • Hồ sơ 339</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1160px;background:#081422;color:#e5eff7;font:16px/1.58 system-ui;padding:4vw}h1,h2,h3{line-height:1.18}h1{font-size:clamp(30px,5vw,55px);margin:12px 0}small,b,summary{color:#66e2cf}strong{color:#ffce8f}select,button,input,details,article,aside{background:#102438;color:inherit;border:1px solid #32506b;padding:12px;border-radius:10px;max-width:100%;font:inherit}button,select,summary{cursor:pointer}details,article,aside{margin:14px 0}button:hover{background:#254664}aside{border-left:4px solid #eeb671}img{width:100%;max-width:730px;display:block;margin:auto}pre{white-space:pre-wrap;font:inherit}table{border-collapse:collapse;width:100%;font-size:15px}td,th{padding:8px;text-align:left;border-bottom:1px solid #314b60}th{color:#83d5fc}section{overflow-x:auto}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:12px}.controls{display:flex;flex-wrap:wrap;gap:6px} #idx{width:85px}footer{color:#a0bbcd;margin-top:30px}@media print{body,article,aside,details{color:black;background:white}b,small,strong,th{color:#24445a}.controls,button{display:none}article,tr{break-inside:avoid}}
+</style>
+<small>ELYSION–9　 /　 PHÒNG THỬ CHIẾN THUẬT　 /　 03</small><h1>Hồ sơ 339 tình huống</h1>
+<p>Chỉ huy đọc giao tranh đợt N rồi định quân số đợt N+1 trước khi ra sân. Khi đã khóa đội hình, chỉ được đổi lệnh.</p>
+<details><summary>01　Sơ đồ vận hành gốc</summary><img alt="Vòng lặp điều quân" src="data:image/webp;base64,@@IMAGE@@"></details>
+<details><summary>02　Cơ chế chung, công thức và hướng dẫn dành cho Claude</summary><pre>@@RULES@@</pre></details>
+<details><summary>03　Tám tư duy tác chiến và 28 cặp phối hợp</summary><div id=doctrine></div></details>
+<h2>04　Tra cứu kết quả</h2>
+<p>336 ca cặp + 3 ca biên. Hai ca 337 và 338 của V2 đã hết hiệu lực. Chọn bản lưu để xem đúng kết quả cũ. Bộ 48 ca đơn được tách riêng.</p>
+<div class=controls><select id=mode><option value=cases>V3 • 339 ca áp dụng</option><option value=classic>V2 • 339 ca gốc đã chạy lại</option><option value=singles>V3 • 48 ca một chủ</option></select><button id=prev>←</button><input aria-label="Số ca" id=idx min=1 max=339 type=number value=1><button id=next>→</button><button onclick="print()">In ca này</button></div>
+<p><select id=pick aria-label="Chọn ca"></select></p><div id=result></div>
+<footer>PASS là kết quả kiểm tra logic bằng Node.js. Lệnh và phối hợp được mô tả để triển khai, chưa mô phỏng trận chiến trong game.</footer>
+<script>
+const db=@@DATA@@;
+const $=k=>document.getElementById(k),{labels,M,T,N,pairs}=db.rules;
+const tab=(h,r)=>'<section><table><tr>'+h.map(x=>'<th>'+x+'</th>').join('')+'</tr>'+r.map(a=>'<tr>'+a.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</table></section>';
+$('doctrine').innerHTML=M.map(([n,r,h,o,f,g],i)=>'<details><summary>'+n+' • '+r+' ô • '+T[i][0]+'</summary><p>'+T[i].slice(1).join('</p><p>')+'</p><b>'+h+'</b><p>'+o+'</p><p>'+f+'</p><strong>Đối sách</strong> '+g+'</details>').join('')+pairs.map(([a,b,p])=>'<p><b>'+M[a][0]+' × '+M[b][0]+'</b>　'+p+'</p>').join('');
+function card(s){return '<article><small>'+s.id+'</small><h2>'+s.name+'</h2><strong>'+(s.threat||'Giữ tỷ lệ gốc')+'</strong><ol>'+s.priority.map(p=>'<li>'+p+'</li>').join('')+'</ol><b>Đổi lệnh</b>　'+s.change+'</article>'}
+function show(n){
+let m=$('mode').value,list=db[m];n=Math.max(1,Math.min(list.length,Math.trunc(n)||1));$('idx').value=n;$('pick').value=n;let a=list[n-1],x=a.x||a.input,y=a.y;
+let obs=tab(['Dữ liệu',m==='classic'?'Mẫu gốc':'Mẫu A','Mẫu B'],labels.map((v,k)=>[v,x[k],y?.[k]??'—']));
+if(m==='classic'){$('result').innerHTML='<aside><strong>'+a.id+'　/　PASS　/　Đã ngừng áp dụng</strong><p>'+a.primary+' × '+(a.partner||'—')+'</p>Điểm cũ '+(a.pool??'—')+' · Quân dự bị mỗi loài '+(a.stockPerSpecies??'—')+'</aside>'+obs+'<article>'+a.actual+'</article>';return}
+let j=a.other;
+$('result').innerHTML='<small>'+a.code+'　/　PASS　/　'+a.source+'</small><h2>'+a.desc+'</h2>'+obs+'<h3>Điểm trước và sau khi cộng ưu tiên</h3>'+tab(['Nguy cơ','Gốc',a.main.name,j?.name||'—'],N.map((v,k)=>[v,a.points[k],a.main.scores[k]<0?'—':a.main.scores[k],j&&j.scores[k]>=0?j.scores[k]:'—']))+'<p>—　Chưa đủ 60 điểm gốc hoặc không có đồng minh.</p><h3>Khóa đội hình • '+a.count+' suất</h3>'+tab(['Loài','Gốc','Mới','Chênh',a.main.name,j?.name||'—'],a.roles.filter(r=>!r.scheduledSeparately).map(r=>[r.species,r.base,'<b>'+r.new+'</b>',(r.diff>0?'+':'')+r.diff,r.mainCount,r.allyCount]))+'<p>Cự Thạch và Chúa Tinh Thạch xuất hiện theo lịch riêng. Bảng chủ quản dùng quy ước phân bổ đề xuất.</p><div class=grid>'+card(a.main)+(j?card(j):'')+'</div>'+(j?'<aside><strong>Phối hợp khi đủ điều kiện</strong><p>'+a.coop+'</p></aside>':'')+'<h3>Nhiệm vụ mặc định</h3><p>Chỉ giao nếu có quân. Lệnh cụ thể ở trên được ưu tiên. Những mô tả này không phải kết quả diễn biến chiến đấu.</p>'+tab(['Loài',a.main.name,j?.name||'—'],a.roles.map(r=>[r.species,r.main,r.ally||'—']));
+}
+function reset(){let rows=db[$('mode').value];$('idx').max=rows.length;$('pick').innerHTML=rows.map((r,k)=>'<option value="'+(k+1)+'">'+(r.code||r.id)+'　'+(r.main?.name||r.primary)+' × '+(r.other?.name||r.partner||'—')+'　'+(r.desc|| (k<336?N[k%6]:['Hết điểm','Đủ dự bị','Tín hiệu yếu'][k-336]))+'</option>').join('');show(+$('idx').value)}
+$('mode').onchange=reset;$('idx').onchange=()=>show(+$('idx').value);$('pick').onchange=()=>show(+$('pick').value);$('prev').onclick=()=>show(+$('idx').value-1);$('next').onclick=()=>show(+$('idx').value+1);reset()
+</script></html>

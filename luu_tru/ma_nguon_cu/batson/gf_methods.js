@@ -1,0 +1,28 @@
+bsEnsure(){if(this.bsM===void 0){let m=BSA||null;this.bsM=m;if(m){this.bsS={pose:new Float32Array(m.nb*10),loco:new Float32Array(m.nb*10),run:new Float32Array(m.nb*10),tmp:new Float32Array(m.nb*10),runT:0,runW:0,had:!1,v:new nt,v2:new nt,breath:0,sv:0,lastPose:new Float32Array(m.nb*10)};m.root.visible=!1;m.root.rotation.order="YXZ";this.scene.add(m.root)}}return this.bsM}
+bsBone(n){let m=this.bsM;return m.bones[m.boneIndex[n]]}
+bsWorld(local,M,S,yaw){let sn=Math.sin(yaw),cs=Math.cos(yaw);return[M.x+S*(local[0]*cs+local[2]*sn),local[1]*S,M.z+S*(-local[0]*sn+local[2]*cs)]}
+bsDraw(M,g,dt,terr){let m=this.bsEnsure();if(!m)return;let b=M.bs;if(!b)return;let S=this.bsS,root=m.root,ground=terr.at(M.x,M.z),yy=ground+py(this,M,dt);this.bsShow=!0;
+let P=(M.state==="board"?Ri(wr-.25-(this.boarding.get(M)||0),.06,1):1)*(M.born!==void 0?Ri((g.time-M.born)/.35,.3,1):1),sc=BS_S*P;
+let pose=S.pose,nb=m.nb;
+/* tư thế đi/đứng: hòa giữa đứng yên và chạy tại chỗ, nhịp chân theo tốc độ thật để không trượt chân */
+S.sv+=((b.vm||0)-S.sv)*Math.min(1,dt*8);let moving=S.sv>2&&!b.clip;S.runW+=((moving?1:0)-S.runW)*Math.min(1,dt*8);
+if(S.runW>.005){S.runT+=dt*Math.max(S.sv,2)/(BS_RUN_V*BS_S)*60;bsSampleRun(m.clips["10_Huc_Tai_Cho"],S.runT,S.run,S.tmp);bsMix(S.loco,m.stand,S.run,S.runW,nb)}else S.loco.set(m.stand);
+if(b.clip){let clip=m.clips[b.clip];bsSample(clip,Math.min(b.t,clip.dur),pose,!1);let u=Math.min(1,b.t/.14);u=u*u*(3-2*u);u<1&&bsMix(pose,S.loco,pose,u,nb)}else pose.set(S.loco);
+S.lastPose.set(pose);bsApply(m,pose);root.visible=!0;root.position.set(M.x,yy,M.z);root.rotation.set(0,M.yaw,0);root.scale.setScalar(sc);root.updateMatrixWorld(!0);
+M.hit>0&&ft()<dt*8&&this.sparks(M.x,yy+BS_S*1.6,M.z,3,12,[4,1.4,.8],.7,.3);
+/* hiệu ứng theo chiêu */
+let i=b.i,sk=b.clip?BSD.skills[i-1]:null,f=b.f;
+if(sk){for(let k=0;k<sk.hits.length;k++){let h=sk.hits[k];if(f<h.w[0]||f>h.w[1])continue;let tr=h.tr[f-h.w[0]],A=this.bsWorld([tr[0],tr[1],tr[2]],M,BS_S,b.yawLock),B=this.bsWorld([tr[3],tr[4],tr[5]],M,BS_S,b.yawLock),col=i===13?[.5,1.9,3.8]:i===12&&k===0?[3.6,2.6,1]:i===1||i===10?[3.2,1.5,.5]:[.45,1.6,3.2];for(let q=0;q<4;q++){let u=(q+ft())/4;this.light.emit({x:A[0]+(B[0]-A[0])*u,y:ground+A[1]+(B[1]-A[1])*u,z:A[2]+(B[2]-A[2])*u,s0:BS_S*(h.r>.15?.34:.22),s1:.4,life:.2+ft()*.12,r:col[0],gc:col[1],b:col[2]})}
+ if((i===7||i===13&&k>0)&&ft()<dt*30)this.light.emit({x:B[0],y:ground+1.2,z:B[2],s0:BS_S*.5,s1:.5,life:.3,r:.3,gc:1.2,b:2.6})}
+ if(i===13){let rp=this.bsBone("03_Reactor").getWorldPosition(S.v),t=Math.min(1,b.t/1.2),ramp=f>=117?Math.max(0,1-(f-138)/12):1;ft()<dt*40&&this.light.emit({x:rp.x,y:rp.y,z:rp.z,s0:BS_S*(.5+t*.9),s1:BS_S*.2,life:.16,r:.4*ramp,gc:1.6*ramp,b:3.4*ramp});if(f>=81&&f<=138&&ft()<dt*26){let a=ft()*Ns;this.light.emit({x:M.x+Math.sin(a)*BS_S*2.5,y:ground+1+ft()*BS_S*2.4,z:M.z+Math.cos(a)*BS_S*2.5,s0:BS_S*.3,s1:.3,life:.25,r:.3,gc:1.3,b:3})}}
+ if(i===1||i===10){let t=Math.min(1,Math.max(0,(f-60)/30)),sp=this.bsBone("05_Shoulder.R").getWorldPosition(S.v2);this.light.emit({x:sp.x,y:sp.y,z:sp.z,s0:BS_S*.7,s1:BS_S*.3,life:.06,r:1.4+t*2.4,gc:.5+t*2.2,b:.1+t*2.4});if(f<92&&ft()<dt*14)this.puff(M.x-Math.sin(M.yaw)*4,ground+1.5,M.z-Math.cos(M.yaw)*4,3,9,.8,.42,.5,(ft()-.5)*8,3,(ft()-.5)*8)}
+ if(i===12&&f>=36&&f<=50){let gp=this.bsBone("08_Gauntlet.R").getWorldPosition(S.v2);this.light.emit({x:gp.x,y:gp.y,z:gp.z,s0:BS_S*.8,s1:BS_S*.4,life:.07,r:3.4,gc:2.6,b:1})}
+ if(i===9&&f>=30&&f<=40){let gp=this.bsBone("11_Boot.R").getWorldPosition(S.v2);this.light.emit({x:gp.x,y:gp.y,z:gp.z,s0:BS_S*.6,s1:BS_S*.3,life:.07,r:2.4,gc:2,b:1.4})}}
+else if(S.runW>.5&&ft()<dt*7)this.puff(M.x+(ft()-.5)*6,ground+1.2,M.z+(ft()-.5)*6,2.5,7,.8,.4,.45,(ft()-.5)*5,2,(ft()-.5)*5);
+S.had=!0}
+bsEnd(dt,terr){let m=this.bsM;if(!m)return;this.bsDeath?this.bsDeathDraw(dt,terr):m.root.visible=this.bsShow}
+bsDie(t){let m=this.bsEnsure();if(!m)return;this.bsDeath={t:0,x:t.x,z:t.z,yaw:t.yaw};this.bsShow=!1}
+bsDeathDraw(dt,terr){let d=this.bsDeath,m=this.bsM;if(!d||!m){return}d.t+=dt;let S=this.bsS,k=Math.min(1,d.t/.95),e=k*k*(2-k),root=m.root,gy=terr.at(d.x,d.z);root.visible=d.t<3;root.position.set(d.x,gy-e*BS_S*.25,d.z);root.rotation.set(-e*1.5,d.yaw,0);root.scale.setScalar(BS_S);bsApply(m,S.lastPose);root.updateMatrixWorld(!0);d.t<1.4&&ft()<dt*18&&this.flame(d.x+(ft()-.5)*BS_S*2,gy+BS_S*(.3+ft()*1.2),d.z+(ft()-.5)*BS_S*2,6,16,.5,[2.6,.9,.2],0,6,0);if(d.t>=3){root.visible=!1;this.bsDeath=null}}
+bsIcon(e=112){let m=BSA;if(!m)return"";let i=this.renderer,o=new Ni;o.environment=this.env;for(let Y of this.lights)o.add(Y.clone());let root=m.root,prev=root.parent;prev&&prev.remove(root);o.add(root);let pose=new Float32Array(m.nb*10);bsSample(m.clips["02_Chem_Ngang"],0,pose,!1);bsApply(m,pose);root.visible=!0;root.position.set(0,0,0);root.rotation.order="YXZ";root.rotation.set(0,.62,0);root.scale.setScalar(1);root.updateMatrixWorld(!0);
+let f=3.75,p=new nt(.7,1.3,.2),x=new Ui(-f/2,f/2,f/2,-f/2,.1,400);x.position.set(p.x,p.y+60*Math.sin(.42),p.z+60*Math.cos(.42));x.lookAt(p);let g=new On(e,e,{samples:4}),mc=i.getClearColor(new Lt),ca=i.getClearAlpha(),b=new Uint8Array(e*e*4);i.setClearColor(0,0),i.setRenderTarget(g),i.clear(),i.render(o,x),i.readRenderTargetPixels(g,0,0,e,e,b),i.setRenderTarget(null),i.setClearColor(mc,ca),g.dispose();o.remove(root);prev&&prev.add(root);root.visible=!1;root.rotation.set(0,0,0);
+let w=document.createElement("canvas");w.width=w.height=e;let k=w.getContext("2d"),_=k.createImageData(e,e);for(let Y=0;Y<e;Y++)for(let j=0;j<e;j++){let K=((e-1-Y)*e+j)*4,Q=(Y*e+j)*4,ot=b[K+3];for(let tt=0;tt<3;tt++)_.data[Q+tt]=Math.pow(Math.min(1,b[K+tt]/Math.max(1,ot)),1/2.2)*255;_.data[Q+3]=ot}k.putImageData(_,0,0);return w.toDataURL("image/png")}

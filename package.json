@@ -1,0 +1,15 @@
+{
+  "name": "tien-don-tinh-thach-v36",
+  "version": "36.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Tiền Đồn Tinh Thạch V36 - game 3D chạy trên trình duyệt (HTML, CSS, JS, Three.js r160)",
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "verify": "node tools/verify.mjs",
+    "serve": "python -m http.server 8080"
+  },
+  "devDependencies": {
+    "acorn": "^8.14.0"
+  }
+}

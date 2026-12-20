@@ -1,0 +1,10 @@
+import { exportGLB } from './kit.mjs';
+import { mkdirSync } from 'node:fs';
+const which = process.argv[2];
+mkdirSync('out', { recursive: true });
+const mod = which === 'inferno' ? (await import('./inferno.mjs')).buildInferno : (await import('./marine.mjs')).buildMarine;
+const r = mod(), { group, tris, bones } = r.build();
+const { THREE } = await import('./kit.mjs');
+const box = new THREE.Box3().setFromObject(group);
+const n = await exportGLB(group, `out/${which}.glb`);
+console.log(which, { tris, bones, bytes: n, min: box.min.toArray().map(v => +v.toFixed(2)), max: box.max.toArray().map(v => +v.toFixed(2)) });

@@ -1,0 +1,113 @@
+/* ===== BẦY ĐÀN V3 (theo CLAUDE.md Elysion-9) — chèn vào trước hàm wx ===== */
+const SWD=@@SWD@@;
+const SWN=["bo","khuyen","coc","doi","cu","chua","no","giap","gai","te","me","phi"],SWC=["s04","s05","s06","s07","s08","s09","s10","s11"],SWNORM=new Set(["bo","khuyen","coc","doi","no","giap","gai","te","me","phi"]);
+const SWG={xa_thu:"b",ban_tia:"b",ong_phong:"b",phao:"p",ten_lua:"p",xe_tang:"v",phao_thu:"v",khien:"v",phun_lua:"v",phong_khong:"a",tru:"t",sieu_phao:"t",sua_chua:"h",cong_binh:"h"};
+/* ---- hàm thuần, bê nguyên từ nguồn V3 ---- */
+function swScore([b,p,v,t,h,x,y,z,a,k,l,d]){return[6*b,9*p+.65*x,9*v+.65*y,13*t+12*h+.45*z,18*a+50*(l?Math.min(1,k/l):0),12*d].map(q=>Math.min(100,Math.round(q)))}
+function swPick(i,B){return B.map((v,j)=>[j,v>=60?v+SWD.W[i][j]:-1]).sort((a,b)=>b[1]-a[1]||a[0]-b[0])[0]}
+function swBuild(i,B,base,cap){let[j,v]=swPick(i,B);if(v<0)return base.slice();let ids=SWD.P3[6*i+j].filter(k=>base[k]>0);let f=base.map(x=>x*.35),rem=.65;
+for(let rank=0;rank<3&&rem>1e-8;rank++){let z=ids.filter(k=>f[k]<cap[k]-1e-9),w=z.reduce((t,k)=>t+3-ids.indexOf(k),0),old=rem;for(let k of z){let add=Math.min(cap[k]-f[k],old*(3-ids.indexOf(k))/w);rem-=add;f[k]+=add}}
+for(let j=0;j<12&&rem>1e-8;j++){let old=rem,t=base.reduce((v,x,k)=>v+(f[k]<cap[k]-1e-9?x:0),0);base.forEach((x,k)=>{if(f[k]<cap[k]-1e-9){let add=Math.min(cap[k]-f[k],old*x/t);rem-=add;f[k]+=add}})}return f}
+function swCnt(f,n){let q=f.map(x=>Math.floor(n*x+1e-8)),keys=f.map((x,i)=>i).filter(i=>f[i]>0).sort((i,j)=>(f[j]*n-q[j])-(f[i]*n-q[i]));keys.slice(0,n-q.reduce((a,b)=>a+b,0)).forEach(i=>q[i]++);return q}
+/* tỷ lệ gốc của đợt t/e: lấy đúng từ bảng xác suất của launchWave V36 (Bọ Mảnh nhận phần còn lại) */
+function swBase(t,e){let l={khuyen:t>=2?Math.min(.2,.08+t/e*.14):0,no:t>=2?.07:0,coc:t>=3?.05:0,giap:t>=3?.055:0,doi:t>=4?.06:0,gai:t>=4?.055:0,te:t>=5?.018:0,phi:t>=6?.014:0,me:t>=6?.007:0},b=SWN.map(k=>k==="bo"?0:l[k]||0);b[0]=1-b.reduce((a,c)=>a+c,0);return b}
+function swWts(m){if(m<=1)return[1];if(m===2)return[.6,.4];return[.6].concat(Array(m-1).fill(.4/(m-1)))}
+function swQuota(w,n){let q=w.map(x=>Math.floor(n*x+1e-8)),k=w.map((x,i)=>i).sort((i,j)=>(w[j]*n-q[j])-(w[i]*n-q[i])||i-j);k.slice(0,n-q.reduce((a,b)=>a+b,0)).forEach(i=>q[i]++);return q}
+/* quy ước chia quyền của run.cjs (hai chủ: 120/80 trên 200), mở rộng cho m chủ */
+function swDeleg(counts,fs,wts,mix,n){let m=wts.length,quota=swQuota(wts,n),left=counts.slice(),res=[];
+for(let o=0;o<m-1;o++){let wg=counts.map((c,k)=>mix[k]?c*wts[o]*fs[o][k]/mix[k]:0),mc=left.map((c,k)=>Math.min(c,Math.floor(wg[k]))),delta=quota[o]-mc.reduce((a,b)=>a+b,0);
+while(delta!==0){let el=counts.map((c,k)=>k).filter(k=>delta>0?mc[k]<left[k]:mc[k]>0);if(!el.length)break;el.sort((a,b)=>Math.sign(delta)*((wg[b]-mc[b])-(wg[a]-mc[a]))||a-b);let st=Math.sign(delta);mc[el[0]]+=st;delta-=st}
+res.push(mc);for(let k=0;k<12;k++)left[k]-=mc[k]}res.push(left);return res}
+/* ---- trạng thái ---- */
+function swS(s){return s.swm||(s.swm={tok:0,own:new Map,sq:new Map,win:new Map,mk:new Map,K:[new Map,new Map,new Map],pl:new Map,fe:[{},{},{}],log:[],orph:[],sweepT:0})}
+function swIs(e,c){let t=e.type,w=!!e.build;switch(c){case"in":return!w&&(t==="xa_thu"||t==="ban_tia"||t==="ong_phong");case"xa":return!w&&(t==="xa_thu"||t==="ban_tia");case"sn":return!w&&t==="ban_tia";case"ct":return!w&&t==="ong_phong";
+case"sua":return w?t==="sua_chua":t==="cong_binh";case"ws":return w&&t==="sua_chua";case"ob":return w&&t==="quan_sat";case"aa":return!w&&t==="phong_khong";case"pf":return!w&&t==="phun_lua";case"art":return!w&&(t==="phao"||t==="ten_lua");
+case"vh":return!w&&(t==="xe_tang"||t==="phao_thu"||t==="khien"||t==="phun_lua"||t==="phong_khong");case"kh":return!w&&t==="khien";case"tw":return w&&(t==="tru"||t==="sieu_phao");case"as":return swIs(e,"art")||swIs(e,"sua");default:return!0}}
+/* ---- đo đạc: cửa sổ giao chiến 12 giây theo (hướng, đợt phát sinh) ---- */
+function swEv(s,tb,w){let S=swS(s),k=tb*1000+w,q=S.win.get(k);q||S.win.set(k,q={tb,w,open:null,done:[]});return q.open||(q.open={t0:s.time,t1:0,hit:{p:0,v:0,t:0},dmg:{p:0,v:0,t:0},tot:0,mx:{b:0,p:0,v:0,t:0,h:0,a:0},k:0,l:0,d:0})}
+function swMark(s,tb,w,e){let S=swS(s),k=tb*1000+w,M=S.mk.get(k);M||S.mk.set(k,M=new Map);M.set(e.id,{e,x:e.x,z:e.z,t:s.time});let K=S.K[tb];K&&K.set(e.id,{e,x:e.x,z:e.z,t:s.time})}
+function swDet(s,r,e){r.tb>=0&&r.tb<3&&swMark(s,r.tb,r.swv|0,e)}
+function swHit(s,t,e,n){let g=SWG[n.src.type];if(!g||!(t.tb>=0&&t.tb<3))return;let S=swS(s),w=t.swv|0,real=t.hp>=0?e:e+t.hp,fe=S.fe[t.tb];
+if(real>0){let o=swEv(s,t.tb,w);o.tot+=real;if(g==="p"||g==="v"||g==="t"){o.hit[g]++;o.dmg[g]+=real}fe[g==="t"?"tw":g==="a"?"aa":g==="p"?"art":"x"]=s.time}
+swMark(s,t.tb,w,n.src);if(t.hp<=0&&!t.swK){t.swK=1;n.direct||swEv(s,t.tb,w).d++}}
+function swMine(s,m,kind){let h=null;if(kind==="k")h=s.heads.get(m.owner);else{let bd=1e9;for(let x of s.heads.values())if(x.type==="s09"){let d=At(x.x-m.x,x.z-m.z);d<bd&&(bd=d,h=x)}}
+let tb=h?h.tb:m.tb,w=h?h.swv|0:m.swv|0;if(!(tb>=0&&tb<3))return;swEv(s,tb,w)[kind]++;swS(s).fe[tb].mine=s.time}
+function swCast(s,t){let S=swS(s);t.tb>=0&&t.tb<3&&(S.fe[t.tb].cast=s.time);let ow=t.tok&&S.own.get(t.tok);ow&&(ow.castN=(ow.castN||0)+1)}
+function swMiss(s,t){let ow=t.tok&&swS(s).own.get(t.tok);ow&&(ow.missAt=s.time)}
+function swTun(s,m){if(m.landed)return;for(let ow of swS(s).own.values())ow.mon&&ow.mon.id===m.owner&&(ow.tunLost=s.time)}
+function swClus(s,q,o){let M=swS(s).mk.get(q.tb*1000+q.w);if(!M)return;let P={b:[],p:[],v:[],t:[],h:[],a:[]};
+for(let[id,m]of M){let e=m.e;if(e.hp<=0||s.time-m.t>3){s.time-m.t>3&&M.delete(id);continue}let g=SWG[e.type];if(!g)continue;if(e.build&&e.type==="sua_chua"&&!(e.prog>=1&&e.on!==!1))continue;P[g].push(m)}
+for(let g in P){let a=P[g],b=0;for(let i of a){let c=0;for(let j of a)At(i.x-j.x,i.z-j.z)<=25&&c++;c>b&&(b=c)}b>o.mx[g]&&(o.mx[g]=b)}
+}
+function swVec(o){let pc=g=>o.hit[g]<3?0:100*o.dmg[g]/Math.max(1e-9,o.tot);return[o.mx.b,o.mx.p,o.mx.v,o.mx.t,o.mx.h,pc("p"),pc("v"),pc("t"),o.mx.a,o.k,o.l,o.d]}
+function swSample(S,tb,w){let q=S.win.get(tb*1000+w);if(!q||q.done.length<2)return null;let a=swScore(swVec(q.done[1])),b=swScore(swVec(q.done[0]));return a.map((v,k)=>Math.min(v,b[k]))}
+function swSweep(s){if(!s.mons.length)return;let R=50,seen=new Set;for(let L of[s.defs,s.works])for(let e of L){if(e.hp<=0||e.state==="board"||L===s.works&&!(e.prog>=1))continue;s.mhash.each(e.x,e.z,R,m=>{if(m.hp<=0||!(m.tb>=0&&m.tb<3)||Nt[m.type].den||At(m.x-e.x,m.z-e.z)>=R)return;let k=(m.tb*1000+(m.swv|0))*1e6+e.id;seen.has(k)||(seen.add(k),swMark(s,m.tb,m.swv|0,e))})}}
+function swTick(s){let S=swS(s);swSweep(s);for(let q of S.win.values()){let o=q.open;if(!o)continue;swClus(s,q,o);if(s.time-o.t0>=12){o.t1=s.time;q.done.push(o);q.done.length>2&&q.done.shift();q.open=null}}swOwners(s)}
+/* ---- lập kế hoạch ngay trước khi sắp hàng đợi N+1 ---- */
+function swPlan(s,t){let S=swS(s),Q=s.queue.filter(e=>e.w===t),base=swBase(t,s.total),cap=SWD.cap,fronts=[[],[],[]],own=[[],[],[]];
+for(let e of Q){if(SWNORM.has(e.type))fronts[e.tb].push(e);else if(SWC.includes(e.type)){let tok=e.tok=++S.tok;S.own.set(tok,{tok,type:e.type,i:SWC.indexOf(e.type),tb:e.tb,w:t,state:"pending",mon:null,id:0,pk:t+":"+e.tb,nAt:0,fb:0});own[e.tb].push(tok)}}
+for(let tb=0;tb<3;tb++){let toks=own[tb];if(!toks.length)continue;let pk=t+":"+tb;if(S.pl.has(pk))continue;let ows=toks.map(k=>S.own.get(k)),B=swSample(S,tb,t-1),Bz=B||[0,0,0,0,0,0],fs=ows.map(o=>{let f=swBuild(o.i,Bz,base,cap),sm=f.reduce((a,b)=>a+b,0);return Math.abs(sm-1)>1e-6?f.map(x=>x/sm):f}),
+picks=ows.map(o=>swPick(o.i,Bz)),evid=picks.some(p=>p[1]>=0),wts=swWts(ows.length),slots=fronts[tb].slice().sort((a,b)=>a.t-b.t),n=slots.length,mix,counts;
+if(evid){mix=base.map((_,k)=>fs.reduce((a,f,o)=>a+wts[o]*f[k],0));counts=swCnt(mix,n)}else{counts=Array(12).fill(0);for(let e of slots)counts[SWN.indexOf(e.type)]++;fs=ows.map(()=>base.slice());mix=base.slice()}
+if(evid&&n){let have=Array(12).fill(0),rest=[];for(let e of slots){let k=SWN.indexOf(e.type);have[k]<counts[k]?have[k]++:rest.push(e)}let ri=0;for(let k=0;k<12;k++)while(have[k]<counts[k]&&ri<rest.length){rest[ri++].type=SWN[k];have[k]++}}
+let del=swDeleg(counts,fs,wts,mix,n),rem=del.map(a=>a.slice());
+for(let e of slots){let k=SWN.indexOf(e.type),o=0,bo=-1;for(let x=0;x<ows.length;x++)if(rem[x][k]>bo){bo=rem[x][k];o=x}if(bo>0)rem[o][k]--;e.tok=ows[o].tok;e.sk=k}
+let cuO=ows.find((o,x)=>picks[x][1]>=0&&SWD.P3[6*o.i+picks[x][0]].includes(4))||ows[0];for(let e of Q)if(e.tb===tb&&e.type==="cu"){e.tok=cuO.tok;e.sk=4}
+for(let x=0;x<ows.length;x++){let o=ows[x];o.pk=pk;for(let k=0;k<12;k++){let cn=del[x][k]+(k===4?Q.filter(e=>e.tb===tb&&e.type==="cu"&&e.tok===o.tok).length:0);if(cn>0){let id=o.tok*16+k,st=picks[x][1]>=0&&SWD.OP[o.i*6+picks[x][0]]&&SWD.OP[o.i*6+picks[x][0]][k]||SWD.OR[o.i][k];S.sq.set(id,{id,tok:o.tok,k,steps:swFin(st[0]),seq:1,n0:cn,fb:st[1],lk:0})}}}
+S.pl.set(pk,{w:t,tb,B,picks,evid,counts,del,owners:toks,wts,locked:!0});S.log.push({w:t,tb,B,picks:picks.map(p=>p.slice()),evid,counts:counts.slice(),n,owners:ows.map(o=>o.type),wts})}
+for(let k of S.win.keys())k%1000<t-4&&S.win.delete(k);for(let k of S.mk.keys())k%1000<t-4&&S.mk.delete(k)}
+function swFin(st){let a=st.map(x=>x.slice()),l=a[a.length-1];l[0]!=="P"&&a.push(["P",null,null,null]);return a}
+/* ---- lệnh ---- */
+function swMk(s,r,sq){let ow=swS(s).own.get(sq.tok);return{waveId:ow?ow.w:0,frontId:r.tb,ownerId:sq.tok,squadId:sq.id,seq:sq.seq,verb:sq.steps[0][0],targetId:0,lastSeen:null,anchor:[r.x,r.z],fallback:sq.fb||null,stunUntil:0,steps:sq.steps,st:0,t0:s.time,tg:null,cap:30,sT:0}}
+function swIssue(s,sq,steps,why){sq.seq++;sq.steps=swFin(steps);sq.fb=why||sq.fb;for(let r of s.mons)r.sqd===sq.id&&r.hp>0&&(r.ord=swMk(s,r,sq))}
+function swOwn(s,m){let S=swS(s),ow=m.tok&&S.own.get(m.tok);if(ow)return ow;let tok=m.tok=++S.tok;ow={tok,type:m.type,i:SWC.indexOf(m.type),tb:m.tb,w:m.swv|0,state:"alive",mon:m,id:m.id,pk:"",nAt:0,fb:0};S.own.set(tok,ow);return ow}
+function swSq(s,ow,k){let S=swS(s),id=ow.tok*16+k,q=S.sq.get(id);if(!q){let st=SWD.OR[ow.i][k];S.sq.set(id,q={id,tok:ow.tok,k,steps:swFin(st[0]),seq:1,n0:0,fb:st[1],lk:0})}return q}
+function swSpawn(s,d,e){d.swv=e.w||s.wave;if(!e.tok)return;let S=swS(s);if(SWC.includes(d.type)){let ow=S.own.get(e.tok);ow&&(ow.mon=d,ow.state="alive",ow.id=d.id);d.tok=e.tok;return}
+let sq=S.sq.get(e.tok*16+e.sk);if(!sq)return;d.own=e.tok;d.sqd=sq.id;d.ord=swMk(s,d,sq)}
+function swLink(s,heads){for(let n of s.mons){if(n.hp<=0||n.own||n.final||n.stunU>s.time)continue;let i=Nt[n.type];if(!Tw(i)||i.boss||n.type==="chua")continue;let k=SWN.indexOf(n.type);if(k<0)continue;
+let r=Ew(i),c=null,l=-1e9;for(let u of heads){let h=ls(n.x-u.x,n.z-u.z);if(h>u.radius)continue;let p=_x(u,n,r,h);(p>l+1e-9||c&&Math.abs(p-l)<=1e-9&&u.id<c.id)&&(l=p,c=u)}
+if(!c)continue;let ow=swOwn(s,c),sq=swSq(s,ow,k);n.own=ow.tok;n.cmd=c.id;n.cohort=0;n.sqd=sq.id;n.ord=swMk(s,n,sq)}}
+function swOwners(s){let S=swS(s);for(let ow of S.own.values()){if(ow.state==="dead")continue;let m=ow.mon;if(!m)continue;ow.state=m.hp<=0?"dead":m.under?"dig":"alive"}
+if(S.orph.length){let keep=[];for(let o of S.orph){if(s.time<o.at){keep.push(o);continue}swTake(s,o)}S.orph=keep}
+let slow=s.time>=(S.slowAt||0);slow&&(S.slowAt=s.time+6);for(let ow of S.own.values())ow.state!=="dead"&&ow.mon&&swTactics(s,ow,slow)}
+function swTake(s,o){let S=swS(s),ow=S.own.get(o.tok);if(!ow)return;let cand=[...S.own.values()].filter(h=>h.tok!==o.tok&&h.state==="alive"&&h.mon&&h.tb===ow.tb);
+for(let sq of S.sq.values()){if(sq.tok!==o.tok)continue;let ms=s.mons.filter(r=>r.sqd===sq.id&&r.hp>0);if(!ms.length)continue;let cx=0,cz=0;for(let r of ms)cx+=r.x,cz+=r.z;cx/=ms.length;cz/=ms.length;
+let b=null,bd=1e9;for(let h of cand){let d=ls(cx-h.mon.x,cz-h.mon.z),R=h.mon.radius||s.mon[h.type].command;d<=R&&d<bd&&(bd=d,b=h)}
+if(!b)continue;let nq=swSq(s,b,sq.k),st=SWD.OR[b.i][sq.k];for(let r of ms){r.own=b.tok;r.cmd=b.mon.id;r.sqd=nq.id;nq.seq++;nq.steps=swFin(st[0]);r.ord=swMk(s,r,nq);r.ord.seq=nq.seq}S.log.push({k:"takeover",from:o.tok,to:b.tok,sq:sq.k,n:ms.length,t:s.time})}}
+function swDeath(s,t){let S=swS(s),ow=t.tok&&S.own.get(t.tok);ow&&(ow.state="dead",ow.mon=null);let n=0,r=s.mon[t.type].command;
+for(let i of s.mons){if(i.hp<=0||!ow||i.own!==ow.tok)continue;t.type==="s04"&&ls(i.x-t.x,i.z-t.z)<=r&&(i.auraEnd=0);i.cmd=0;if(i.ord&&i.ord.stunUntil>s.time)continue;i.ord&&(i.ord.stunUntil=s.time+2);i.stunU>s.time+2||(i.stunU=s.time+2);i.atk=0;i.leap=null;i.tu=null;i.attacking=!1;n++}
+ow&&n&&S.orph.push({tok:ow.tok,at:s.time+2});s.heads.delete(t.id);n&&s.events.push({k:"cmdlost",x:t.x,z:t.z,r,n})}
+/* ---- chiến thuật của chủ: sự kiện 0,5 giây, chiến thuật 6 giây ---- */
+function swTactics(s,ow,slow){if(ow.fb||!ow.mon)return;let S=swS(s),pl=S.pl.get(ow.pk);if(!pl)return;let ix=pl.owners.indexOf(ow.tok),pk=pl.picks[ix];if(!pk||pk[1]<0)return;
+/* mối đe dọa khác vượt quá 15 điểm trong số liệu của chính đợt này: chỉ đổi chiến thuật trên sân (lệnh mới, seq+1), không xếp lại quân */
+if(slow&&!ow.re){let B2=swSample(S,ow.tb,ow.w);if(B2){let p2=swPick(ow.i,B2);if(p2[1]>=0&&p2[0]!==pk[0]&&B2[p2[0]]>B2[pk[0]]+15){ow.re=1;ow.nAt=s.time;let ch=0;for(let sq of S.sq.values()){if(sq.tok!==ow.tok)continue;let st=SWD.OP[ow.i*6+p2[0]]&&SWD.OP[ow.i*6+p2[0]][sq.k];if(st){swIssue(s,sq,st[0],"đổi chiến thuật: "+st[1]);ch++}}S.log.push({k:"retactic",tok:ow.tok,type:ow.type,from:pk[0],to:p2[0],n:ch,t:s.time});return}}}
+let cond=SWD.FB[ow.i*6+pk[0]][0],f=S.fe[ow.tb]||{},go=!1;
+if(cond==="miss"&&ow.type!=="s06")cond="lost";
+if(cond==="miss")go=(ow.missAt||0)>ow.nAt;else if(cond==="aa")go=s.time-(f.aa||-99)<4;else if(cond==="tun")go=(ow.tunLost||0)>0;
+else if(slow){if(cond==="hurt")go=ow.mon.hp<ow.mon.max*.7;else if(cond==="half"){for(let sq of S.sq.values())if(sq.tok===ow.tok&&sq.n0>=4){let a=0;for(let r of s.mons)r.sqd===sq.id&&r.hp>0&&a++;a<sq.n0*.5&&(go=!0)}}
+else{let K=S.K[ow.tb];for(let sq of S.sq.values()){if(sq.tok!==ow.tok)continue;let cl=(sq.steps.find(x=>x[1])||[])[1];if(!cl)continue;let any=!1;for(let m of K.values())if(m.e.hp>0&&swIs(m.e,cl)){any=!0;break}let al=0;for(let r of s.mons)r.sqd===sq.id&&r.hp>0&&al++;if(!any&&al>=3)sq.lk++;else sq.lk=0;sq.lk>=2&&(go=!0)}}}
+go&&swFallback(s,ow,cond,pk)}
+function swFallback(s,ow,cond,pk){let S=swS(s),txt=SWD.FB[ow.i*6+pk[0]][1];ow.fb=1;ow.nAt=s.time;
+for(let sq of S.sq.values()){if(sq.tok!==ow.tok)continue;let k=sq.k,ns;if(cond==="aa")ns=k===3||k===11?[["C",null,null,null]]:null;else if(cond==="hurt")ns=[["C",null,null,null]];else if(cond==="tun")ns=k===0?[["S","sua",null,null]]:[["P",null,null,null]];
+else{let c0=(sq.steps.find(x=>x[1])||[])[1];ns=[["S",c0==="tw"?"in":"tw",null,null]]}ns&&swIssue(s,sq,ns,cond+": "+txt)}S.log.push({k:"fallback",tok:ow.tok,type:ow.type,cond,t:s.time})}
+/* ---- thi hành lệnh của từng con ---- */
+function swSig(s,r,q,sg){let S=s.swm,f=S.fe[r.tb]||{},n=s.time;switch(sg){case"tw":return n-(f.tw||-99)<3;case"cast":return n-(f.cast||-99)<5;case"aa":return n-(f.aa||-99)<4;case"mine":return n-(f.mine||-99)<6;case"time":return n-q.t0>10;
+case"stop":{for(let m of S.K[r.tb].values()){let e=m.e;if(e.hp>0&&(swIs(e,"vh")||swIs(e,"art"))&&e.state!=="move"&&!e.walking)return!0}return!1}
+case"clump":{let a=[];for(let m of S.K[r.tb].values())m.e.hp>0&&swIs(m.e,"in")&&a.push(m);for(let i of a){let c=0;for(let j of a)At(i.x-j.x,i.z-j.z)<=10&&c++;if(c>=3)return!0}return!1}default:return n-q.t0>10}}
+function swTg(s,r,q,cl){let K=s.swm.K[r.tb],n=s.time;if(q.tg&&q.tg.hp>0&&swIs(q.tg,cl))return q.tg;if(n<q.sT)return null;q.sT=n+.5+r.id%5*.07;let b=null,bd=1e9;for(let[id,m]of K){let e=m.e;if(e.hp<=0){K.delete(id);continue}if(!swIs(e,cl))continue;let d=At(m.x-r.x,m.z-r.z);d<bd&&(bd=d,b=e)}q.tg=b;b&&(q.targetId=b.id);return b}
+function swNav(s,r,o,c){let q=r.ord;if(!q)return null;let S=s.swm,n=s.time,a=s.bases[r.tb],look=[a.x,a.z],ow=S.own.get(q.ownerId),om=ow&&ow.mon&&ow.state==="alive"?ow.mon:null,dg=ow&&ow.state==="dig";
+const adv=()=>{q.st<q.steps.length-1&&(q.st++,q.t0=n,q.tg=null,q.targetId=0,q.hAt=0,q.t1=0)};
+for(let g=0;g<4;g++){let sp=q.steps[q.st],v=sp[0];q.verb=v;
+if(v==="H"){if(swSig(s,r,q,sp[3])||n-q.t0>q.cap){adv();continue}return{wp:q.anchor,look}}
+if(v==="S"||v==="P"||v==="B"){let cl=sp[1];if(!cl){if(v==="P"&&sp[2]){let dx=a.x-r.x,dz=a.z-r.z,d=ls(dx,dz)||1;if(d>70){let l=sp[2]==="L"?1:-1;return{wp:[r.x+dx/d*24-dz/d*14*l,r.z+dz/d*24+dx/d*14*l],look}}}return null}
+let tg=swTg(s,r,q,cl);if(tg){let m=S.K[r.tb].get(tg.id),fresh=m&&n-m.t<=8;if(fresh){q.lastSeen=[m.x,m.z];return v==="B"||ls(tg.x-r.x,tg.z-r.z)<60?{u:tg}:{wp:[tg.x,tg.z],look:[tg.x,tg.z]}}
+if(m){q.lastSeen=[m.x,m.z];if(At(m.x-r.x,m.z-r.z)>8)return{wp:q.lastSeen,look:q.lastSeen};q.tg=null}}
+if(q.lastSeen&&At(q.lastSeen[0]-r.x,q.lastSeen[1]-r.z)>8&&n-q.t0<25)return{wp:q.lastSeen,look:q.lastSeen};return null}
+if(v==="F"||v==="D"){let cl=sp[1]||"any",tg=swTg(s,r,q,cl),m=tg&&S.K[r.tb].get(tg.id),px=m?m.x:a.x,pz=m?m.z:a.z,dx=px-r.x,dz=pz-r.z,d=ls(dx,dz)||1;
+if(v==="F"){if(d<40){adv();continue}let sd=sp[2]==="*"||!sp[2]?(r.id&1?"L":"R"):sp[2],l=sd==="L"?1:-1,wp=[px-dz/d*36*l-dx/d*6,pz+dx/d*36*l-dz/d*6];if(At(wp[0]-r.x,wp[1]-r.z)<8){adv();continue}return{wp,look:[px,pz]}}
+let rg=40;if(tg){let u=ee[tg.type]||oe[tg.type];rg=Math.max(36,(u&&u.range||50)+12)}if(d>rg+4)return{wp:[px-dx/d*rg,pz-dz/d*rg],look:[px,pz]};q.t1||(q.t1=n);if(n-q.t1>8){adv();continue}return{wp:[r.x,r.z],look:[px,pz]}}
+if(v==="W"||v==="C"||v==="M"){if(dg)return{wp:[r.x,r.z],look};if(!om)return null;let f=v==="C"?om.r+12:v==="W"?-(om.r+6):-(om.r+14),yy=om.yaw||0,lat=(r.id*37%17-8)*1.5;return{wp:[om.x+Math.sin(yy)*f+Math.cos(yy)*lat,om.z+Math.cos(yy)*f-Math.sin(yy)*lat],look}}
+if(v==="E"){if(n>=q.sT){q.sT=n+.8;let b=null,bf=2;s.mhash.each(r.x,r.z,60,m=>{if(m===r||m.hp<=0||m.own!==r.own||m.type==="te"||m.type==="me")return;let f=m.hp/m.max;f<bf&&(bf=f,b=m)});q.al=b}let al=q.al&&q.al.hp>0?q.al:om;if(!al)return dg?{wp:[r.x,r.z],look}:null;return{wp:[al.x,al.z],look}}
+return null}return null}
+if(typeof window<"u")window.__sw={score:swScore,pick:swPick,build:swBuild,cnt:swCnt,base:swBase,wts:swWts,quota:swQuota,deleg:swDeleg,data:SWD,state:s=>swS(s),is:swIs,vec:swVec,sample:swSample,ev:swEv,mark:swMark,nav:swNav,tick:swTick,N:{SWN,SWC}};
+/* ===== hết bầy đàn ===== */

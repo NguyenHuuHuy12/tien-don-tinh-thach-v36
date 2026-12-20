@@ -1,0 +1,365 @@
+/* Hướng dẫn tân thủ: nhân vật, bong bóng thoại, khoanh sáng. */
+/* ───── hướng dẫn tân thủ: nhân vật đứng ở góc, bong bóng thoại, khoanh sáng ───── */
+#coach {
+  position: fixed;
+  left: 6px;
+  bottom: 112px;
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+  z-index: 4;
+  pointer-events: none;
+}
+#coach[hidden] {
+  display: none;
+}
+#coachFig {
+  width: 132px;
+  flex: none;
+  filter: drop-shadow(0 3px 8px #000d);
+}
+#coachFig svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+#coachBox {
+  position: relative;
+  pointer-events: auto;
+  width: 366px;
+  max-height: var(--room, 420px);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 9px 11px;
+  border-color: #5fd8ff;
+  border-radius: 10px;
+  background: rgba(11, 16, 31, 0.95);
+  box-shadow: 0 6px 24px #000a;
+}
+#coachBox::before {
+  content: "";
+  position: absolute;
+  left: -10px;
+  bottom: 120px;
+  border: 9px solid transparent;
+  border-left: 0;
+  border-right-color: #5fd8ff;
+}
+#cHead {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 11px;
+  color: #8f9cc4;
+  align-items: baseline;
+}
+#cHead b {
+  color: #ffd070;
+  font-size: 13px;
+}
+#cTitle {
+  font:
+    700 17px/1.2 "CP",
+    "BV",
+    sans-serif;
+  color: #fff;
+}
+#cBody {
+  overflow: auto;
+  min-height: 44px;
+  flex: 0 1 auto;
+  overscroll-behavior: contain;
+}
+#cText {
+  font-size: 13px;
+  color: #dfe8ff;
+}
+#cText b {
+  color: #fff;
+}
+#cText em {
+  display: block;
+  color: #7dffb0;
+  font-style: normal;
+  font-weight: 600;
+  margin-top: 4px;
+}
+.art {
+  display: block;
+  margin: 8px auto 2px;
+  max-width: 100%;
+  height: auto;
+  background: #070a14;
+  border: 1px solid #222c4a;
+  border-radius: 6px;
+}
+.swatches,
+.cards {
+  list-style: none;
+  margin-top: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.swatches li,
+.cards li {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  font-size: 11.5px;
+  line-height: 1.35;
+  color: #b4c0e2;
+}
+.swatches i {
+  width: 28px;
+  height: 28px;
+  border-radius: 5px;
+  flex: none;
+  border: 1px solid #ffffff40;
+}
+.cards img {
+  width: 40px;
+  height: 40px;
+  flex: none;
+  background: #070a14;
+  border: 1px solid #222c4a;
+  border-radius: 5px;
+}
+.swatches b,
+.cards b {
+  color: #fff;
+}
+#cTasks {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: none;
+}
+#cTasks:empty {
+  display: none;
+}
+#cTasks li {
+  display: flex;
+  gap: 7px;
+  font-size: 12px;
+  color: #8f9cc4;
+}
+#cTasks i {
+  font-style: normal;
+  width: 13px;
+  flex: none;
+  text-align: center;
+}
+#cTasks li.now {
+  color: #ffd070;
+  font-weight: 600;
+}
+#cTasks li.done {
+  color: #7dffb0;
+}
+#cBtns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  flex: none;
+}
+#cBtns button {
+  font-size: 11px;
+  padding: 4px 8px;
+}
+#cBtns #cNext {
+  background: #0f4a63;
+  border-color: #5fd8ff;
+  font-weight: 600;
+}
+#cNext.pulse {
+  animation: tutPulse 1s ease-in-out infinite alternate;
+}
+@keyframes tutPulse {
+  to {
+    background: #1b7fa6;
+    box-shadow: 0 0 12px #5fd8ffaa;
+  }
+}
+#cToc {
+  overflow: auto;
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  overscroll-behavior: contain;
+}
+#cToc[hidden] {
+  display: none;
+}
+#cToc h4 {
+  font-size: 11px;
+  color: #5fd8ff;
+  margin-top: 5px;
+  font-weight: 600;
+}
+#cToc button {
+  text-align: left;
+  font-size: 12px;
+  padding: 3px 8px;
+  flex: none;
+}
+#coach.toc #cBody,
+#coach.toc #cTasks {
+  display: none;
+}
+#coach.toc #coachBox {
+  height: var(--room, 420px);
+}
+#cBtns [hidden] {
+  display: none;
+}
+#coach.mini #cBody,
+#coach.mini #cExtra,
+#coach.mini #cPrev,
+#coach.mini #cLook,
+#coach.mini #cList,
+#coach.mini #cVoice {
+  display: none;
+}
+.tut-hl {
+  outline: 3px solid #ffd04a !important;
+  outline-offset: -3px;
+  animation: tutHl 0.7s ease-in-out infinite alternate;
+}
+@keyframes tutHl {
+  from {
+    box-shadow: inset 0 0 0 1px #ffd04a55;
+  }
+  to {
+    box-shadow: inset 0 0 16px 3px #ffd04acc;
+  }
+}
+body.tut #perf {
+  display: none;
+}
+@media (min-width: 1000px) and (min-height: 601px) {
+  #coach.wide #coachBox {
+    width: 480px;
+  }
+  #coach.wide .cards {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px 10px;
+  }
+  #coach.wide .cards img {
+    width: 36px;
+    height: 36px;
+  }
+}
+body.tut #bigmap {
+  width: min(780px, calc(100vw - 16px));
+}
+body.tut #bm {
+  height: min(60vh, calc((min(100vw, 780px) - 30px) / 2));
+}
+body.tut #mini {
+  left: auto;
+  right: 8px;
+  transform: none;
+}
+body.tut #mini canvas {
+  width: 240px;
+  height: 120px;
+}
+@media (max-height: 600px) and (min-width: 761px) {
+  #coachFig {
+    width: 92px;
+  }
+  #coachBox {
+    width: 340px;
+    padding: 6px 9px;
+    gap: 4px;
+  }
+  #coachBox::before {
+    bottom: 60px;
+  }
+  #cTitle {
+    font-size: 15px;
+  }
+  #cText {
+    font-size: 12px;
+  }
+  .art {
+    max-height: 84px;
+    width: auto;
+  }
+  body.tut #mini canvas {
+    width: 160px;
+    height: 80px;
+  }
+}
+@media (max-width: 760px) {
+  #coach {
+    left: 4px;
+    right: 4px;
+    gap: 2px;
+  }
+  #coachFig {
+    width: 62px;
+    margin-bottom: 2px;
+  }
+  #coachBox {
+    width: auto;
+    flex: 1;
+    min-width: 0;
+    max-height: min(var(--room, 300px), 46vh);
+    padding: 6px 8px;
+    gap: 4px;
+  }
+  #coachBox::before {
+    display: none;
+  }
+  #coach.toc #coachBox {
+    height: min(var(--room, 300px), 46vh);
+  }
+  #cTitle {
+    font-size: 14px;
+  }
+  #cText {
+    font-size: 12px;
+  }
+  #cHead {
+    font-size: 10px;
+  }
+  #cHead b {
+    font-size: 11.5px;
+  }
+  #cBtns button {
+    padding: 4px 6px;
+    font-size: 10.5px;
+  }
+  .art {
+    max-height: 92px;
+    width: auto;
+  }
+  #cTasks li {
+    font-size: 11px;
+  }
+  body.tut #mini {
+    display: none;
+  }
+  body.tut.tut-mini #mini {
+    display: block;
+    top: 92px;
+    bottom: auto;
+    right: 4px;
+    left: auto;
+    transform: none;
+  }
+  body.tut #mini canvas {
+    width: 150px;
+    height: 75px;
+  }
+  body.tut #toast {
+    top: 210px;
+  }
+}

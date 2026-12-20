@@ -1,0 +1,220 @@
+/* Giao diện bản đồ dài 5 khu (#zones30, #keys30, #read30...). Chỉ áp dụng khi body có lớp .longmap. */
+#zones30,
+#keys30,
+#read30,
+#pos30,
+#land30 {
+  display: none;
+}
+body.longmap {
+  --ice: #86e8ff;
+  --line: #304658;
+}
+.longmap #hud .panel {
+  background: linear-gradient(115deg, #142536f7, #080f1aef);
+  border: 1px solid var(--line);
+  border-top: 2px solid #69cbdf;
+  border-radius: 5px;
+  box-shadow: 0 8px 24px #02081288;
+}
+.longmap #hud #bigmap {
+  padding: 14px;
+  background: #081420fa;
+  box-sizing: border-box;
+  box-shadow:
+    0 0 0 100vmax #02071099,
+    0 15px 50px #0009;
+  max-height: 95vh;
+  overflow: auto;
+}
+.longmap #bmTop {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin: 0 0 13px;
+}
+.longmap #bmTop b {
+  font-size: 17px;
+  letter-spacing: 0.7px;
+  color: #f1f8ff;
+}
+.longmap #bmTop span {
+  color: #97aec1;
+  font-size: 12px;
+  flex: 1;
+}
+.longmap #zones30 {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 5px;
+  margin-bottom: 10px;
+}
+.longmap #zones30 button,
+.longmap #keys30 button {
+  background: #101f30;
+  color: #97a9bb;
+  border-radius: 3px;
+  font:
+    600 12px BV,
+    Arial,
+    sans-serif;
+  padding: 9px 3px;
+  border: 1px solid #263c50;
+  border-top: 2px solid var(--ink);
+  cursor: pointer;
+}
+.longmap #keys30 button {
+  padding: 6px 11px;
+  border: 1px solid #364758;
+}
+.longmap #hud #bigmap button[aria-pressed="true"],
+.longmap #hud #bigmap button:hover {
+  background: #203544;
+  color: var(--ink, #fff);
+  border-color: var(--ink, #fff);
+}
+.longmap #bm {
+  display: block;
+  width: 100%;
+  height: min(43vh, 24vw);
+  cursor: crosshair;
+  touch-action: none;
+  outline: 1px solid #42576c;
+}
+.longmap .detail30 #bm {
+  height: min(61vh, 50vw);
+}
+.longmap #keys30,
+.longmap #land30 {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+.longmap #land30 {
+  margin-left: auto;
+  color: #c1cfda;
+  font-size: 12px;
+  gap: 12px;
+}
+#land30 i {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  margin-right: 5px;
+  border-radius: 2px;
+}
+.longmap #read30,
+.longmap #pos30 {
+  display: block;
+  white-space: pre-wrap;
+  font-size: 12px;
+  color: #a6eaff;
+  line-height: 1.6;
+  padding: 9px 0;
+  font-variant-numeric: tabular-nums;
+}
+.longmap #pos30 {
+  font-weight: 700;
+  padding: 1px 4px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-size: 10px;
+}
+.longmap #hud #mini {
+  padding: 5px;
+}
+.longmap #hud #call {
+  background: #ffac52;
+  border-color: #ffca7d;
+  color: #152336;
+  font-weight: 800;
+}
+.longmap #hud #bases button {
+  border-left: 3px solid #40d5ee;
+  padding: 4px 7px;
+  background: #101f2c;
+}
+.longmap #hud #bases button:nth-child(2) {
+  border-left-color: #ffc257;
+}
+.longmap #hud #bases button:nth-child(3) {
+  border-left-color: #56ecac;
+}
+.longmap #perf:not(.show30) > :nth-child(n + 3) {
+  display: none;
+}
+.longmap #hud #toggle30 {
+  background: #132939;
+  color: #a8eaff;
+  order: 10;
+}
+.longmap #hud #bar button,
+.longmap #hud #mbtns button {
+  border-radius: 3px;
+}
+.longmap #hud #bar button:hover,
+.longmap #hud #mbtns button:hover {
+  border-color: #77e8ff;
+}
+@media (max-width: 820px), (max-height: 520px) {
+  .longmap #hud #bigmap {
+    padding: 7px;
+  }
+  .longmap #zones30 {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 3px;
+    margin-bottom: 5px;
+  }
+  .longmap #zones30 button,
+  .longmap #keys30 button {
+    font-size: 10px;
+    padding: 4px 2px;
+  }
+  .longmap #bmTop {
+    margin-bottom: 5px;
+  }
+  .longmap #bmTop b {
+    font-size: 13px;
+  }
+  .longmap #bmTop span {
+    display: none;
+  }
+  .longmap #bmTop button {
+    margin-left: auto;
+  }
+  .longmap #read30 {
+    font-size: 11px;
+    padding: 4px 0;
+  }
+  .longmap #land30 {
+    font-size: 10px;
+    margin: 0;
+  }
+  .longmap #pos30 {
+    display: none;
+  }
+  .longmap #bm {
+    height: clamp(116px, 31vw, 40vh);
+  }
+  .longmap .detail30 #bm {
+    height: min(49vh, 65vw);
+  }
+  .longmap #hud #bases button {
+    padding: 0 4px;
+  }
+}
+.longmap #read30 {
+  min-height: 1.6em;
+}
+.longmap #hud #bigmap #land30 {
+  padding-top: 9px;
+}
+.longmap #hud #bigmap #keys30 button[aria-pressed="false"] {
+  opacity: 0.74;
+}
+@media (max-width: 640px) {
+  .longmap #read30 {
+    min-height: 3.2em;
+  }
+}

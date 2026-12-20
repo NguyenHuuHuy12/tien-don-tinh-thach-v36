@@ -1,0 +1,24 @@
+<!doctype html><meta charset=utf-8><body style="margin:0;background:#1a1d24">
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script>
+<canvas id=c width=1024 height=1024></canvas>
+<script type=module>
+import * as THREE from 'three';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+const q=new URLSearchParams(location.search), glb=q.get('glb')||'out/inferno.glb';
+const R=new THREE.WebGLRenderer({canvas:document.getElementById('c'),antialias:true,preserveDrawingBuffer:true});R.setSize(1024,1024,false);R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=1.05;
+const S=new THREE.Scene();S.background=new THREE.Color(0x1c1f27);
+const pm=new THREE.PMREMGenerator(R);S.environment=pm.fromScene(new RoomEnvironment(),.04).texture;
+const d=new THREE.DirectionalLight(0xffeedd,2.2);d.position.set(3,6,5);S.add(d);const d2=new THREE.DirectionalLight(0xaabbff,1.6);d2.position.set(-4,4,-5);S.add(d2);const d3=new THREE.DirectionalLight(0xffffff,1.0);d3.position.set(4,3,-5);S.add(d3);
+const g=new THREE.Mesh(new THREE.CircleGeometry(3,40).rotateX(-Math.PI/2),new THREE.MeshStandardMaterial({color:0x2a2d36,roughness:.9}));S.add(g);
+function grunge(base,seed){const c=document.createElement('canvas');c.width=c.height=256;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,256,256);let s=seed;const rnd=()=>(s=(s*1664525+1013904223)>>>0)/4294967296;
+ for(let i=0;i<2600;i++){const v=Math.floor(150+rnd()*105);x.fillStyle=`rgba(${v},${v},${v},${.25+rnd()*.4})`;x.fillRect(rnd()*256,rnd()*256,1+rnd()*3,1+rnd()*3);}
+ for(let i=0;i<60;i++){x.strokeStyle=`rgba(${rnd()<.5?30:240},${rnd()<.5?30:240},${rnd()<.5?30:240},${.12+rnd()*.2})`;x.lineWidth=.6+rnd();x.beginPath();const a=rnd()*256,b=rnd()*256;x.moveTo(a,b);x.lineTo(a+(rnd()-.5)*60,b+(rnd()-.5)*60);x.stroke();}
+ const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=4;return t;}
+const gl=await new GLTFLoader().loadAsync(glb);const m=gl.scene;S.add(m);
+const T=grunge(0,7);m.traverse(o=>{if(o.isSkinnedMesh&&o.material.name.endsWith('_g')){o.material.map=T;o.material.needsUpdate=true}});
+window.model=m;window.THREE=THREE;
+const cam=new THREE.PerspectiveCamera(30,1,.1,100);
+window.shot=(az,el,dist,ty)=>{const a=az*Math.PI/180,e=el*Math.PI/180;cam.position.set(Math.sin(a)*Math.cos(e)*dist,ty+Math.sin(e)*dist,Math.cos(a)*Math.cos(e)*dist);cam.lookAt(0,ty,0);R.render(S,cam);return true};
+window.ready=true;
+</script>
