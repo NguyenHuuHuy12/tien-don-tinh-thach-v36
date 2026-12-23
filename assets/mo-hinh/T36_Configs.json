@@ -1,0 +1,2585 @@
+{
+  "unitId": "TITAN_T36",
+  "revision": "Light-1-game-balance-1",
+  "status": "proposed_balance",
+  "units": {
+    "time": "seconds",
+    "distance": "game_cells",
+    "ratio": "decimal"
+  },
+  "model": {
+    "file": "T36_Light.glb",
+    "sha256": "7f864fa82faa983f3c5201fac651b283e8084dae7c3b01ac41de5c14f2ce11f0",
+    "joints": [
+      "Chassis",
+      "Traverse",
+      "Link_R0",
+      "Shin_R0",
+      "Foot_R0",
+      "Link_R1",
+      "Shin_R1",
+      "Foot_R1",
+      "Link_R2",
+      "Shin_R2",
+      "Foot_R2",
+      "Cannon_R",
+      "Flak_R",
+      "Launcher_R",
+      "Link_L0",
+      "Shin_L0",
+      "Foot_L0",
+      "Link_L1",
+      "Shin_L1",
+      "Foot_L1",
+      "Link_L2",
+      "Shin_L2",
+      "Foot_L2",
+      "Cannon_L",
+      "Flak_L",
+      "Launcher_L",
+      "Heavy_AA"
+    ]
+  },
+  "stats": {
+    "hp": 50000,
+    "heightVsT35": 0.65,
+    "physicalReduction": 0.35,
+    "acidReduction": 0.25,
+    "heatReduction": 0.4,
+    "speedVsTank": 1.5,
+    "sight": 100,
+    "costVsT35": 0.35,
+    "buildTimeVsT35": 0.4,
+    "limitPerPlayer": 3
+  },
+  "weapons": {
+    "twin": {
+      "nodes": [
+        "Cannon_R",
+        "Cannon_L"
+      ],
+      "damage": 3000,
+      "intervalPerGun": 0.4,
+      "stagger": 0.2,
+      "range": 55,
+      "radius": 3,
+      "armorIgnore": 0.3,
+      "maxTargetsInLine": 3
+    },
+    "hunter": {
+      "nodes": [
+        "Heavy_AA"
+      ],
+      "damage": 18000,
+      "interval": 3,
+      "range": 85,
+      "armorIgnore": 0.6,
+      "specialMultiplier": 1.5
+    },
+    "flak": {
+      "nodes": [
+        "Flak_R",
+        "Flak_L"
+      ],
+      "damage": 500,
+      "intervalPerGun": 0.1,
+      "range": 65
+    },
+    "sam": {
+      "nodes": [
+        "Launcher_R",
+        "Launcher_L"
+      ],
+      "damage": 5000,
+      "count": 8,
+      "interval": 0.25,
+      "reload": 15,
+      "range": 90,
+      "radius": 5
+    }
+  },
+  "passives": {
+    "spider": {
+      "mudSpeed": 0.85,
+      "rubbleSpeed": 1,
+      "climbSpeed": 0.5,
+      "highGroundRange": 1.2,
+      "highGroundFireRate": 1.15,
+      "highGroundSight": 1.25
+    },
+    "mark": {
+      "range": 80,
+      "maxTargets": 1,
+      "chaseSpeed": 1.2,
+      "damage": 1.25,
+      "remainingCooldownFactor": 0.7,
+      "affected": [
+        "Q",
+        "W",
+        "E",
+        "F"
+      ],
+      "killFireRate": 1.25,
+      "duration": 5,
+      "swarmStun": 2
+    },
+    "dodge": {
+      "distance": 6,
+      "duration": 0.6,
+      "cooldown": 5,
+      "invulnerable": false
+    },
+    "legs": {
+      "count": 6,
+      "hpEach": 6000,
+      "speedByBrokenCount": [
+        1,
+        0.9,
+        0.75,
+        0.5,
+        0,
+        0,
+        0
+      ],
+      "disableLeapAt": 3,
+      "immobileAt": 4
+    }
+  },
+  "skills": {
+    "Q": {
+      "clip": "T36_Q_Strafe",
+      "rightClip": "T36_Q_Strafe_Right",
+      "cooldown": 14,
+      "displacement": 12,
+      "shots": 20,
+      "damage": 4500,
+      "maxTargetsInLine": 5,
+      "range": 55,
+      "duration": 4.8
+    },
+    "W": {
+      "clip": "T36_W_Siege_Lock",
+      "cooldown": 25,
+      "range": 100,
+      "pairs": 3,
+      "damage": 15000,
+      "armorIgnore": 0.8,
+      "perPairShred": 0.15,
+      "maxShred": 0.45,
+      "shredSeconds": 8,
+      "physicalReduction": 0.5,
+      "duration": 5.0
+    },
+    "E": {
+      "clip": "T36_E_Airburst",
+      "cooldown": 32,
+      "range": 100,
+      "missiles": 8,
+      "missileDamage": 10000,
+      "flakShots": 26,
+      "flakDamage": 1500,
+      "radius": 10,
+      "airSlow": 0.7,
+      "slowSeconds": 4,
+      "groundFallbackFactor": 0.6,
+      "duration": 5.2
+    },
+    "F": {
+      "clip": "T36_F_Impact_Leap",
+      "cooldown": 30,
+      "range": 25,
+      "takeoff": 1.04,
+      "impact": 2.06,
+      "bands": [
+        {
+          "radius": 4,
+          "damage": 60000,
+          "executeSmallNormal": true
+        },
+        {
+          "radius": 10,
+          "damage": 35000,
+          "stun": 3
+        },
+        {
+          "radius": 18,
+          "damage": 15000,
+          "push": 5
+        }
+      ],
+      "fireRate": 1.5,
+      "buffSeconds": 5,
+      "duration": 4.2
+    },
+    "R": {
+      "clip": "T36_R_Iron_Cyclone",
+      "cooldown": 85,
+      "physicalReduction": 0.6,
+      "rotationDegrees": 360,
+      "cannonShots": 40,
+      "cannonDamage": 6000,
+      "cannonRange": 60,
+      "maxTargetsInLine": 8,
+      "flakShots": 26,
+      "flakDamage": 1500,
+      "missiles": 8,
+      "missileDamage": 12000,
+      "missileRange": 90,
+      "pulses": 3,
+      "pulseDamage": 15000,
+      "pulseRadius": 15,
+      "duration": 7.2
+    }
+  },
+  "animations": {
+    "T36_Walk_Forward": {
+      "duration": 1.6,
+      "events": [
+        {
+          "time": 0.186,
+          "type": "footfall",
+          "node": "Foot_R2"
+        },
+        {
+          "time": 0.204,
+          "type": "footfall",
+          "node": "Foot_L1"
+        },
+        {
+          "time": 0.222,
+          "type": "footfall",
+          "node": "Foot_R0"
+        },
+        {
+          "time": 0.586,
+          "type": "footfall",
+          "node": "Foot_L2"
+        },
+        {
+          "time": 0.604,
+          "type": "footfall",
+          "node": "Foot_R1"
+        },
+        {
+          "time": 0.622,
+          "type": "footfall",
+          "node": "Foot_L0"
+        },
+        {
+          "time": 0.986,
+          "type": "footfall",
+          "node": "Foot_R2"
+        },
+        {
+          "time": 1.004,
+          "type": "footfall",
+          "node": "Foot_L1"
+        },
+        {
+          "time": 1.022,
+          "type": "footfall",
+          "node": "Foot_R0"
+        },
+        {
+          "time": 1.386,
+          "type": "footfall",
+          "node": "Foot_L2"
+        },
+        {
+          "time": 1.404,
+          "type": "footfall",
+          "node": "Foot_R1"
+        },
+        {
+          "time": 1.422,
+          "type": "footfall",
+          "node": "Foot_L0"
+        }
+      ],
+      "cycleSeconds": 0.8
+    },
+    "T36_Walk_InPlace": {
+      "duration": 1.6,
+      "events": [
+        {
+          "time": 0.186,
+          "type": "footfall",
+          "node": "Foot_R2"
+        },
+        {
+          "time": 0.204,
+          "type": "footfall",
+          "node": "Foot_L1"
+        },
+        {
+          "time": 0.222,
+          "type": "footfall",
+          "node": "Foot_R0"
+        },
+        {
+          "time": 0.586,
+          "type": "footfall",
+          "node": "Foot_L2"
+        },
+        {
+          "time": 0.604,
+          "type": "footfall",
+          "node": "Foot_R1"
+        },
+        {
+          "time": 0.622,
+          "type": "footfall",
+          "node": "Foot_L0"
+        },
+        {
+          "time": 0.986,
+          "type": "footfall",
+          "node": "Foot_R2"
+        },
+        {
+          "time": 1.004,
+          "type": "footfall",
+          "node": "Foot_L1"
+        },
+        {
+          "time": 1.022,
+          "type": "footfall",
+          "node": "Foot_R0"
+        },
+        {
+          "time": 1.386,
+          "type": "footfall",
+          "node": "Foot_L2"
+        },
+        {
+          "time": 1.404,
+          "type": "footfall",
+          "node": "Foot_R1"
+        },
+        {
+          "time": 1.422,
+          "type": "footfall",
+          "node": "Foot_L0"
+        }
+      ],
+      "cycleSeconds": 0.8
+    },
+    "T36_Upper_Traverse": {
+      "duration": 3.6,
+      "events": []
+    },
+    "T36_Twin_Cannons": {
+      "duration": 3.2,
+      "events": [
+        {
+          "time": 0.21,
+          "type": "fire",
+          "node": "Cannon_R"
+        },
+        {
+          "time": 0.41,
+          "type": "fire",
+          "node": "Cannon_L"
+        },
+        {
+          "time": 0.61,
+          "type": "fire",
+          "node": "Cannon_R"
+        },
+        {
+          "time": 0.81,
+          "type": "fire",
+          "node": "Cannon_L"
+        },
+        {
+          "time": 1.01,
+          "type": "fire",
+          "node": "Cannon_R"
+        },
+        {
+          "time": 1.21,
+          "type": "fire",
+          "node": "Cannon_L"
+        },
+        {
+          "time": 1.41,
+          "type": "fire",
+          "node": "Cannon_R"
+        },
+        {
+          "time": 1.61,
+          "type": "fire",
+          "node": "Cannon_L"
+        },
+        {
+          "time": 1.81,
+          "type": "fire",
+          "node": "Cannon_R"
+        },
+        {
+          "time": 2.01,
+          "type": "fire",
+          "node": "Cannon_L"
+        },
+        {
+          "time": 2.21,
+          "type": "fire",
+          "node": "Cannon_R"
+        },
+        {
+          "time": 2.41,
+          "type": "fire",
+          "node": "Cannon_L"
+        },
+        {
+          "time": 2.61,
+          "type": "fire",
+          "node": "Cannon_R"
+        },
+        {
+          "time": 2.81,
+          "type": "fire",
+          "node": "Cannon_L"
+        }
+      ]
+    },
+    "T36_Anti_Air": {
+      "duration": 3.9,
+      "events": [
+        {
+          "time": 0.76,
+          "type": "fire",
+          "node": "Flak_R"
+        },
+        {
+          "time": 0.807,
+          "type": "fire",
+          "node": "Flak_L"
+        },
+        {
+          "time": 0.854,
+          "type": "fire",
+          "node": "Heavy_AA"
+        },
+        {
+          "time": 0.998,
+          "type": "fire",
+          "node": "Flak_R"
+        },
+        {
+          "time": 1.045,
+          "type": "fire",
+          "node": "Flak_L"
+        },
+        {
+          "time": 1.236,
+          "type": "fire",
+          "node": "Flak_R"
+        },
+        {
+          "time": 1.259,
+          "type": "fire",
+          "node": "Heavy_AA"
+        },
+        {
+          "time": 1.283,
+          "type": "fire",
+          "node": "Flak_L"
+        },
+        {
+          "time": 1.474,
+          "type": "fire",
+          "node": "Flak_R"
+        },
+        {
+          "time": 1.521,
+          "type": "fire",
+          "node": "Flak_L"
+        },
+        {
+          "time": 1.664,
+          "type": "fire",
+          "node": "Heavy_AA"
+        },
+        {
+          "time": 1.712,
+          "type": "fire",
+          "node": "Flak_R"
+        },
+        {
+          "time": 1.759,
+          "type": "fire",
+          "node": "Flak_L"
+        },
+        {
+          "time": 1.95,
+          "type": "fire",
+          "node": "Flak_R"
+        },
+        {
+          "time": 1.997,
+          "type": "fire",
+          "node": "Flak_L"
+        },
+        {
+          "time": 2.069,
+          "type": "fire",
+          "node": "Heavy_AA"
+        },
+        {
+          "time": 2.188,
+          "type": "fire",
+          "node": "Flak_R"
+        },
+        {
+          "time": 2.235,
+          "type": "fire",
+          "node": "Flak_L"
+        },
+        {
+          "time": 2.426,
+          "type": "fire",
+          "node": "Flak_R"
+        },
+        {
+          "time": 2.473,
+          "type": "fire",
+          "node": "Flak_L"
+        },
+        {
+          "time": 2.474,
+          "type": "fire",
+          "node": "Heavy_AA"
+        },
+        {
+          "time": 2.664,
+          "type": "fire",
+          "node": "Flak_R"
+        },
+        {
+          "time": 2.711,
+          "type": "fire",
+          "node": "Flak_L"
+        },
+        {
+          "time": 2.879,
+          "type": "fire",
+          "node": "Heavy_AA"
+        },
+        {
+          "time": 2.902,
+          "type": "fire",
+          "node": "Flak_R"
+        },
+        {
+          "time": 2.949,
+          "type": "fire",
+          "node": "Flak_L"
+        }
+      ]
+    },
+    "T36_Missile_Salvo": {
+      "duration": 4.0,
+      "events": [
+        {
+          "time": 0.7,
+          "type": "launch",
+          "node": "Launcher_R"
+        },
+        {
+          "time": 0.95,
+          "type": "launch",
+          "node": "Launcher_L"
+        },
+        {
+          "time": 1.2,
+          "type": "launch",
+          "node": "Launcher_R"
+        },
+        {
+          "time": 1.45,
+          "type": "launch",
+          "node": "Launcher_L"
+        },
+        {
+          "time": 1.7,
+          "type": "launch",
+          "node": "Launcher_R"
+        },
+        {
+          "time": 1.95,
+          "type": "launch",
+          "node": "Launcher_L"
+        },
+        {
+          "time": 2.2,
+          "type": "launch",
+          "node": "Launcher_R"
+        },
+        {
+          "time": 2.45,
+          "type": "launch",
+          "node": "Launcher_L"
+        }
+      ]
+    },
+    "T36_Moving_Barrage": {
+      "duration": 4.8,
+      "events": [
+        {
+          "time": 0.186,
+          "type": "footfall",
+          "node": "Foot_R2"
+        },
+        {
+          "time": 0.204,
+          "type": "footfall",
+          "node": "Foot_L1"
+        },
+        {
+          "time": 0.22,
+          "type": "fire",
+          "node": "Cannon_R"
+        },
+        {
+          "time": 0.222,
+          "type": "footfall",
+          "node": "Foot_R0"
+        },
+        {
+          "time": 0.42,
+          "type": "fire",
+          "node": "Cannon_L"
+        },
+        {
+          "time": 0.586,
+          "type": "footfall",
+          "node": "Foot_L2"
+        },
+        {
+          "time": 0.604,
+          "type": "footfall",
+          "node": "Foot_R1"
+        },
+        {
+          "time": 0.62,
+          "type": "fire",
+          "node": "Cannon_R"
+        },
+        {
+          "time": 0.622,
+          "type": "footfall",
+          "node": "Foot_L0"
+        },
+        {
+          "time": 0.82,
+          "type": "fire",
+          "node": "Cannon_L"
+        },
+        {
+          "time": 0.986,
+          "type": "footfall",
+          "node": "Foot_R2"
+        },
+        {
+          "time": 1.004,
+          "type": "footfall",
+          "node": "Foot_L1"
+        },
+        {
+          "time": 1.02,
+          "type": "fire",
+          "node": "Cannon_R"
+        },
+        {
+          "time": 1.022,
+          "type": "footfall",
+          "node": "Foot_R0"
+        },
+        {
+          "time": 1.03,
+          "type": "fire",
+          "node": "Flak_R"
+        },
+        {
+          "time": 1.077,
+          "type": "fire",
+          "node": "Flak_L"
+        },
+        {
+          "time": 1.124,
+          "type": "fire",
+          "node": "Heavy_AA"
+        },
+        {
+          "time": 1.13,
+          "type": "launch",
+          "node": "Launcher_R"
+        },
+        {
+          "time": 1.22,
+          "type": "fire",
+          "node": "Cannon_L"
+        },
+        {
+          "time": 1.268,
+          "type": "fire",
+          "node": "Flak_R"
+        },
+        {
+          "time": 1.315,
+          "type": "fire",
+          "node": "Flak_L"
+        },
+        {
+          "time": 1.38,
+          "type": "launch",
+          "node": "Launcher_L"
+        },
+        {
+          "time": 1.386,
+          "type": "footfall",
+          "node": "Foot_L2"
+        },
+        {
+          "time": 1.404,
+          "type": "footfall",
+          "node": "Foot_R1"
+        },
+        {
+          "time": 1.42,
+          "type": "fire",
+          "node": "Cannon_R"
+        },
+        {
+          "time": 1.422,
+          "type": "footfall",
+          "node": "Foot_L0"
+        },
+        {
+          "time": 1.506,
+          "type": "fire",
+          "node": "Flak_R"
+        },
+        {
+          "time": 1.529,
+          "type": "fire",
+          "node": "Heavy_AA"
+        },
+        {
+          "time": 1.553,
+          "type": "fire",
+          "node": "Flak_L"
+        },
+        {
+          "time": 1.62,
+          "type": "fire",
+          "node": "Cannon_L"
+        },
+        {
+          "time": 1.63,
+          "type": "launch",
+          "node": "Launcher_R"
+        },
+        {
+          "time": 1.744,
+          "type": "fire",
+          "node": "Flak_R"
+        },
+        {
+          "time": 1.786,
+          "type": "footfall",
+          "node": "Foot_R2"
+        },
+        {
+          "time": 1.791,
+          "type": "fire",
+          "node": "Flak_L"
+        },
+        {
+          "time": 1.804,
+          "type": "footfall",
+          "node": "Foot_L1"
+        },
+        {
+          "time": 1.82,
+          "type": "fire",
+          "node": "Cannon_R"
+        },
+        {
+          "time": 1.822,
+          "type": "footfall",
+          "node": "Foot_R0"
+        },
+        {
+          "time": 1.88,
+          "type": "launch",
+          "node": "Launcher_L"
+        },
+        {
+          "time": 1.934,
+          "type": "fire",
+          "node": "Heavy_AA"
+        },
+        {
+          "time": 1.982,
+          "type": "fire",
+          "node": "Flak_R"
+        },
+        {
+          "time": 2.02,
+          "type": "fire",
+          "node": "Cannon_L"
+        },
+        {
+          "time": 2.029,
+          "type": "fire",
+          "node": "Flak_L"
+        },
+        {
+          "time": 2.13,
+          "type": "launch",
+          "node": "Launcher_R"
+        },
+        {
+          "time": 2.186,
+          "type": "footfall",
+          "node": "Foot_L2"
+        },
+        {
+          "time": 2.204,
+          "type": "footfall",
+          "node": "Foot_R1"
+        },
+        {
+          "time": 2.22,
+          "type": "fire",
+          "node": "Cannon_R"
+        },
+        {
+          "time": 2.22,
+          "type": "fire",
+          "node": "Flak_R"
+        },
+        {
+          "time": 2.222,
+          "type": "footfall",
+          "node": "Foot_L0"
+        },
+        {
+          "time": 2.267,
+          "type": "fire",
+          "node": "Flak_L"
+        },
+        {
+          "time": 2.339,
+          "type": "fire",
+          "node": "Heavy_AA"
+        },
+        {
+          "time": 2.38,
+          "type": "launch",
+          "node": "Launcher_L"
+        },
+        {
+          "time": 2.42,
+          "type": "fire",
+          "node": "Cannon_L"
+        },
+        {
+          "time": 2.458,
+          "type": "fire",
+          "node": "Flak_R"
+        },
+        {
+          "time": 2.505,
+          "type": "fire",
+          "node": "Flak_L"
+        },
+        {
+          "time": 2.586,
+          "type": "footfall",
+          "node": "Foot_R2"
+        },
+        {
+          "time": 2.604,
+          "type": "footfall",
+          "node": "Foot_L1"
+        },
+        {
+          "time": 2.62,
+          "type": "fire",
+          "node": "Cannon_R"
+        },
+        {
+          "time": 2.622,
+          "type": "footfall",
+          "node": "Foot_R0"
+        },
+        {
+          "time": 2.63,
+          "type": "launch",
+          "node": "Launcher_R"
+        },
+        {
+          "time": 2.696,
+          "type": "fire",
+          "node": "Flak_R"
+        },
+        {
+          "time": 2.743,
+          "type": "fire",
+          "node": "Flak_L"
+        },
+        {
+          "time": 2.744,
+          "type": "fire",
+          "node": "Heavy_AA"
+        },
+        {
+          "time": 2.82,
+          "type": "fire",
+          "node": "Cannon_L"
+        },
+        {
+          "time": 2.88,
+          "type": "launch",
+          "node": "Launcher_L"
+        },
+        {
+          "time": 2.934,
+          "type": "fire",
+          "node": "Flak_R"
+        },
+        {
+          "time": 2.981,
+          "type": "fire",
+          "node": "Flak_L"
+        },
+        {
+          "time": 2.986,
+          "type": "footfall",
+          "node": "Foot_L2"
+        },
+        {
+          "time": 3.004,
+          "type": "footfall",
+          "node": "Foot_R1"
+        },
+        {
+          "time": 3.02,
+          "type": "fire",
+          "node": "Cannon_R"
+        },
+        {
+          "time": 3.022,
+          "type": "footfall",
+          "node": "Foot_L0"
+        },
+        {
+          "time": 3.149,
+          "type": "fire",
+          "node": "Heavy_AA"
+        },
+        {
+          "time": 3.172,
+          "type": "fire",
+          "node": "Flak_R"
+        },
+        {
+          "time": 3.219,
+          "type": "fire",
+          "node": "Flak_L"
+        },
+        {
+          "time": 3.22,
+          "type": "fire",
+          "node": "Cannon_L"
+        },
+        {
+          "time": 3.386,
+          "type": "footfall",
+          "node": "Foot_R2"
+        },
+        {
+          "time": 3.404,
+          "type": "footfall",
+          "node": "Foot_L1"
+        },
+        {
+          "time": 3.42,
+          "type": "fire",
+          "node": "Cannon_R"
+        },
+        {
+          "time": 3.422,
+          "type": "footfall",
+          "node": "Foot_R0"
+        },
+        {
+          "time": 3.62,
+          "type": "fire",
+          "node": "Cannon_L"
+        },
+        {
+          "time": 3.786,
+          "type": "footfall",
+          "node": "Foot_L2"
+        },
+        {
+          "time": 3.804,
+          "type": "footfall",
+          "node": "Foot_R1"
+        },
+        {
+          "time": 3.82,
+          "type": "fire",
+          "node": "Cannon_R"
+        },
+        {
+          "time": 3.822,
+          "type": "footfall",
+          "node": "Foot_L0"
+        },
+        {
+          "time": 4.02,
+          "type": "fire",
+          "node": "Cannon_L"
+        },
+        {
+          "time": 4.186,
+          "type": "footfall",
+          "node": "Foot_R2"
+        },
+        {
+          "time": 4.204,
+          "type": "footfall",
+          "node": "Foot_L1"
+        },
+        {
+          "time": 4.22,
+          "type": "fire",
+          "node": "Cannon_R"
+        },
+        {
+          "time": 4.222,
+          "type": "footfall",
+          "node": "Foot_R0"
+        },
+        {
+          "time": 4.42,
+          "type": "fire",
+          "node": "Cannon_L"
+        },
+        {
+          "time": 4.586,
+          "type": "footfall",
+          "node": "Foot_L2"
+        },
+        {
+          "time": 4.604,
+          "type": "footfall",
+          "node": "Foot_R1"
+        },
+        {
+          "time": 4.622,
+          "type": "footfall",
+          "node": "Foot_L0"
+        }
+      ]
+    },
+    "T36_Q_Strafe": {
+      "duration": 4.8,
+      "events": [
+        {
+          "time": 0.345,
+          "type": "footfall",
+          "node": "Foot_R0"
+        },
+        {
+          "time": 0.345,
+          "type": "footfall",
+          "node": "Foot_R2"
+        },
+        {
+          "time": 0.345,
+          "type": "footfall",
+          "node": "Foot_L1"
+        },
+        {
+          "time": 0.4,
+          "type": "fire",
+          "node": "Cannon_R"
+        },
+        {
+          "time": 0.6,
+          "type": "fire",
+          "node": "Cannon_L"
+        },
+        {
+          "time": 0.668,
+          "type": "footfall",
+          "node": "Foot_R1"
+        },
+        {
+          "time": 0.668,
+          "type": "footfall",
+          "node": "Foot_L0"
+        },
+        {
+          "time": 0.668,
+          "type": "footfall",
+          "node": "Foot_L2"
+        },
+        {
+          "time": 0.8,
+          "type": "fire",
+          "node": "Cannon_R"
+        },
+        {
+          "time": 0.997,
+          "type": "footfall",
+          "node": "Foot_R0"
+        },
+        {
+          "time": 0.997,
+          "type": "footfall",
+          "node": "Foot_R2"
+        },
+        {
+          "time": 0.997,
+          "type": "footfall",
+          "node": "Foot_L1"
+        },
+        {
+          "time": 1.0,
+          "type": "fire",
+          "node": "Cannon_L"
+        },
+        {
+          "time": 1.2,
+          "type": "fire",
+          "node": "Cannon_R"
+        },
+        {
+          "time": 1.32,
+          "type": "footfall",
+          "node": "Foot_R1"
+        },
+        {
+          "time": 1.32,
+          "type": "footfall",
+          "node": "Foot_L0"
+        },
+        {
+          "time": 1.32,
+          "type": "footfall",
+          "node": "Foot_L2"
+        },
+        {
+          "time": 1.4,
+          "type": "fire",
+          "node": "Cannon_L"
+        },
+        {
+          "time": 1.6,
+          "type": "fire",
+          "node": "Cannon_R"
+        },
+        {
+          "time": 1.649,
+          "type": "footfall",
+          "node": "Foot_R0"
+        },
+        {
+          "time": 1.649,
+          "type": "footfall",
+          "node": "Foot_R2"
+        },
+        {
+          "time": 1.649,
+          "type": "footfall",
+          "node": "Foot_L1"
+        },
+        {
+          "time": 1.8,
+          "type": "fire",
+          "node": "Cannon_L"
+        },
+        {
+          "time": 1.972,
+          "type": "footfall",
+          "node": "Foot_R1"
+        },
+        {
+          "time": 1.972,
+          "type": "footfall",
+          "node": "Foot_L0"
+        },
+        {
+          "time": 1.972,
+          "type": "footfall",
+          "node": "Foot_L2"
+        },
+        {
+          "time": 2.0,
+          "type": "fire",
+          "node": "Cannon_R"
+        },
+        {
+          "time": 2.2,
+          "type": "fire",
+          "node": "Cannon_L"
+        },
+        {
+          "time": 2.4,
+          "type": "fire",
+          "node": "Cannon_R"
+        },
+        {
+          "time": 2.6,
+          "type": "fire",
+          "node": "Cannon_L"
+        },
+        {
+          "time": 2.8,
+          "type": "fire",
+          "node": "Cannon_R"
+        },
+        {
+          "time": 2.815,
+          "type": "footfall",
+          "node": "Foot_R0"
+        },
+        {
+          "time": 2.815,
+          "type": "footfall",
+          "node": "Foot_R2"
+        },
+        {
+          "time": 2.815,
+          "type": "footfall",
+          "node": "Foot_L1"
+        },
+        {
+          "time": 3.0,
+          "type": "fire",
+          "node": "Cannon_L"
+        },
+        {
+          "time": 3.138,
+          "type": "footfall",
+          "node": "Foot_R1"
+        },
+        {
+          "time": 3.138,
+          "type": "footfall",
+          "node": "Foot_L0"
+        },
+        {
+          "time": 3.138,
+          "type": "footfall",
+          "node": "Foot_L2"
+        },
+        {
+          "time": 3.2,
+          "type": "fire",
+          "node": "Cannon_R"
+        },
+        {
+          "time": 3.4,
+          "type": "fire",
+          "node": "Cannon_L"
+        },
+        {
+          "time": 3.474,
+          "type": "footfall",
+          "node": "Foot_R0"
+        },
+        {
+          "time": 3.474,
+          "type": "footfall",
+          "node": "Foot_R2"
+        },
+        {
+          "time": 3.474,
+          "type": "footfall",
+          "node": "Foot_L1"
+        },
+        {
+          "time": 3.6,
+          "type": "fire",
+          "node": "Cannon_R"
+        },
+        {
+          "time": 3.797,
+          "type": "footfall",
+          "node": "Foot_R1"
+        },
+        {
+          "time": 3.797,
+          "type": "footfall",
+          "node": "Foot_L0"
+        },
+        {
+          "time": 3.797,
+          "type": "footfall",
+          "node": "Foot_L2"
+        },
+        {
+          "time": 3.8,
+          "type": "fire",
+          "node": "Cannon_L"
+        },
+        {
+          "time": 4.0,
+          "type": "fire",
+          "node": "Cannon_R"
+        },
+        {
+          "time": 4.133,
+          "type": "footfall",
+          "node": "Foot_R0"
+        },
+        {
+          "time": 4.133,
+          "type": "footfall",
+          "node": "Foot_R2"
+        },
+        {
+          "time": 4.133,
+          "type": "footfall",
+          "node": "Foot_L1"
+        },
+        {
+          "time": 4.2,
+          "type": "fire",
+          "node": "Cannon_L"
+        },
+        {
+          "time": 4.456,
+          "type": "footfall",
+          "node": "Foot_R1"
+        },
+        {
+          "time": 4.456,
+          "type": "footfall",
+          "node": "Foot_L0"
+        },
+        {
+          "time": 4.456,
+          "type": "footfall",
+          "node": "Foot_L2"
+        }
+      ],
+      "cooldownSuggested": 14
+    },
+    "T36_Q_Strafe_Right": {
+      "duration": 4.8,
+      "events": [
+        {
+          "time": 0.345,
+          "type": "footfall",
+          "node": "Foot_R1"
+        },
+        {
+          "time": 0.345,
+          "type": "footfall",
+          "node": "Foot_L0"
+        },
+        {
+          "time": 0.345,
+          "type": "footfall",
+          "node": "Foot_L2"
+        },
+        {
+          "time": 0.4,
+          "type": "fire",
+          "node": "Cannon_R"
+        },
+        {
+          "time": 0.6,
+          "type": "fire",
+          "node": "Cannon_L"
+        },
+        {
+          "time": 0.668,
+          "type": "footfall",
+          "node": "Foot_R0"
+        },
+        {
+          "time": 0.668,
+          "type": "footfall",
+          "node": "Foot_R2"
+        },
+        {
+          "time": 0.668,
+          "type": "footfall",
+          "node": "Foot_L1"
+        },
+        {
+          "time": 0.8,
+          "type": "fire",
+          "node": "Cannon_R"
+        },
+        {
+          "time": 0.997,
+          "type": "footfall",
+          "node": "Foot_R1"
+        },
+        {
+          "time": 0.997,
+          "type": "footfall",
+          "node": "Foot_L0"
+        },
+        {
+          "time": 0.997,
+          "type": "footfall",
+          "node": "Foot_L2"
+        },
+        {
+          "time": 1.0,
+          "type": "fire",
+          "node": "Cannon_L"
+        },
+        {
+          "time": 1.2,
+          "type": "fire",
+          "node": "Cannon_R"
+        },
+        {
+          "time": 1.32,
+          "type": "footfall",
+          "node": "Foot_R0"
+        },
+        {
+          "time": 1.32,
+          "type": "footfall",
+          "node": "Foot_R2"
+        },
+        {
+          "time": 1.32,
+          "type": "footfall",
+          "node": "Foot_L1"
+        },
+        {
+          "time": 1.4,
+          "type": "fire",
+          "node": "Cannon_L"
+        },
+        {
+          "time": 1.6,
+          "type": "fire",
+          "node": "Cannon_R"
+        },
+        {
+          "time": 1.649,
+          "type": "footfall",
+          "node": "Foot_R1"
+        },
+        {
+          "time": 1.649,
+          "type": "footfall",
+          "node": "Foot_L0"
+        },
+        {
+          "time": 1.649,
+          "type": "footfall",
+          "node": "Foot_L2"
+        },
+        {
+          "time": 1.8,
+          "type": "fire",
+          "node": "Cannon_L"
+        },
+        {
+          "time": 1.972,
+          "type": "footfall",
+          "node": "Foot_R0"
+        },
+        {
+          "time": 1.972,
+          "type": "footfall",
+          "node": "Foot_R2"
+        },
+        {
+          "time": 1.972,
+          "type": "footfall",
+          "node": "Foot_L1"
+        },
+        {
+          "time": 2.0,
+          "type": "fire",
+          "node": "Cannon_R"
+        },
+        {
+          "time": 2.2,
+          "type": "fire",
+          "node": "Cannon_L"
+        },
+        {
+          "time": 2.4,
+          "type": "fire",
+          "node": "Cannon_R"
+        },
+        {
+          "time": 2.6,
+          "type": "fire",
+          "node": "Cannon_L"
+        },
+        {
+          "time": 2.8,
+          "type": "fire",
+          "node": "Cannon_R"
+        },
+        {
+          "time": 2.815,
+          "type": "footfall",
+          "node": "Foot_R1"
+        },
+        {
+          "time": 2.815,
+          "type": "footfall",
+          "node": "Foot_L0"
+        },
+        {
+          "time": 2.815,
+          "type": "footfall",
+          "node": "Foot_L2"
+        },
+        {
+          "time": 3.0,
+          "type": "fire",
+          "node": "Cannon_L"
+        },
+        {
+          "time": 3.138,
+          "type": "footfall",
+          "node": "Foot_R0"
+        },
+        {
+          "time": 3.138,
+          "type": "footfall",
+          "node": "Foot_R2"
+        },
+        {
+          "time": 3.138,
+          "type": "footfall",
+          "node": "Foot_L1"
+        },
+        {
+          "time": 3.2,
+          "type": "fire",
+          "node": "Cannon_R"
+        },
+        {
+          "time": 3.4,
+          "type": "fire",
+          "node": "Cannon_L"
+        },
+        {
+          "time": 3.474,
+          "type": "footfall",
+          "node": "Foot_R1"
+        },
+        {
+          "time": 3.474,
+          "type": "footfall",
+          "node": "Foot_L0"
+        },
+        {
+          "time": 3.474,
+          "type": "footfall",
+          "node": "Foot_L2"
+        },
+        {
+          "time": 3.6,
+          "type": "fire",
+          "node": "Cannon_R"
+        },
+        {
+          "time": 3.797,
+          "type": "footfall",
+          "node": "Foot_R0"
+        },
+        {
+          "time": 3.797,
+          "type": "footfall",
+          "node": "Foot_R2"
+        },
+        {
+          "time": 3.797,
+          "type": "footfall",
+          "node": "Foot_L1"
+        },
+        {
+          "time": 3.8,
+          "type": "fire",
+          "node": "Cannon_L"
+        },
+        {
+          "time": 4.0,
+          "type": "fire",
+          "node": "Cannon_R"
+        },
+        {
+          "time": 4.133,
+          "type": "footfall",
+          "node": "Foot_R1"
+        },
+        {
+          "time": 4.133,
+          "type": "footfall",
+          "node": "Foot_L0"
+        },
+        {
+          "time": 4.133,
+          "type": "footfall",
+          "node": "Foot_L2"
+        },
+        {
+          "time": 4.2,
+          "type": "fire",
+          "node": "Cannon_L"
+        },
+        {
+          "time": 4.456,
+          "type": "footfall",
+          "node": "Foot_R0"
+        },
+        {
+          "time": 4.456,
+          "type": "footfall",
+          "node": "Foot_R2"
+        },
+        {
+          "time": 4.456,
+          "type": "footfall",
+          "node": "Foot_L1"
+        }
+      ],
+      "cooldownSuggested": 14
+    },
+    "T36_W_Siege_Lock": {
+      "duration": 5.0,
+      "events": [
+        {
+          "time": 1.55,
+          "type": "fire",
+          "node": "Cannon_R"
+        },
+        {
+          "time": 1.55,
+          "type": "fire",
+          "node": "Cannon_L"
+        },
+        {
+          "time": 2.46,
+          "type": "fire",
+          "node": "Cannon_R"
+        },
+        {
+          "time": 2.46,
+          "type": "fire",
+          "node": "Cannon_L"
+        },
+        {
+          "time": 3.37,
+          "type": "fire",
+          "node": "Cannon_R"
+        },
+        {
+          "time": 3.37,
+          "type": "fire",
+          "node": "Cannon_L"
+        }
+      ],
+      "cooldownSuggested": 25
+    },
+    "T36_E_Airburst": {
+      "duration": 5.2,
+      "events": [
+        {
+          "time": 1.02,
+          "type": "launch",
+          "node": "Launcher_R"
+        },
+        {
+          "time": 1.27,
+          "type": "launch",
+          "node": "Launcher_L"
+        },
+        {
+          "time": 1.46,
+          "type": "fire",
+          "node": "Flak_R"
+        },
+        {
+          "time": 1.507,
+          "type": "fire",
+          "node": "Flak_L"
+        },
+        {
+          "time": 1.52,
+          "type": "launch",
+          "node": "Launcher_R"
+        },
+        {
+          "time": 1.554,
+          "type": "fire",
+          "node": "Heavy_AA"
+        },
+        {
+          "time": 1.698,
+          "type": "fire",
+          "node": "Flak_R"
+        },
+        {
+          "time": 1.745,
+          "type": "fire",
+          "node": "Flak_L"
+        },
+        {
+          "time": 1.77,
+          "type": "launch",
+          "node": "Launcher_L"
+        },
+        {
+          "time": 1.89,
+          "type": "airburst",
+          "node": "Launcher_R"
+        },
+        {
+          "time": 1.936,
+          "type": "fire",
+          "node": "Flak_R"
+        },
+        {
+          "time": 1.959,
+          "type": "fire",
+          "node": "Heavy_AA"
+        },
+        {
+          "time": 1.983,
+          "type": "fire",
+          "node": "Flak_L"
+        },
+        {
+          "time": 2.02,
+          "type": "launch",
+          "node": "Launcher_R"
+        },
+        {
+          "time": 2.14,
+          "type": "airburst",
+          "node": "Launcher_L"
+        },
+        {
+          "time": 2.174,
+          "type": "fire",
+          "node": "Flak_R"
+        },
+        {
+          "time": 2.221,
+          "type": "fire",
+          "node": "Flak_L"
+        },
+        {
+          "time": 2.27,
+          "type": "launch",
+          "node": "Launcher_L"
+        },
+        {
+          "time": 2.364,
+          "type": "fire",
+          "node": "Heavy_AA"
+        },
+        {
+          "time": 2.39,
+          "type": "airburst",
+          "node": "Launcher_R"
+        },
+        {
+          "time": 2.412,
+          "type": "fire",
+          "node": "Flak_R"
+        },
+        {
+          "time": 2.459,
+          "type": "fire",
+          "node": "Flak_L"
+        },
+        {
+          "time": 2.52,
+          "type": "launch",
+          "node": "Launcher_R"
+        },
+        {
+          "time": 2.64,
+          "type": "airburst",
+          "node": "Launcher_L"
+        },
+        {
+          "time": 2.65,
+          "type": "fire",
+          "node": "Flak_R"
+        },
+        {
+          "time": 2.697,
+          "type": "fire",
+          "node": "Flak_L"
+        },
+        {
+          "time": 2.769,
+          "type": "fire",
+          "node": "Heavy_AA"
+        },
+        {
+          "time": 2.77,
+          "type": "launch",
+          "node": "Launcher_L"
+        },
+        {
+          "time": 2.888,
+          "type": "fire",
+          "node": "Flak_R"
+        },
+        {
+          "time": 2.89,
+          "type": "airburst",
+          "node": "Launcher_R"
+        },
+        {
+          "time": 2.935,
+          "type": "fire",
+          "node": "Flak_L"
+        },
+        {
+          "time": 3.126,
+          "type": "fire",
+          "node": "Flak_R"
+        },
+        {
+          "time": 3.14,
+          "type": "airburst",
+          "node": "Launcher_L"
+        },
+        {
+          "time": 3.173,
+          "type": "fire",
+          "node": "Flak_L"
+        },
+        {
+          "time": 3.174,
+          "type": "fire",
+          "node": "Heavy_AA"
+        },
+        {
+          "time": 3.364,
+          "type": "fire",
+          "node": "Flak_R"
+        },
+        {
+          "time": 3.39,
+          "type": "airburst",
+          "node": "Launcher_R"
+        },
+        {
+          "time": 3.411,
+          "type": "fire",
+          "node": "Flak_L"
+        },
+        {
+          "time": 3.579,
+          "type": "fire",
+          "node": "Heavy_AA"
+        },
+        {
+          "time": 3.602,
+          "type": "fire",
+          "node": "Flak_R"
+        },
+        {
+          "time": 3.64,
+          "type": "airburst",
+          "node": "Launcher_L"
+        },
+        {
+          "time": 3.649,
+          "type": "fire",
+          "node": "Flak_L"
+        }
+      ],
+      "cooldownSuggested": 32
+    },
+    "T36_F_Impact_Leap": {
+      "duration": 4.2,
+      "events": [
+        {
+          "time": 1.04,
+          "type": "takeoff",
+          "node": "Chassis"
+        },
+        {
+          "time": 2.06,
+          "type": "impact",
+          "node": "Chassis"
+        }
+      ],
+      "cooldownSuggested": 30,
+      "rootTravel": 1.59
+    },
+    "T36_R_Iron_Cyclone": {
+      "duration": 7.2,
+      "events": [
+        {
+          "time": 1.02,
+          "type": "fire",
+          "node": "Cannon_R"
+        },
+        {
+          "time": 1.04,
+          "type": "pulse",
+          "node": "Chassis"
+        },
+        {
+          "time": 1.14,
+          "type": "fire",
+          "node": "Cannon_L"
+        },
+        {
+          "time": 1.26,
+          "type": "fire",
+          "node": "Cannon_R"
+        },
+        {
+          "time": 1.38,
+          "type": "fire",
+          "node": "Cannon_L"
+        },
+        {
+          "time": 1.5,
+          "type": "fire",
+          "node": "Cannon_R"
+        },
+        {
+          "time": 1.62,
+          "type": "fire",
+          "node": "Cannon_L"
+        },
+        {
+          "time": 1.74,
+          "type": "fire",
+          "node": "Cannon_R"
+        },
+        {
+          "time": 1.81,
+          "type": "fire",
+          "node": "Flak_R"
+        },
+        {
+          "time": 1.857,
+          "type": "fire",
+          "node": "Flak_L"
+        },
+        {
+          "time": 1.86,
+          "type": "fire",
+          "node": "Cannon_L"
+        },
+        {
+          "time": 1.904,
+          "type": "fire",
+          "node": "Heavy_AA"
+        },
+        {
+          "time": 1.98,
+          "type": "fire",
+          "node": "Cannon_R"
+        },
+        {
+          "time": 2.048,
+          "type": "fire",
+          "node": "Flak_R"
+        },
+        {
+          "time": 2.095,
+          "type": "fire",
+          "node": "Flak_L"
+        },
+        {
+          "time": 2.1,
+          "type": "fire",
+          "node": "Cannon_L"
+        },
+        {
+          "time": 2.14,
+          "type": "launch",
+          "node": "Launcher_R"
+        },
+        {
+          "time": 2.22,
+          "type": "fire",
+          "node": "Cannon_R"
+        },
+        {
+          "time": 2.286,
+          "type": "fire",
+          "node": "Flak_R"
+        },
+        {
+          "time": 2.309,
+          "type": "fire",
+          "node": "Heavy_AA"
+        },
+        {
+          "time": 2.333,
+          "type": "fire",
+          "node": "Flak_L"
+        },
+        {
+          "time": 2.34,
+          "type": "fire",
+          "node": "Cannon_L"
+        },
+        {
+          "time": 2.39,
+          "type": "launch",
+          "node": "Launcher_L"
+        },
+        {
+          "time": 2.46,
+          "type": "fire",
+          "node": "Cannon_R"
+        },
+        {
+          "time": 2.524,
+          "type": "fire",
+          "node": "Flak_R"
+        },
+        {
+          "time": 2.571,
+          "type": "fire",
+          "node": "Flak_L"
+        },
+        {
+          "time": 2.58,
+          "type": "fire",
+          "node": "Cannon_L"
+        },
+        {
+          "time": 2.64,
+          "type": "launch",
+          "node": "Launcher_R"
+        },
+        {
+          "time": 2.7,
+          "type": "fire",
+          "node": "Cannon_R"
+        },
+        {
+          "time": 2.714,
+          "type": "fire",
+          "node": "Heavy_AA"
+        },
+        {
+          "time": 2.762,
+          "type": "fire",
+          "node": "Flak_R"
+        },
+        {
+          "time": 2.809,
+          "type": "fire",
+          "node": "Flak_L"
+        },
+        {
+          "time": 2.82,
+          "type": "fire",
+          "node": "Cannon_L"
+        },
+        {
+          "time": 2.89,
+          "type": "launch",
+          "node": "Launcher_L"
+        },
+        {
+          "time": 2.94,
+          "type": "fire",
+          "node": "Cannon_R"
+        },
+        {
+          "time": 3.0,
+          "type": "fire",
+          "node": "Flak_R"
+        },
+        {
+          "time": 3.047,
+          "type": "fire",
+          "node": "Flak_L"
+        },
+        {
+          "time": 3.06,
+          "type": "fire",
+          "node": "Cannon_L"
+        },
+        {
+          "time": 3.119,
+          "type": "fire",
+          "node": "Heavy_AA"
+        },
+        {
+          "time": 3.14,
+          "type": "launch",
+          "node": "Launcher_R"
+        },
+        {
+          "time": 3.18,
+          "type": "fire",
+          "node": "Cannon_R"
+        },
+        {
+          "time": 3.238,
+          "type": "fire",
+          "node": "Flak_R"
+        },
+        {
+          "time": 3.285,
+          "type": "fire",
+          "node": "Flak_L"
+        },
+        {
+          "time": 3.3,
+          "type": "fire",
+          "node": "Cannon_L"
+        },
+        {
+          "time": 3.39,
+          "type": "launch",
+          "node": "Launcher_L"
+        },
+        {
+          "time": 3.42,
+          "type": "fire",
+          "node": "Cannon_R"
+        },
+        {
+          "time": 3.42,
+          "type": "pulse",
+          "node": "Chassis"
+        },
+        {
+          "time": 3.476,
+          "type": "fire",
+          "node": "Flak_R"
+        },
+        {
+          "time": 3.523,
+          "type": "fire",
+          "node": "Flak_L"
+        },
+        {
+          "time": 3.524,
+          "type": "fire",
+          "node": "Heavy_AA"
+        },
+        {
+          "time": 3.54,
+          "type": "fire",
+          "node": "Cannon_L"
+        },
+        {
+          "time": 3.64,
+          "type": "launch",
+          "node": "Launcher_R"
+        },
+        {
+          "time": 3.66,
+          "type": "fire",
+          "node": "Cannon_R"
+        },
+        {
+          "time": 3.714,
+          "type": "fire",
+          "node": "Flak_R"
+        },
+        {
+          "time": 3.761,
+          "type": "fire",
+          "node": "Flak_L"
+        },
+        {
+          "time": 3.78,
+          "type": "fire",
+          "node": "Cannon_L"
+        },
+        {
+          "time": 3.89,
+          "type": "launch",
+          "node": "Launcher_L"
+        },
+        {
+          "time": 3.9,
+          "type": "fire",
+          "node": "Cannon_R"
+        },
+        {
+          "time": 3.929,
+          "type": "fire",
+          "node": "Heavy_AA"
+        },
+        {
+          "time": 3.952,
+          "type": "fire",
+          "node": "Flak_R"
+        },
+        {
+          "time": 3.999,
+          "type": "fire",
+          "node": "Flak_L"
+        },
+        {
+          "time": 4.02,
+          "type": "fire",
+          "node": "Cannon_L"
+        },
+        {
+          "time": 4.14,
+          "type": "fire",
+          "node": "Cannon_R"
+        },
+        {
+          "time": 4.26,
+          "type": "fire",
+          "node": "Cannon_L"
+        },
+        {
+          "time": 4.38,
+          "type": "fire",
+          "node": "Cannon_R"
+        },
+        {
+          "time": 4.5,
+          "type": "fire",
+          "node": "Cannon_L"
+        },
+        {
+          "time": 4.62,
+          "type": "fire",
+          "node": "Cannon_R"
+        },
+        {
+          "time": 4.74,
+          "type": "fire",
+          "node": "Cannon_L"
+        },
+        {
+          "time": 4.86,
+          "type": "fire",
+          "node": "Cannon_R"
+        },
+        {
+          "time": 4.98,
+          "type": "fire",
+          "node": "Cannon_L"
+        },
+        {
+          "time": 5.1,
+          "type": "fire",
+          "node": "Cannon_R"
+        },
+        {
+          "time": 5.22,
+          "type": "fire",
+          "node": "Cannon_L"
+        },
+        {
+          "time": 5.34,
+          "type": "fire",
+          "node": "Cannon_R"
+        },
+        {
+          "time": 5.46,
+          "type": "fire",
+          "node": "Cannon_L"
+        },
+        {
+          "time": 5.58,
+          "type": "fire",
+          "node": "Cannon_R"
+        },
+        {
+          "time": 5.7,
+          "type": "fire",
+          "node": "Cannon_L"
+        },
+        {
+          "time": 5.79,
+          "type": "pulse",
+          "node": "Chassis"
+        }
+      ],
+      "cooldownSuggested": 85
+    },
+    "T36_Dodge_Left": {
+      "duration": 0.6,
+      "events": [
+        {
+          "time": 0.325,
+          "type": "footfall",
+          "node": "Foot_R0"
+        },
+        {
+          "time": 0.325,
+          "type": "footfall",
+          "node": "Foot_R2"
+        },
+        {
+          "time": 0.325,
+          "type": "footfall",
+          "node": "Foot_L1"
+        },
+        {
+          "time": 0.6,
+          "type": "footfall",
+          "node": "Foot_R1"
+        },
+        {
+          "time": 0.6,
+          "type": "footfall",
+          "node": "Foot_L0"
+        },
+        {
+          "time": 0.6,
+          "type": "footfall",
+          "node": "Foot_L2"
+        }
+      ],
+      "cooldownSuggested": 5
+    },
+    "T36_Dodge_Right": {
+      "duration": 0.6,
+      "events": [
+        {
+          "time": 0.325,
+          "type": "footfall",
+          "node": "Foot_R1"
+        },
+        {
+          "time": 0.325,
+          "type": "footfall",
+          "node": "Foot_L0"
+        },
+        {
+          "time": 0.325,
+          "type": "footfall",
+          "node": "Foot_L2"
+        },
+        {
+          "time": 0.6,
+          "type": "footfall",
+          "node": "Foot_R0"
+        },
+        {
+          "time": 0.6,
+          "type": "footfall",
+          "node": "Foot_R2"
+        },
+        {
+          "time": 0.6,
+          "type": "footfall",
+          "node": "Foot_L1"
+        }
+      ],
+      "cooldownSuggested": 5
+    },
+    "T36_Roof_Hunter": {
+      "duration": 3.0,
+      "events": [
+        {
+          "time": 1.03,
+          "type": "fire",
+          "node": "Heavy_AA"
+        }
+      ]
+    },
+    "T36_Climb": {
+      "duration": 2.4,
+      "events": [
+        {
+          "time": 0.186,
+          "type": "footfall",
+          "node": "Foot_R2"
+        },
+        {
+          "time": 0.204,
+          "type": "footfall",
+          "node": "Foot_L1"
+        },
+        {
+          "time": 0.222,
+          "type": "footfall",
+          "node": "Foot_R0"
+        },
+        {
+          "time": 0.586,
+          "type": "footfall",
+          "node": "Foot_L2"
+        },
+        {
+          "time": 0.604,
+          "type": "footfall",
+          "node": "Foot_R1"
+        },
+        {
+          "time": 0.622,
+          "type": "footfall",
+          "node": "Foot_L0"
+        },
+        {
+          "time": 0.986,
+          "type": "footfall",
+          "node": "Foot_R2"
+        },
+        {
+          "time": 1.004,
+          "type": "footfall",
+          "node": "Foot_L1"
+        },
+        {
+          "time": 1.022,
+          "type": "footfall",
+          "node": "Foot_R0"
+        },
+        {
+          "time": 1.386,
+          "type": "footfall",
+          "node": "Foot_L2"
+        },
+        {
+          "time": 1.404,
+          "type": "footfall",
+          "node": "Foot_R1"
+        },
+        {
+          "time": 1.422,
+          "type": "footfall",
+          "node": "Foot_L0"
+        },
+        {
+          "time": 1.786,
+          "type": "footfall",
+          "node": "Foot_R2"
+        },
+        {
+          "time": 1.804,
+          "type": "footfall",
+          "node": "Foot_L1"
+        },
+        {
+          "time": 1.822,
+          "type": "footfall",
+          "node": "Foot_R0"
+        },
+        {
+          "time": 2.186,
+          "type": "footfall",
+          "node": "Foot_L2"
+        },
+        {
+          "time": 2.204,
+          "type": "footfall",
+          "node": "Foot_R1"
+        },
+        {
+          "time": 2.222,
+          "type": "footfall",
+          "node": "Foot_L0"
+        }
+      ],
+      "slope": 0.21
+    },
+    "T36_High_Ground": {
+      "duration": 2.4,
+      "events": []
+    },
+    "T36_Immobilized": {
+      "duration": 3.2,
+      "events": [
+        {
+          "time": 1.01,
+          "type": "fire",
+          "node": "Cannon_R"
+        },
+        {
+          "time": 1.21,
+          "type": "fire",
+          "node": "Cannon_L"
+        },
+        {
+          "time": 1.41,
+          "type": "fire",
+          "node": "Cannon_R"
+        },
+        {
+          "time": 1.61,
+          "type": "fire",
+          "node": "Cannon_L"
+        },
+        {
+          "time": 1.81,
+          "type": "fire",
+          "node": "Cannon_R"
+        },
+        {
+          "time": 2.01,
+          "type": "fire",
+          "node": "Cannon_L"
+        },
+        {
+          "time": 2.21,
+          "type": "fire",
+          "node": "Cannon_R"
+        },
+        {
+          "time": 2.41,
+          "type": "fire",
+          "node": "Cannon_L"
+        }
+      ]
+    },
+    "T36_Damage_R0": {
+      "duration": 0.8,
+      "events": [],
+      "layer": "single leg"
+    },
+    "T36_Damage_R1": {
+      "duration": 0.8,
+      "events": [],
+      "layer": "single leg"
+    },
+    "T36_Damage_R2": {
+      "duration": 0.8,
+      "events": [],
+      "layer": "single leg"
+    },
+    "T36_Damage_L0": {
+      "duration": 0.8,
+      "events": [],
+      "layer": "single leg"
+    },
+    "T36_Damage_L1": {
+      "duration": 0.8,
+      "events": [],
+      "layer": "single leg"
+    },
+    "T36_Damage_L2": {
+      "duration": 0.8,
+      "events": [],
+      "layer": "single leg"
+    },
+    "T36_Idle": {
+      "duration": 3.2,
+      "events": []
+    }
+  }
+}

@@ -1,171 +1,750 @@
 /* Màn hình toàn trang: bắt đầu, tạm dừng, kết thúc, thẻ (card), nút chế độ. */
 .screen {
-  position: fixed;
-  inset: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: rgba(5, 6, 14, 0.78);
-  padding: 14px;
-  overflow: auto;
+    position: fixed;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(5, 6, 14, 0.78);
+    padding: 14px;
+    overflow: auto;
 }
 .screen[hidden] {
-  display: none;
+    display: none;
 }
 .card {
-  background: #0c1122;
-  border: 1px solid #33426a;
-  border-radius: 10px;
-  padding: 22px 26px;
-  width: min(640px, 100%);
-  margin: auto;
+    background: #0c1122;
+    border: 1px solid #33426a;
+    border-radius: 10px;
+    padding: 22px 26px;
+    width: min(640px, 100%);
+    margin: auto;
 }
 .card h1 {
-  font-size: 30px;
-  letter-spacing: 0.02em;
-  line-height: 1.1;
+    font-size: 30px;
+    letter-spacing: 0.02em;
+    line-height: 1.1;
 }
 .card h2 {
-  font-size: 22px;
-  margin-bottom: 8px;
+    font-size: 22px;
+    margin-bottom: 8px;
 }
 .card p {
-  color: #b4c0e2;
-  margin-top: 8px;
+    color: #b4c0e2;
+    margin-top: 8px;
 }
 #diff {
-  display: grid;
-  grid-template-columns: 1fr 2fr;
-  gap: 8px;
-  margin-top: 14px;
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 8px;
+    margin-top: 14px;
 }
 #diff button {
-  padding: 9px 8px;
-  text-align: center;
+    padding: 9px 8px;
+    text-align: center;
 }
 #diff b {
-  display: block;
-  font-size: 17px;
+    display: block;
+    font-size: 17px;
 }
 #diff small {
-  color: #9aa7cc;
+    color: #9aa7cc;
 }
 #diff [data-k="2"] b {
-  color: #ff9d8c;
+    color: #ff9d8c;
 }
 #diff button[aria-pressed="true"] {
-  background: #0f4a63;
-  border-color: #5fd8ff;
-  box-shadow: inset 0 0 0 1px #5fd8ff;
+    background: #0f4a63;
+    border-color: #5fd8ff;
+    box-shadow: inset 0 0 0 1px #5fd8ff;
 }
 #diff button[data-k="2"][aria-pressed="true"] {
-  background: #4a1b24;
-  border-color: #ff6a55;
-  box-shadow: inset 0 0 0 1px #ff6a55;
+    background: #4a1b24;
+    border-color: #ff6a55;
+    box-shadow: inset 0 0 0 1px #ff6a55;
 }
 #diff [aria-pressed="true"] small {
-  color: #e6ecff;
+    color: #e6ecff;
 }
 #wt.asia {
-  color: #ff9d8c;
+    color: #ff9d8c;
 }
 #modes {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 8px;
-  margin-top: 14px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-top: 14px;
 }
 #modes button {
-  padding: 10px 8px;
-  text-align: center;
+    padding: 10px 8px;
+    text-align: center;
 }
 #modes b {
-  display: block;
-  font-size: 17px;
+    display: block;
+    font-size: 17px;
 }
 #modes small {
-  color: #9aa7cc;
+    color: #9aa7cc;
 }
 #tutBtn {
-  display: block;
-  width: 100%;
-  margin-top: 14px;
-  padding: 11px 10px;
-  border: 2px solid #5fd8ff;
-  background: linear-gradient(180deg, #14405a, #10273f);
+    display: block;
+    width: 100%;
+    margin-top: 14px;
+    padding: 11px 10px;
+    border: 2px solid #5fd8ff;
+    background: linear-gradient(180deg, #14405a, #10273f);
 }
 #tutBtn b {
-  display: block;
-  font-size: 19px;
-  color: #9fecff;
+    display: block;
+    font-size: 19px;
+    color: #9fecff;
 }
 #tutBtn small {
-  color: #c6d8f5;
+    color: #c6d8f5;
 }
 #tutBtn:disabled {
-  border-color: #2a3556;
+    border-color: #2a3556;
 }
 #galBtn {
-  display: block;
-  width: 100%;
-  margin-top: 8px;
-  padding: 9px 8px;
-  border-color: #d9a8ff;
+    display: block;
+    width: 100%;
+    margin-top: 8px;
+    padding: 9px 8px;
+    border-color: #d9a8ff;
 }
 #galBtn b {
-  display: block;
-  font-size: 17px;
-  color: #e6c8ff;
+    display: block;
+    font-size: 17px;
+    color: #e6c8ff;
 }
 #galBtn small {
-  color: #9aa7cc;
+    color: #9aa7cc;
 }
 #demoBtn {
-  display: block;
-  width: 100%;
-  margin-top: 8px;
-  padding: 9px 8px;
-  border-color: #ffb43a;
+    display: block;
+    width: 100%;
+    margin-top: 8px;
+    padding: 9px 8px;
+    border-color: #ffb43a;
 }
 #demoBtn b {
-  display: block;
-  font-size: 17px;
-  color: #ffd070;
+    display: block;
+    font-size: 17px;
+    color: #ffd070;
 }
 #demoBtn small {
-  color: #9aa7cc;
+    color: #9aa7cc;
 }
 .keys {
-  display: grid;
-  grid-template-columns: auto 1fr;
-  gap: 3px 12px;
-  margin-top: 14px;
-  font-size: 12px;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 3px 12px;
+    margin-top: 14px;
+    font-size: 12px;
 }
 .keys dt {
-  color: #5fd8ff;
-  font-weight: 600;
+    color: #5fd8ff;
+    font-weight: 600;
 }
 .keys dd {
-  color: #b4c0e2;
+    color: #b4c0e2;
 }
 #wxLevel,
 #stockLevel {
-  font: inherit;
-  background: #18213a;
-  color: inherit;
-  border: 1px solid #33426a;
-  border-radius: 4px;
-  padding: 3px 6px;
+    font: inherit;
+    background: #18213a;
+    color: inherit;
+    border: 1px solid #33426a;
+    border-radius: 4px;
+    padding: 3px 6px;
 }
 #load {
-  margin-top: 12px;
-  color: #ffb43a;
-  min-height: 19px;
+    margin-top: 12px;
+    color: #ffb43a;
+    min-height: 19px;
 }
 .row {
-  display: flex;
-  gap: 8px;
-  margin-top: 16px;
-  flex-wrap: wrap;
+    display: flex;
+    gap: 8px;
+    margin-top: 16px;
+    flex-wrap: wrap;
 }
+
+/* ---------- Màn hình vào game (#start) ---------- */
+#start {
+    --c: #5fe1ff;
+    --c2: #8af0ff;
+    --o: #ff9838;
+    --line: rgba(95, 225, 255, 0.22);
+    --glass: rgba(8, 18, 30, 0.72);
+    padding: 0;
+    display: block;
+    background: #04070d;
+    overflow-x: hidden;
+    overflow-y: auto;
+    user-select: none;
+}
+#start[hidden] {
+    display: none;
+}
+#start .st-bg {
+    position: fixed;
+    inset: 0;
+    background:
+            linear-gradient(90deg, rgba(3, 7, 14, 0.97) 0%, rgba(3, 7, 14, 0.88) 22%, rgba(3, 7, 14, 0.3) 36%, rgba(3, 7, 14, 0) 48%),
+            linear-gradient(0deg, rgba(3, 7, 14, 0.92) 0%, rgba(3, 7, 14, 0) 24%),
+            linear-gradient(180deg, rgba(3, 7, 14, 0.7) 0%, rgba(3, 7, 14, 0) 16%),
+            url(../assets/giao_dien/man_vao_game.jpg) right -14vw top 38% / auto max(106%, 62vw) no-repeat,
+            #04070d;
+    animation: stZoom 40s ease-in-out infinite alternate;
+}
+@keyframes stZoom {
+    from { transform: scale(1); }
+    to { transform: scale(1.05); }
+}
+#start .st-top {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 22px clamp(18px, 3.6vw, 52px) 0;
+}
+#start .st-logo {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    font: 700 18px/1 "CP", sans-serif;
+    letter-spacing: 0.32em;
+    color: #eaf6ff;
+}
+#start .st-logo svg {
+    width: 40px;
+    height: 36px;
+    fill: none;
+    stroke: var(--c);
+    stroke-width: 3;
+    stroke-linejoin: round;
+    filter: drop-shadow(0 0 6px rgba(95, 225, 255, 0.5));
+}
+#start .st-tools {
+    display: flex;
+    gap: 10px;
+}
+#start button {
+    font-family: "BV", sans-serif;
+    color: #eaf2ff;
+}
+#start svg {
+    stroke: currentColor;
+    fill: none;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+#start .st-tool {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    height: 44px;
+    padding: 0 16px;
+    background: rgba(6, 14, 24, 0.66);
+    border: 1px solid rgba(160, 200, 230, 0.28);
+    border-radius: 3px;
+    font-weight: 600;
+    font-size: 15px;
+    backdrop-filter: blur(4px);
+}
+#start .st-tool svg {
+    width: 20px;
+    height: 20px;
+}
+#start .st-tool.st-sq {
+    width: 44px;
+    padding: 0;
+    justify-content: center;
+}
+#start .st-tool:hover,
+#start .st-link:hover {
+    border-color: var(--c);
+    color: #fff;
+}
+#start .st-main {
+    position: relative;
+    width: min(400px, 100% - 36px);
+    margin: clamp(40px, 11vh, 120px) 0 0 clamp(18px, 3.6vw, 52px);
+    padding-bottom: 110px;
+}
+#start .st-eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    font: 700 12px/1 "BV", sans-serif;
+    letter-spacing: 0.24em;
+    color: var(--c);
+}
+#start .st-eyebrow i {
+    width: 4px;
+    height: 11px;
+    background: var(--o);
+}
+#start .st-eyebrow i:nth-child(3) {
+    margin-right: 13px;
+}
+#start .st-title {
+    margin-top: 16px;
+    font: 700 clamp(38px, 4.1vw, 52px)/1.06 "CP", sans-serif;
+    letter-spacing: 0.01em;
+    color: #fff;
+    text-shadow: 0 3px 24px rgba(0, 0, 0, 0.6);
+}
+#start .st-title span {
+    display: block;
+    color: var(--c);
+    text-shadow: 0 0 26px rgba(95, 225, 255, 0.35);
+}
+#start .st-brief {
+    margin: 20px 0 0 2px;
+    padding: 2px 0 2px 13px;
+    border-left: 2px solid rgba(160, 200, 230, 0.45);
+    display: flex;
+    flex-direction: column;
+}
+#start .st-brief b {
+    font-size: 16px;
+    font-weight: 700;
+    color: #f2f7ff;
+    margin-bottom: 4px;
+}
+#start .st-brief small {
+    font-size: 12px;
+    color: #a9b7cf;
+}
+#start .st-label {
+    margin-top: 26px;
+    font: 700 11.5px/1 "BV", sans-serif;
+    letter-spacing: 0.18em;
+    color: #aebcd3;
+}
+#start #modes,
+#start #diff {
+    display: grid;
+    gap: 8px;
+    margin-top: 10px;
+}
+#start #modes {
+    grid-template-columns: repeat(3, 1fr);
+}
+#start #diff {
+    grid-template-columns: 1fr 1fr;
+}
+#start #modes button,
+#start #diff button {
+    position: relative;
+    background: var(--glass);
+    border: 1px solid rgba(140, 180, 210, 0.22);
+    border-radius: 2px;
+    text-align: center;
+    transition: border-color 0.15s, background 0.15s;
+}
+#start #modes button {
+    height: 72px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+#start #modes b {
+    font: 700 19px/1.2 "CP", sans-serif;
+    color: #eef5ff;
+}
+#start #modes small {
+    margin-top: 3px;
+    font-size: 12px;
+    color: #93a3bd;
+}
+#start #diff button {
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    padding: 0 10px;
+}
+#start #diff svg {
+    width: 19px;
+    height: 19px;
+    color: #c9d6ea;
+}
+#start #diff b {
+    font: 700 15px/1 "BV", sans-serif;
+    color: #eef5ff;
+}
+#start #diff em {
+    font-style: normal;
+    font-weight: 700;
+    font-size: 13px;
+    color: #ff7a5c;
+}
+#start #modes button[aria-checked="true"],
+#start #diff button[aria-pressed="true"] {
+    background: linear-gradient(180deg, rgba(20, 78, 98, 0.75), rgba(10, 44, 60, 0.75));
+    border-color: var(--c);
+    box-shadow: inset 0 0 0 1px rgba(95, 225, 255, 0.35), 0 0 18px rgba(95, 225, 255, 0.12);
+}
+#start #modes button[aria-checked="true"]::after,
+#start #diff button[aria-pressed="true"]::after {
+    content: "";
+    position: absolute;
+    top: 3px;
+    right: 3px;
+    border: 5px solid var(--c);
+    border-bottom-color: transparent;
+    border-left-color: transparent;
+}
+#start #modes button[aria-checked="true"] b,
+#start #diff button[aria-pressed="true"] b {
+    color: var(--c2);
+}
+#start #diff button[data-k="2"][aria-pressed="true"] {
+    background: linear-gradient(180deg, rgba(98, 30, 30, 0.78), rgba(58, 16, 20, 0.78));
+    border-color: #ff6a55;
+    box-shadow: inset 0 0 0 1px rgba(255, 106, 85, 0.35);
+}
+#start #diff button[data-k="2"][aria-pressed="true"]::after {
+    border-top-color: #ff6a55;
+    border-right-color: #ff6a55;
+}
+#start #diff button[data-k="2"][aria-pressed="true"] b {
+    color: #ffb4a4;
+}
+#start .st-play {
+    margin-top: 24px;
+    width: 100%;
+    height: 54px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 26px 0 22px;
+    background: linear-gradient(180deg, #ffa24a, #f78a2a);
+    border: 0;
+    border-radius: 0;
+    clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px));
+    color: #1a1206;
+    font: 700 19px/1 "BV", sans-serif;
+    letter-spacing: 0.2em;
+    box-shadow: 0 8px 28px rgba(255, 140, 40, 0.25);
+    transition: filter 0.15s, transform 0.1s;
+}
+#start .st-play svg {
+    width: 22px;
+    height: 22px;
+    stroke-width: 2;
+}
+#start .st-play span {
+    flex: 1;
+    text-align: center;
+    padding-left: 0.2em;
+}
+#start .st-play:hover:not(:disabled) {
+    filter: brightness(1.08);
+    background: linear-gradient(180deg, #ffad5c, #ff9535);
+}
+#start .st-play:active:not(:disabled) {
+    transform: translateY(1px);
+}
+#start .st-play:disabled {
+    filter: grayscale(0.7) brightness(0.6);
+    cursor: progress;
+}
+#start #load {
+    margin-top: 10px;
+    min-height: 18px;
+    font-size: 12px;
+    color: #ffb45e;
+}
+#start .st-foot {
+    position: fixed;
+    left: clamp(18px, 3.6vw, 52px);
+    right: clamp(18px, 3.6vw, 52px);
+    bottom: 0;
+    height: 74px;
+    display: flex;
+    align-items: center;
+    gap: clamp(14px, 3vw, 40px);
+    border-top: 1px solid rgba(160, 200, 230, 0.2);
+}
+#start .st-link {
+    width: auto;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 0;
+    background: none;
+    border: 0;
+    font-weight: 700;
+    font-size: 14px;
+    white-space: nowrap;
+}
+#start .st-link svg {
+    width: 21px;
+    height: 21px;
+    color: var(--c);
+}
+#start .st-link:disabled {
+    opacity: 0.45;
+}
+#start .st-ver {
+    margin-left: auto;
+    font: 700 13px/1 "CP", sans-serif;
+    color: #c9d6ea;
+    letter-spacing: 0.06em;
+}
+#start .st-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 5;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    background: rgba(2, 5, 10, 0.66);
+    backdrop-filter: blur(3px);
+}
+#start .st-modal[hidden] {
+    display: none;
+}
+#start .st-sheet {
+    width: min(520px, 100%);
+    max-height: calc(100vh - 32px);
+    overflow-y: auto;
+    background: rgba(8, 16, 27, 0.96);
+    border: 1px solid var(--line);
+    border-top: 2px solid var(--c);
+    padding: 18px 22px 22px;
+    user-select: text;
+}
+#start .st-sheet.st-wide {
+    width: min(760px, 100%);
+}
+#start .st-sheet-h {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 6px;
+}
+#start .st-sheet h2 {
+    font: 700 20px/1.2 "CP", sans-serif;
+    letter-spacing: 0.04em;
+}
+#start .st-sheet h3 {
+    margin-top: 18px;
+    font: 700 13px/1 "BV", sans-serif;
+    letter-spacing: 0.16em;
+    color: var(--c);
+    text-transform: uppercase;
+}
+#start .st-x {
+    width: 36px;
+    height: 36px;
+    font-size: 22px;
+    line-height: 1;
+    background: none;
+    border: 1px solid rgba(160, 200, 230, 0.25);
+}
+#start .st-row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 13px 0;
+    border-bottom: 1px solid rgba(160, 200, 230, 0.12);
+}
+#start .st-row > span {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+#start .st-row b {
+    font-size: 14px;
+}
+#start .st-row small {
+    font-size: 12px;
+    color: #93a3bd;
+}
+#start .st-row select {
+    font: inherit;
+    max-width: 48%;
+    background: #101d30;
+    color: #eaf2ff;
+    border: 1px solid rgba(160, 200, 230, 0.3);
+    border-radius: 2px;
+    padding: 7px 8px;
+}
+#start .st-chk input {
+    width: 18px;
+    height: 18px;
+    accent-color: var(--c);
+    flex: none;
+}
+#start .st-lore p {
+    margin-top: 8px;
+    color: #b9c6dc;
+}
+#start .keys {
+    font-size: 12.5px;
+}
+@media (max-width: 760px) {
+    #start .st-bg {
+        background:
+                linear-gradient(0deg, rgba(3, 7, 14, 0.97) 0%, rgba(3, 7, 14, 0.86) 48%, rgba(3, 7, 14, 0.25) 75%, rgba(3, 7, 14, 0.55) 100%),
+                url(../assets/giao_dien/man_vao_game_nho.jpg) 55% 0 / auto 62vh no-repeat,
+                #04070d;
+        animation: none;
+    }
+    #start .st-tool span {
+        display: none;
+    }
+    #start .st-tool {
+        width: 44px;
+        padding: 0;
+        justify-content: center;
+    }
+    #start .st-logo {
+        font-size: 15px;
+        letter-spacing: 0.24em;
+    }
+    #start .st-main {
+        margin-top: 30vh;
+        padding-bottom: 24px;
+    }
+    #start .st-foot {
+        position: relative;
+        left: auto;
+        right: auto;
+        margin: 0 18px;
+        height: auto;
+        padding: 10px 0 18px;
+        flex-wrap: wrap;
+        gap: 6px 18px;
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    #start .st-bg {
+        animation: none;
+    }
+}
+
+/* ---------- Phim mở đầu (#intro, js/intro.js) ---------- */
+#intro {
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    cursor: pointer;
+    background: #000;
+    transition: opacity 0.6s;
+}
+#intro.out {
+    opacity: 0;
+    pointer-events: none;
+}
+#intro canvas,
+#intro video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    background: #000;
+}
+#intro.end .intro-bar {
+    display: none;
+}
+#intro .intro-bar {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    height: 3px;
+    width: 0;
+    background: rgba(95, 225, 255, 0.55);
+}
+#intro .intro-play {
+    display: none;
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 84px;
+    height: 84px;
+    margin: -42px 0 0 -42px;
+    border-radius: 50%;
+    border: 2px solid rgba(95, 225, 255, 0.7);
+    color: #5fe1ff;
+    font-size: 34px;
+    line-height: 80px;
+    text-align: center;
+    text-indent: 6px;
+    cursor: pointer;
+}
+#intro.tap .intro-play {
+    display: block;
+}
+#intro .intro-ui {
+    position: absolute;
+    right: clamp(14px, 3vw, 40px);
+    bottom: clamp(14px, 3.5vh, 34px);
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+#introNote {
+    font-size: 12px;
+    color: rgba(200, 215, 235, 0.75);
+}
+#introSkip {
+    height: 38px;
+    padding: 0 16px;
+    background: rgba(6, 14, 24, 0.6);
+    border: 1px solid rgba(160, 200, 230, 0.35);
+    border-radius: 3px;
+    color: #eaf2ff;
+    font-weight: 600;
+    font-size: 14px;
+}
+#introSkip.ok {
+    background: #ff9838;
+    border-color: #ff9838;
+    color: #1a1206;
+}
+
+/* ---- Chọn chỉ huy (app/commanders.js) ---- */
+#cmdPick .cmd-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+#cmdPick .cmd-card {
+    position: relative; padding: 0; border: 2px solid rgba(255,255,255,.14); border-radius: 10px; overflow: hidden;
+    background: #070d16; cursor: pointer; aspect-ratio: 2 / 3; touch-action: manipulation; transition: border-color .15s, transform .15s, box-shadow .15s;
+}
+#cmdPick .cmd-card img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: saturate(.75) brightness(.8); transition: filter .15s; }
+#cmdPick .cmd-name {
+    position: absolute; left: 0; right: 0; bottom: 0; padding: 26px 8px 8px; text-align: left;
+    font: 700 13px/1.2 "BV", sans-serif; letter-spacing: .04em; color: #fff; background: linear-gradient(transparent, rgba(0,0,0,.85));
+}
+#cmdPick .cmd-tick {
+    position: absolute; top: 8px; right: 8px; width: 24px; height: 24px; border-radius: 50%; display: none;
+    place-items: center; font: 700 14px/1 sans-serif; font-style: normal; color: #04070d;
+}
+#cmdPick .cmd-card.arty { --k: #ff9838; }
+#cmdPick .cmd-card.inf { --k: #4fa8ff; }
+#cmdPick .cmd-card:hover img { filter: saturate(.95) brightness(.95); }
+#cmdPick .cmd-card[aria-checked="true"] { border-color: var(--k); box-shadow: 0 0 0 1px var(--k), 0 0 22px color-mix(in srgb, var(--k) 45%, transparent); }
+#cmdPick .cmd-card[aria-checked="true"] img { filter: none; }
+#cmdPick .cmd-card[aria-checked="true"] .cmd-tick { display: grid; background: var(--k); }
+#cmdPick .cmd-card:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+#cmdPick .cmd-info {
+    margin: 10px 0 4px; padding: 10px 12px; border-radius: 8px; border-left: 3px solid var(--k);
+    background: rgba(8,18,30,.78); font: 13px/1.45 "BV", sans-serif; color: #d8e6f2;
+}
+#cmdPick .cmd-info.arty { --k: #ff9838; }
+#cmdPick .cmd-info.inf { --k: #4fa8ff; }
+#cmdPick .cmd-info > b { color: var(--k); letter-spacing: .04em; }
+#cmdPick .cmd-info ul { margin: 6px 0; padding: 0; list-style: none; }
+#cmdPick .cmd-info li { margin: 4px 0; }
+#cmdPick .cmd-info em { display: block; font-style: normal; font-weight: 700; color: #fff; }
+#cmdPick .cmd-info kbd { padding: 0 4px; border: 1px solid var(--k); border-radius: 3px; color: var(--k); font: 700 11px/1.3 monospace; }
+#cmdPick .cmd-info small { color: #8ea3b6; }

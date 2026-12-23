@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "selection": {"beforeMatch": true, "lockedDuringMatch": true, "activeKey": "KeyF", "excluded": ["titan","titan36"]},
+  "artillery": {
+    "name":"Tướng Pháo binh", "portrait":"assets/01-phao-binh.webp",
+    "targets":["phao","ten_lua"],
+    "passives":[{"name":"Ưu thế hỏa lực","maxRangeMultiplier":1.2},{"name":"Tiếp đạn tự động","cycleMultiplier":0.8}],
+    "active":{"name":"Pháo kích","handler":"strikeAt","reuseExisting":true}
+  },
+  "infantry":{
+    "name":"Tướng Bộ binh","portrait":"assets/02-bo-binh.webp",
+    "regular":["xa_thu","ban_tia","ong_phong","cong_binh","khien","phao_thu"],
+    "sm":["praetor","inferno","atlas"],
+    "passives":[{"name":"Ý chí thép","regularMaxHp":1.25,"smMaxHp":1.15},{"name":"Quân đoàn xung kích","regularDamage":1.2,"smDamage":1.15,"excluded":["cong_binh"]}],
+    "active":{
+      "id":"steelRain","name":"Mưa Thép Đổ Bộ","cooldownSec":300,"initiallyReady":true,
+      "cost":[0,0,0],"radius":30,"prepareSec":2,"landingWindowSec":8,
+      "capCost":0,"countsAsPurchasedSM":false,"lifetimeSec":null,"surviveRepack":true,
+      "impactMultiplier":2,"damageTakenMultiplier":0.6,"protectionSec":5,"moveMultiplier":1.3,"moveSec":10,
+      "wavesFromConfirmSec":[
+        {"start":2,"end":3,"units":{"praetor":2,"khien":4}},
+        {"start":3,"end":4,"units":{"inferno":2}},
+        {"start":4,"end":6,"units":{"xa_thu":8,"phao_thu":2}},
+        {"start":6,"end":8,"units":{"ong_phong":3,"ban_tia":2}},
+        {"start":8,"end":10,"units":{"atlas":2,"cong_binh":1}}
+      ]
+    }
+  }
+}
