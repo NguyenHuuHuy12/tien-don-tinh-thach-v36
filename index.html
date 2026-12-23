@@ -1,15 +1,16 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-<meta charset="utf-8">
-<title>Tiền Đồn Tinh Thạch — V36</title>
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-<link rel="stylesheet" href="css/fonts.css">
-<link rel="stylesheet" href="css/base.css">
-<link rel="stylesheet" href="css/map-long.css">
-<link rel="stylesheet" href="css/hud.css">
-<link rel="stylesheet" href="css/tutorial.css">
-<link rel="stylesheet" href="css/screens.css">
+    <meta charset="utf-8">
+    <title>Tiền Đồn Tinh Thạch — V36</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+    <link rel="stylesheet" href="css/fonts.css">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/map-long.css">
+    <link rel="stylesheet" href="css/hud.css">
+    <link rel="stylesheet" href="css/tutorial.css">
+    <link rel="stylesheet" href="css/screens.css">
+    <link rel="stylesheet" href="css/start-fit.css">
 </head>
 <body>
 <canvas id="gl"></canvas>
@@ -17,127 +18,164 @@
 <canvas id="ov" aria-label="Chiến trường"></canvas>
 
 <div id="hud" hidden>
-  <div class="panel" id="top">
-    <div class="res"><small>Thép</small><b class="num"><span id="r0">0</span><em id="m0"></em></b><span class="stock num" id="s0"></span></div>
-    <div class="res"><small style="color:#ff86b4">Nguyên Tinh</small><b class="num"><span id="r1">0</span><em id="m1"></em></b><span class="stock num" id="s1"></span></div>
-    <div class="res"><small style="color:#6affb0">Plasma</small><b class="num"><span id="r2">0</span><em id="m2"></em></b><span class="stock num" id="s2"></span></div>
-    <div id="wave"><b class="num" id="wt">Đợt 1</b><span id="wi"></span></div>
-    <button id="wx" hidden title="Bấm để xem cách chống"></button>
-    <button id="call" title="Bỏ qua thời gian chờ">Gọi đợt ngay</button>
-    <button id="pause" title="Phím P">Dừng</button>
-    <button id="mute">Tiếng: bật</button>
-  </div>
-  <div class="panel" id="bases"></div>
-  <div class="panel" id="perf">
-    <div>FPS <b id="fps">–</b> · quân <b id="nd">0</b></div>
-    <button id="toggle30">Đồ họa ▾</button><div>Quái 3D <b id="nhi">0</b> · ảnh <b id="nlo">0</b></div>
-    <label>Đám đông <select id="lod"><option value="auto">tự chỉnh</option><option value="all">tất cả 3D</option><option value="none">tất cả ảnh</option></select></label>
-    <button id="stress">Thử đám đông: +300 quái</button>
-    <button id="glow">Quầng sáng: bật</button>
-    <button id="haze">Sương mù: vừa</button>
-  </div>
-  <div id="boss" hidden></div>
-  <div class="panel" id="mod" hidden></div>
-  <div class="panel" id="bar"></div>
-  <div class="panel" id="info" hidden></div>
-  <div class="panel" id="mini"><div id="pos30"></div><div id="mbtns"><button id="full" title="Phím M">Toàn bản đồ (M)</button><button id="tac" title="Phím E">Lớp chiến thuật</button></div><canvas id="mm" aria-label="Bản đồ nhỏ"></canvas></div>
-  <div class="panel" id="bigmap" hidden><div id="bmTop"><b>ELYSION-9  /  Bản đồ chiến thuật</b><span>Bấm vào chỗ muốn tới<i class="kb"> · phím M hoặc Esc để đóng</i></span><button id="bmX">Đóng ✕</button></div><div id="zones30"></div><canvas id="bm" aria-label="Bản đồ toàn cảnh"></canvas><div id="read30" aria-live="off"></div><div id="keys30"></div><div id="land30"><span><i style="background:#98aec8"></i>Núi đá</span><span><i style="background:#a16ae0"></i>Tinh thể</span><span><i style="background:#ff682b"></i>Dung nham</span><span><i style="background:#9fea38"></i>Axit</span><span><i style="background:#ad7039"></i>Bùn</span></div></div>
+    <div class="panel" id="top">
+        <div class="res"><small>Thép</small><b class="num"><span id="r0">0</span><em id="m0"></em></b><span class="stock num" id="s0"></span></div>
+        <div class="res"><small style="color:#ff86b4">Nguyên Tinh</small><b class="num"><span id="r1">0</span><em id="m1"></em></b><span class="stock num" id="s1"></span></div>
+        <div class="res"><small style="color:#6affb0">Plasma</small><b class="num"><span id="r2">0</span><em id="m2"></em></b><span class="stock num" id="s2"></span></div>
+        <div id="wave"><b class="num" id="wt">Đợt 1</b><span id="wi"></span></div>
+        <button id="wx" hidden title="Bấm để xem cách chống"></button>
+        <button id="call" title="Bỏ qua thời gian chờ">Gọi đợt ngay</button>
+        <button id="pause" title="Phím P">Dừng</button>
+        <button id="mute">Tiếng: bật</button>
+    </div>
+    <div class="panel" id="bases"></div>
+    <div class="panel" id="perf">
+        <div>FPS <b id="fps">–</b> · quân <b id="nd">0</b></div>
+        <button id="toggle30">Đồ họa ▾</button><div>Quái 3D <b id="nhi">0</b> · ảnh <b id="nlo">0</b></div>
+        <label>Đám đông <select id="lod"><option value="auto">tự chỉnh</option><option value="all">tất cả 3D</option><option value="none">tất cả ảnh</option></select></label>
+        <button id="stress">Thử đám đông: +300 quái</button>
+        <button id="glow">Quầng sáng: bật</button>
+        <button id="haze">Sương mù: vừa</button>
+    </div>
+    <div id="boss" hidden></div>
+    <div class="panel" id="mod" hidden></div>
+    <div class="panel" id="bar"></div>
+    <div class="panel" id="info" hidden></div>
+    <div class="panel" id="mini"><div id="pos30"></div><div id="mbtns"><button id="full" title="Phím M">Toàn bản đồ (M)</button><button id="tac" title="Phím E">Lớp chiến thuật</button></div><canvas id="mm" aria-label="Bản đồ nhỏ"></canvas></div>
+    <div class="panel" id="bigmap" hidden><div id="bmTop"><b>ELYSION-9  /  Bản đồ chiến thuật</b><span>Bấm vào chỗ muốn tới<i class="kb"> · phím M hoặc Esc để đóng</i></span><button id="bmX">Đóng ✕</button></div><div id="zones30"></div><canvas id="bm" aria-label="Bản đồ toàn cảnh"></canvas><div id="read30" aria-live="off"></div><div id="keys30"></div><div id="land30"><span><i style="background:#98aec8"></i>Núi đá</span><span><i style="background:#a16ae0"></i>Tinh thể</span><span><i style="background:#ff682b"></i>Dung nham</span><span><i style="background:#9fea38"></i>Axit</span><span><i style="background:#ad7039"></i>Bùn</span></div></div>
 </div>
 <div id="toast" aria-live="polite"></div>
 <button id="packHint" hidden></button>
 <div id="packBox" hidden role="dialog" aria-label="Chuyển quân bằng khoang đổ bộ">
-  <b>Chuyển quân bằng khoang đổ bộ</b><p id="packP"></p>
-  <p class="note">Quân và công trình vào khoang trong 5 giây. Khoang quân phóng được đi nơi khác; khoang công trình nằm chờ tới khi bạn xây lại nó.</p>
-  <div class="row"><button id="packGo">Vào khoang đổ bộ (Enter)</button><button id="packNo">Huỷ (Esc)</button></div>
+    <b>Chuyển quân bằng khoang đổ bộ</b><p id="packP"></p>
+    <p class="note">Quân và công trình vào khoang trong 5 giây. Khoang quân phóng được đi nơi khác; khoang công trình nằm chờ tới khi bạn xây lại nó.</p>
+    <div class="row"><button id="packGo">Vào khoang đổ bộ (Enter)</button><button id="packNo">Huỷ (Esc)</button></div>
 </div>
 <div class="screen" id="lab" hidden>
-  <div class="card" id="labCard">
-    <div id="labTop"><h2>Nâng cấp và nghiên cứu</h2><label><input type="checkbox" id="labPause" checked> Tạm dừng trận khi đang mở</label><button id="labClose" title="Phím T hoặc Esc">Đóng ✕</button></div>
-    <div id="labTabs"></div>
-    <div id="labHead"></div>
-    <div id="labList"></div>
-  </div>
+    <div class="card" id="labCard">
+        <div id="labTop"><h2>Nâng cấp và nghiên cứu</h2><label><input type="checkbox" id="labPause" checked> Tạm dừng trận khi đang mở</label><button id="labClose" title="Phím T hoặc Esc">Đóng ✕</button></div>
+        <div id="labTabs"></div>
+        <div id="labHead"></div>
+        <div id="labList"></div>
+    </div>
 </div>
 <div class="panel" id="demo" hidden>
-  <div id="dHead"><b class="num" id="dName"></b><span id="dNum"></span></div>
-  <div id="dText"></div>
-  <div id="dBar"><u id="dProg"></u></div>
-  <div id="dBtns">
-    <button id="dPrev" title="Cảnh trước">◀ Trước</button>
-    <button id="dReplay">↻ Diễn lại</button>
-    <button id="dNext" title="Phím N">Tiếp ▶</button>
-    <button id="dFreeze" title="Phím cách">Dừng hình</button>
-    <button id="dSpeed">Tốc độ 1×</button>
-    <button id="dAuto">Tự chuyển: bật</button>
-    <button id="dList">Chọn cảnh</button>
-    <button id="dExit" title="Phím Esc">Thoát</button>
-  </div>
-  <div id="dScenes" hidden></div>
+    <div id="dHead"><b class="num" id="dName"></b><span id="dNum"></span></div>
+    <div id="dText"></div>
+    <div id="dBar"><u id="dProg"></u></div>
+    <div id="dBtns">
+        <button id="dPrev" title="Cảnh trước">◀ Trước</button>
+        <button id="dReplay">↻ Diễn lại</button>
+        <button id="dNext" title="Phím N">Tiếp ▶</button>
+        <button id="dFreeze" title="Phím cách">Dừng hình</button>
+        <button id="dSpeed">Tốc độ 1×</button>
+        <button id="dAuto">Tự chuyển: bật</button>
+        <button id="dList">Chọn cảnh</button>
+        <button id="dExit" title="Phím Esc">Thoát</button>
+    </div>
+    <div id="dScenes" hidden></div>
 </div>
 <div class="panel" id="gal" hidden>
-  <div id="gHead"><b class="num" id="gName"></b><span id="gKind"></span><button id="gExit" title="Phím Esc">Thoát</button></div>
-  <div id="gList"></div>
-  <div id="gText"></div>
-  <div id="gSkills"></div>
-  <div id="gBtns">
-    <button id="gAuto">Tự diễn: bật</button>
-    <button id="gWalk">Đi lại</button>
-    <button id="gSize">So kích cỡ</button>
-    <button id="gDie">Hạ gục</button>
-    <button id="gSpeed">Tốc độ 1×</button>
-    <button id="gFreeze">Dừng hình</button>
-  </div>
+    <div id="gHead"><b class="num" id="gName"></b><span id="gKind"></span><button id="gExit" title="Phím Esc">Thoát</button></div>
+    <div id="gList"></div>
+    <div id="gText"></div>
+    <div id="gSkills"></div>
+    <div id="gBtns">
+        <button id="gAuto">Tự diễn: bật</button>
+        <button id="gWalk">Đi lại</button>
+        <button id="gSize">So kích cỡ</button>
+        <button id="gDie">Hạ gục</button>
+        <button id="gSpeed">Tốc độ 1×</button>
+        <button id="gFreeze">Dừng hình</button>
+    </div>
 </div>
 <div class="panel" id="tip" hidden></div>
 
 <div class="screen" id="start">
-  <div class="card">
-    <h1>Tiền Đồn Tinh Thạch</h1>
-    <p>Thế kỷ 31. Ba trạm khai thác trên hành tinh mới đang bị bầy quái tinh thạch kéo tới. Mất một căn cứ bất kỳ là thua.</p>
-    <p>Ngoài chiến trường có <b>ổ quái tiền tiêu</b> để phá lấy thưởng, <b>mỏ phụ</b> để chiếm thêm nguồn thu và <b>kho tiếp tế</b> bỏ quên để nhặt.</p>
-    <p>Bản đồ dài năm khu, mỏ mỗi khu <b>sẽ cạn</b>: phóng căn cứ lên khu trước để đào tiếp. Đợt 5, 10, 15, 20 có <b>Boss</b>; từ đợt 5 có <b>đơn vị đặc biệt chỉ huy bầy quái</b>, mỗi đợt thêm 1 con.</p>
-    <p>Quân và công trình đều đáp xuống bằng <b>khoang đổ bộ</b>. Chỗ khoang chạm đất sẽ <b>nổ lớn</b>, chỉ làm hại quái: thả thẳng vào đàn quái được.</p>
-    <button id="tutBtn" disabled><b class="num">★ Hướng dẫn tân thủ</b><small>Đội trưởng Lam dạy từ cách bấm chuột. Sân tập nhỏ, quái rất yếu, học bài nào cũng được.</small></button>
-    <div id="diff" role="group" aria-label="Độ khó">
-      <button data-k="1" aria-pressed="true"><b class="num">Thường</b><small>độ khó như trước</small></button>
-      <button data-k="2" aria-pressed="false"><b class="num">Châu Á</b><small>khó gấp đôi: quái đông gấp đôi, Boss và quái đặc biệt máu gấp đôi</small></button>
+    <div class="st-bg"></div>
+    <header class="st-top">
+        <div class="st-logo"><svg viewBox="0 0 40 36" aria-hidden="true"><path d="M4 4h32l-5 9-11 19L9 13z"/><path d="M13 9l7 12 7-12"/></svg>ELYSION-9</div>
+        <div class="st-tools">
+            <button class="st-tool" id="bookBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h10a4 4 0 0 1 4 4v12H9a4 4 0 0 1-4-4z"/><path d="M5 16a4 4 0 0 1 4-4h10"/></svg><span>Sổ tay</span></button>
+            <button class="st-tool" id="setBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/></svg><span>Cài đặt</span></button>
+            <button class="st-tool st-sq" id="fsBtn" aria-label="Toàn màn hình"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+        </div>
+    </header>
+    <main class="st-main">
+        <div class="st-eyebrow"><i></i><i></i><i></i>CHIẾN DỊCH PHÒNG THỦ</div>
+        <h1 class="st-title">TIỀN ĐỒN<span>TINH THẠCH</span></h1>
+        <p class="st-brief"><b>Giữ vững ba căn cứ</b><small>Mất một căn cứ bất kỳ là thua. Boss ở đợt 5, 10, 15, 20.</small></p>
+        <p class="st-label">THỜI LƯỢNG TRẬN ĐẤU</p>
+        <div id="modes" role="radiogroup" aria-label="Thời lượng trận đấu">
+            <button data-n="10" role="radio" aria-checked="false" disabled><b>10 đợt</b><small>~35 phút</small></button>
+            <button data-n="15" role="radio" aria-checked="false" disabled><b>15 đợt</b><small>~50 phút</small></button>
+            <button data-n="20" role="radio" aria-checked="false" disabled><b>20 đợt</b><small>~65 phút</small></button>
+        </div>
+        <p class="st-label">ĐỘ KHÓ</p>
+        <div id="diff" role="group" aria-label="Độ khó">
+            <button data-k="1" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M8 12h8"/></svg><b>Thường</b></button>
+            <button data-k="2" aria-pressed="false" title="Quái đông gấp đôi, Boss và quái đặc biệt máu gấp đôi"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 7v6M12 16v1"/></svg><b>Châu Á</b><em>×2</em></button>
+        </div>
+        <button class="st-play" id="play" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg><span>VÀO TRẬN</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        <div id="load" role="status">Đang tải bản đồ…</div>
+    </main>
+    <footer class="st-foot">
+        <button class="st-link" id="tutBtn" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.6 5.6 6 .8-4.4 4.1 1.1 6L12 16.6 6.7 19.5l1.1-6L3.4 9.4l6-.8z"/></svg>Hướng dẫn tân thủ</button>
+        <button class="st-link" id="galBtn" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg>Hồ sơ quái vật</button>
+        <button class="st-link" id="demoBtn" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4l14 8-14 8z"/></svg>Thử hiệu ứng</button>
+        <button class="st-link" id="sandBtn" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8l8-4 8 4v8l-8 4-8-4z"/><path d="M4 8l8 4 8-4M12 12v8"/></svg>Phòng thử</button>
+        <span class="st-ver">V36</span>
+    </footer>
+
+    <div class="st-modal" id="setPanel" hidden role="dialog" aria-label="Cài đặt">
+        <div class="st-sheet">
+            <div class="st-sheet-h"><h2>Cài đặt</h2><button class="st-x" data-close aria-label="Đóng">×</button></div>
+            <label class="st-row"><span><b>Thời tiết</b><small>Mưa axit, sương mù, bão điện từ… có cảnh báo trước và có công trình chống.</small></span>
+                <select id="wxLevel"><option value="off">Tắt</option><option value="easy">Dễ</option><option value="normal" selected>Thường</option><option value="hard">Khó</option></select></label>
+            <label class="st-row"><span><b>Trữ lượng mỏ</b><small>Mỗi khu; hết thì phải phóng căn cứ lên khu trước để đào tiếp.</small></span>
+                <select id="stockLevel"><option value="thap">Ít: 4.500 / 2.800 / 1.700</option><option value="vua" selected>Vừa: 13.500 / 8.400 / 5.100</option><option value="cao">Nhiều: 20.000 mỗi loại</option></select></label>
+            <label class="st-row st-chk"><span><b>Sương mù chiến tranh</b><small>Vùng chưa trinh sát bị mây che, chỉ thấy và tự bắn được quái trong tầm nhìn. Bỏ chọn để thấy cả bản đồ.</small></span>
+                <input type="checkbox" id="fog" checked></label>
+            <label class="st-row st-chk"><span><b>Tắt chớp sáng và rung màn hình</b><small>Dịu mắt, đỡ chóng mặt khi có vụ nổ. Đổi được cả khi đang tạm dừng.</small></span>
+                <input type="checkbox" id="calm"></label>
+        </div>
     </div>
-    <div id="modes">
-      <button data-n="10" disabled><b class="num">Ngắn</b><small>10 đợt<br>~35 phút</small></button>
-      <button data-n="15" disabled><b class="num">Vừa</b><small>15 đợt<br>~50 phút</small></button>
-      <button data-n="20" disabled><b class="num">Dài</b><small>20 đợt<br>~65 phút</small></button>
+
+    <div class="st-modal" id="bookPanel" hidden role="dialog" aria-label="Sổ tay">
+        <div class="st-sheet st-wide">
+            <div class="st-sheet-h"><h2>Sổ tay</h2><button class="st-x" data-close aria-label="Đóng">×</button></div>
+            <div class="st-lore">
+                <p>Thế kỷ 31. Ba trạm khai thác trên hành tinh mới đang bị bầy quái tinh thạch kéo tới. Mất một căn cứ bất kỳ là thua.</p>
+                <p>Ngoài chiến trường có <b>ổ quái tiền tiêu</b> để phá lấy thưởng, <b>mỏ phụ</b> để chiếm thêm nguồn thu và <b>kho tiếp tế</b> bỏ quên để nhặt.</p>
+                <p>Bản đồ dài năm khu, mỏ mỗi khu <b>sẽ cạn</b>: phóng căn cứ lên khu trước để đào tiếp. Đợt 5, 10, 15, 20 có <b>Boss</b>; từ đợt 5 có <b>đơn vị đặc biệt chỉ huy bầy quái</b>, mỗi đợt thêm 1 con.</p>
+                <p>Quân và công trình đều đáp xuống bằng <b>khoang đổ bộ</b>. Chỗ khoang chạm đất sẽ <b>nổ lớn</b>, chỉ làm hại quái: thả thẳng vào đàn quái được.</p>
+            </div>
+            <h3>Phím tắt và thao tác</h3>
+            <dl class="keys">
+                <dt>Chuột trái</dt><dd>chọn quân, rồi bấm chỗ muốn đến; kéo để chọn nhiều; bấm đúp chọn cùng loại</dd>
+                <dt>Chuột phải</dt><dd>bấm: bỏ chọn, hủy thả quân; giữ và kéo: trượt bản đồ</dd>
+                <dt>Trượt camera</dt><dd>đưa chuột sát mép màn hình; bật tắt trong màn hình Dừng</dd>
+                <dt>Ctrl+A, phím cách</dt><dd>chọn mọi quân và công trình, rồi vào khoang đổ bộ (5 giây); bấm đúp một khoang để chọn hết, bấm nơi đến để phóng</dd>
+                <dt>Vừa đi vừa bắn</dt><dd>mọi quân đều bắn được khi đang đi, trừ Pháo Binh, Xe Tên Lửa và Pháo Phòng Không</dd>
+                <dt>Z X C V B</dt><dd>thả Xạ Thủ, Bắn Tỉa, Chống Tăng, Thợ Sửa, Vệ Binh Khiên từ trời xuống</dd>
+                <dt>R Y G H</dt><dd>thả Pháo Thủ, Xe Tăng, Pháo Binh, Xe Tên Lửa</dd>
+                <dt>N Q</dt><dd>thả Pháo Phòng Không, Xe Phun Lửa</dd>
+                <dt>U I O</dt><dd>xây xưởng Thép, Nguyên Tinh, Plasma (mỗi xưởng +50%)</dd>
+                <dt>J K L</dt><dd>xây Nhà Lính (bấm vào để tạm dừng), Nhà Máy Quân Sự, Nhà Máy Nghiên Cứu Tên Lửa</dd>
+                <dt>4 5 6 7</dt><dd>xây Trạm Quan Sát, Trụ Phòng Thủ, Siêu Pháo, Trạm Sửa Chữa</dd>
+                <dt>Địa hình</dt><dd>rê chuột (hoặc chạm vào đất trống) để xem loại đất; phím E bật lớp chiến thuật</dd>
+                <dt>F</dt><dd>chiêu của Chỉ huy đã chọn. Chỉ huy Pháo Binh: pháo kích, 30 quả đạn rơi khắp một vùng rộng, đánh được cả Boss (trừ trùm cuối)</dd>
+                <dt>8</dt><dd>rải thảm: 300 quả bom càn quét 2 khu (khu camera đang nhìn và khu kế phía đông), sát thương như đạn Siêu Pháo, vòng nổ gấp 1,5 lần (1 lần, hồi 180 giây)</dd>
+                <dt>T</dt><dd>mở bảng nâng cấp toàn quân, hậu cần và 30 đề tài nghiên cứu</dd>
+                <dt>Căn cứ</dt><dd>bấm vào căn cứ rồi bấm nơi muốn tới; cột sáng là chỗ đáp ở khu sau, đáp xong tự khai thác</dd>
+                <dt>M</dt><dd>mở hoặc đóng bản đồ toàn cảnh (bản đồ nhỏ chỉ hiện 3 khu quanh căn cứ)</dd>
+                <dt>WASD, con lăn</dt><dd>cuộn bản đồ (hoặc giữ nút giữa mà kéo), phóng to thu nhỏ; phím 1 2 3 nhảy tới căn cứ</dd>
+            </dl>
+        </div>
     </div>
-    <label class="check" style="align-items:center"><span style="white-space:nowrap"><b>Thời tiết:</b></span><select id="wxLevel"><option value="off">Tắt</option><option value="easy">Dễ</option><option value="normal" selected>Thường</option><option value="hard">Khó</option></select><span>mưa axit, sương mù, bão điện từ… có cảnh báo trước và có công trình chống.</span></label>
-    <label class="check" style="align-items:center"><span style="white-space:nowrap"><b>Trữ lượng mỏ:</b></span><select id="stockLevel"><option value="thap">Ít: 4.500 / 2.800 / 1.700</option><option value="vua" selected>Vừa: 13.500 / 8.400 / 5.100</option><option value="cao">Nhiều: 20.000 mỗi loại</option></select><span>mỗi khu; hết thì phải phóng căn cứ lên khu trước.</span></label>
-    <button id="galBtn" disabled><b class="num">★ Phòng trình diễn Boss &amp; đơn vị đặc biệt</b><small>Xem 4 Boss và 8 đơn vị đặc biệt: dáng 3D, từng chiêu, so kích cỡ</small></button>
-    <button id="demoBtn" disabled><b class="num">▶ Phòng thử hiệu ứng</b><small>Xem cháy nổ, di chuyển, pháo bắn (tự diễn)</small></button>
-    <label class="check"><input type="checkbox" id="fog" checked><span>Sương mù chiến tranh: vùng chưa trinh sát bị mây che, chỉ thấy và tự bắn được quái nằm trong tầm nhìn của quân, căn cứ, công trình. Bỏ chọn để thấy cả bản đồ (sương trôi trên đầm, khe núi vẫn còn).</span></label>
-    <label class="check"><input type="checkbox" id="calm"><span><b>Tắt chớp sáng và rung màn hình</b> khi có vụ nổ (dịu mắt, đỡ chóng mặt). Đổi được cả khi đang tạm dừng.</span></label>
-    <div id="load" role="status">Đang tải bản đồ…</div>
-    <dl class="keys">
-      <dt>Chuột trái</dt><dd>chọn quân, rồi bấm chỗ muốn đến; kéo để chọn nhiều; bấm đúp chọn cùng loại</dd>
-      <dt>Chuột phải</dt><dd>bấm: bỏ chọn, hủy thả quân; giữ và kéo: trượt bản đồ</dd>
-      <dt>Trượt camera</dt><dd>đưa chuột sát mép màn hình; bật tắt trong màn hình Dừng</dd>
-      <dt>Ctrl+A, phím cách</dt><dd>chọn mọi quân và công trình, rồi vào khoang đổ bộ (5 giây); bấm đúp một khoang để chọn hết, bấm nơi đến để phóng</dd>
-      <dt>Vừa đi vừa bắn</dt><dd>mọi quân đều bắn được khi đang đi, trừ Pháo Binh, Xe Tên Lửa và Pháo Phòng Không</dd>
-      <dt>Z X C V B</dt><dd>thả Xạ Thủ, Bắn Tỉa, Chống Tăng, Thợ Sửa, Vệ Binh Khiên từ trời xuống</dd>
-      <dt>R Y G H</dt><dd>thả Pháo Thủ, Xe Tăng, Pháo Binh, Xe Tên Lửa</dd>
-      <dt>N Q</dt><dd>thả Pháo Phòng Không, Xe Phun Lửa</dd>
-      <dt>U I O</dt><dd>xây xưởng Thép, Nguyên Tinh, Plasma (mỗi xưởng +50%)</dd>
-      <dt>J K L</dt><dd>xây Nhà Lính (bấm vào để tạm dừng), Nhà Máy Quân Sự, Nhà Máy Nghiên Cứu Tên Lửa</dd>
-      <dt>4 5 6 7</dt><dd>xây Trạm Quan Sát, Trụ Phòng Thủ, Siêu Pháo, Trạm Sửa Chữa</dd>
-      <dt>Địa hình</dt><dd>rê chuột (hoặc chạm vào đất trống) để xem loại đất; phím E bật lớp chiến thuật</dd>
-      <dt>F</dt><dd>pháo kích: 30 quả đạn rơi khắp một vùng rộng, đánh được cả Boss (trừ trùm cuối)</dd>
-      <dt>8</dt><dd>rải thảm: 300 quả bom càn quét 2 khu (khu camera đang nhìn và khu kế phía đông), sát thương như đạn Siêu Pháo, vòng nổ gấp 1,5 lần (1 lần, hồi 180 giây)</dd>
-      <dt>T</dt><dd>mở bảng nâng cấp toàn quân, hậu cần và 30 đề tài nghiên cứu</dd>
-      <dt>Căn cứ</dt><dd>bấm vào căn cứ rồi bấm nơi muốn tới; cột sáng là chỗ đáp ở khu sau, đáp xong tự khai thác</dd>
-      <dt>M</dt><dd>mở hoặc đóng bản đồ toàn cảnh (bản đồ nhỏ chỉ hiện 3 khu quanh căn cứ)</dd>
-      <dt>WASD, con lăn</dt><dd>cuộn bản đồ (hoặc giữ nút giữa mà kéo), phóng to thu nhỏ; phím 1 2 3 nhảy tới căn cứ</dd>
-    </dl>
-  </div>
 </div>
 <div class="screen" id="paused" hidden><div class="card" style="width:min(360px,100%);text-align:center"><h2>Đang tạm dừng</h2><div class="row" style="justify-content:center"><button id="resume">Chơi tiếp</button><button id="haze2">Sương mù: vừa</button><button id="calm2">Chớp và rung: bật</button><button id="edge2">Trượt ở mép: bật</button><button id="quit">Bỏ trận</button></div>
-  <p style="font-size:12px">Tắt sương mù để giảm tải đồ họa. Quái ngoài tầm nhìn vẫn bị ẩn.</p></div></div>
+    <p style="font-size:12px">Tắt sương mù để giảm tải đồ họa. Quái ngoài tầm nhìn vẫn bị ẩn.</p></div></div>
 <div class="screen" id="end" hidden><div class="card" style="width:min(420px,100%);text-align:center"><h2 id="endT"></h2><p id="endP"></p><div class="row" style="justify-content:center"><button id="again">Chơi lại</button></div></div></div>
 
 <!-- Dữ liệu dựng sẵn (bản đồ, mô hình 3D, nhân vật). Thứ tự nạp quan trọng, nạp trước js/game.js. -->

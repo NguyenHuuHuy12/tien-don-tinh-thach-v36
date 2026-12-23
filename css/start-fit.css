@@ -1,0 +1,32 @@
+/* Chỉnh màn hình vào game cho vừa một màn hình: thẻ chỉ huy thấp lại để nút VÀO TRẬN không bị thanh dưới che. */
+#cmdPick .cmd-card {
+    aspect-ratio: auto;
+    height: 104px;
+}
+#cmdPick .cmd-card img {
+    object-position: 50% 14%;
+}
+#cmdPick .cmd-name {
+    padding: 18px 8px 6px;
+    font-size: 12.5px;
+}
+#cmdPick .cmd-info {
+    margin-top: 8px;
+    padding: 8px 12px;
+    font-size: 12px;
+    line-height: 1.4;
+}
+#cmdPick .cmd-info li {
+    margin: 3px 0;
+}
+#start .st-play {
+    margin-top: 18px;
+}
+@media (max-height: 820px) {
+    #start .st-main {
+        margin-top: 24px;
+    }
+    #start .st-title {
+        margin-top: 10px;
+    }
+}
