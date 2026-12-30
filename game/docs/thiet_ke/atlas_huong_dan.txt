@@ -1,0 +1,19 @@
+ATLAS  /  ELYSION-9  /  BỐN KỸ NĂNG
+
+Atlas_Skills.glb gồm 7 hoạt ảnh gốc và 4 clip mới. Chọn từng clip A_, S_, D_ hoặc F_ rồi phát một lần. Video xem trước được dựng ở 20 fps. Dữ liệu sự kiện dùng mốc 30 fps, tính từ khung 0 của từng clip. Các con số dưới đây là đề xuất cân bằng.
+
+A • ĐỘT KÍCH  |  Run_and_Shoot × 3
+Chọn hướng tiến 6 ô trong 2 giây. Bắn ba loạt, mỗi loạt 3 phát từ Muzzle. Từng phát chọn một mục tiêu trong góc 35 độ phía trước, ưu tiên mục tiêu đã đánh dấu, tầm 12 ô. Mỗi viên 65% công. Nếu bị chặn thì dừng tiến và bắn tiếp. Dùng để áp sát quái bắn axit sau khi có đơn vị khác hút hỏa lực. Hồi 8 giây.
+
+S • BẬT LÙI  |  Back_Jump
+Kiểm tra đường lùi trước khi dùng. Nếu trống dưới 1 ô thì từ chối lệnh, không tiêu hồi chiêu. Xung kích xuất hiện tại điểm bật nhảy ở khung 4, đánh một lần 80% công trong bán kính 3 ô. Quái thường giảm 35% tốc độ trong 1,5 giây. Lùi tối đa 4 ô, không vượt vách hay tường. Không miễn sát thương khi đang trên không. Hồi 11 giây.
+
+D • LỰU ĐẠN  |  Crouch_Pull_and_Throw
+Chọn điểm trong 10 ô. Quỳ và gài súng sau lưng. Khung 105 (3,50 giây) buông tay, khung 134 (4,47 giây) nổ ở điểm rơi mẫu. Tâm nổ gây 360% công, giảm tuyến tính còn 180% ở rìa 4 ô. Quái nhỏ choáng 1 giây. Ném vào cửa ra khe núi trước khi bầy quái tản rộng. Bị ngắt trước khi buông thì không sinh đạn. Sau khi buông, đạn tiếp tục bay độc lập dù ATLAS bị hạ. Hồi 18 giây.
+Khi dùng đường bay vật lý, tắt Grenade và các hiệu ứng sóng, tia và nổ mẫu của D từ lúc thả. Lấy vị trí thế giới Grenade ở khung 105, tạo vật thể game và dùng va chạm thật thay mốc 134. Chỉ gây sát thương một lần.
+
+F • XUYÊN TUYẾN  |  Standing_Reload + tích điện + bắn
+Dừng chân nạp năng lượng. Báo hướng bắn từ giây 2,60, khóa hướng ở giây 3,30. Khung 105 phóng tia thẳng tầm 22 ô, chỉ tính sát thương một lần. Mục tiêu đầu nhận 600% công, các mục tiêu phía sau nhận 240% công, bỏ qua 60% giáp. Núi và công trình chắn tia. Kết thúc ở giây 4,27. Hồi 28 giây. Ưu tiên chọn góc để quái chỉ huy đứng đầu hàng.
+
+TÍCH HỢP
+Atlas_Skills.json ghép events[i] với eventTypes[i]. Kích hoạt khi thời gian clip đi qua mốc events[i]/fps, tránh kiểm tra bằng tuyệt đối. Hồi chiêu tính từ lúc nhận lệnh hợp lệ. Di chuyển A và S có sẵn trong khung xương, không cộng thêm chuyển động hai lần. Hiệu ứng mô hình dùng tỉ lệ minh họa, cần khớp lại với ô bản đồ. Khi chuyển clip, ẩn hiệu ứng còn lại. Game quản lý sát thương, va chạm, khóa mục tiêu, hiệu ứng trạng thái và hồi chiêu.

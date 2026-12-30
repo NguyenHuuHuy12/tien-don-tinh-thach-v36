@@ -1,0 +1,226 @@
+DANH SÁCH 97 MÔ HÌNH 3D
+Tên hoạt ảnh ghi đúng như trong tệp.
+
+QUÂN TA  (thư mục 1_quan_ta, 13 tệp)
+
+  Xa_Thu.glb                                  Xạ Thủ
+                                              16.000 tam giác, 3,9 MB, 7 hoạt ảnh: Dung_yen, Chay, Giuong_sung, Ban, Nap_dan, Can_chien_1, Can_chien_2
+  Linh_Ban_Tia.glb                            Lính Bắn Tỉa
+                                              16.000 tam giác, 3,8 MB, 6 hoạt ảnh: Dung_yen, Chay, Giuong_sung, Ban, Can_chien_1, Can_chien_2
+  Linh_Chong_Tang.glb                         Lính Chống Tăng
+                                              16.000 tam giác, 4,5 MB, 6 hoạt ảnh: Dung_yen, Chay, Giuong_sung, Ban, Can_chien_1, Can_chien_2
+  Tho_Sua_Chua.glb                            Thợ Sửa Chữa
+                                              15.876 tam giác, 3,9 MB, 5 hoạt ảnh: Dung_yen, Chay, Ban, Can_chien_1, Can_chien_2
+  Phao_Thu_Nang.glb                           Pháo Thủ Nặng
+                                              16.000 tam giác, 2,9 MB, 5 hoạt ảnh: Dung_yen, Di, Ban, Ban_lien_thanh, Can_chien_1
+  Chinh_Uy.glb                                Chính Ủy (cầm cờ lệnh)
+                                              31.200 tam giác (kèm bản nhìn xa 7.870, các lưới tên có đuôi _xa), 5,6 MB, 4 hoạt ảnh: Dung, Di, Ban, Phat_co
+  Xe_Tang_Trau_Rung.glb                       Xe Tăng Trâu Rừng
+                                              13.490 tam giác, 2,8 MB, 3 hoạt ảnh: Dung_yen, Di, Ban
+  Xe_Phun_Lua.glb                             Xe Phun Lửa
+                                              11.498 tam giác, 2,8 MB, 3 hoạt ảnh: Dung_yen, Di, Ban
+  Phao_Phong_Khong.glb                        Pháo Phòng Không
+                                              11.628 tam giác, 2,6 MB, 3 hoạt ảnh: Dung_yen, Di, Ban
+  Phao_Binh.glb                               Pháo Binh
+                                              10.466 tam giác, 2,7 MB, 4 hoạt ảnh: Dung_yen, Di, Thu_chan, Ban
+  Xe_Phong_Ten_Lua.glb                        Xe Phóng Tên Lửa
+                                              11.920 tam giác, 2,5 MB, 3 hoạt ảnh: Dung_yen, Di, Ban
+  Phao_Cong_Thanh.glb                         Pháo Công Thành
+                                              12.796 tam giác, 2,8 MB, 4 hoạt ảnh: Dung_yen, Di, Ngam, Ban
+  Ve_Binh_Khien.glb                           Vệ Binh Khiên (đã bỏ khỏi game từ V43)
+                                              3.428 tam giác, 0,9 MB
+
+TỔ HỢP SM  (thư mục 2_to_hop_SM, 4 tệp)
+
+  Praetor.glb                                 Praetor
+                                              22.060 tam giác, 23,0 MB, 6 hoạt ảnh: Running, Walking, Combat_Stance, Left_Slash, Standard_Forward_Charge, Thrust_Slash
+  ATLAS.glb                                   ATLAS
+                                              51.328 tam giác, 20,0 MB, 11 hoạt ảnh: Running, Walking, Back_Jump, Crouch_Pull_and_Throw, Run_and_Shoot, Running_Reload, Standing_Reload, A_Dot_Kich, S_Bat_Lui, D_Luu_Dan, F_Xuyen_Tuyen
+  Inferno.glb                                 Inferno
+                                              33.840 tam giác, 17,4 MB, 8 hoạt ảnh: Running, Walking, Axe_Spin_Attack, Double_Blade_Spin, A_Song_Diem, S_Hoa_Toc, D_Loc_Lua, F_Phan_Thanh
+  Si_Quan_SM.glb                              Sĩ Quan SM (cầm cờ lệnh)
+                                              37.700 tam giác (kèm bản nhìn xa 9.020, các lưới tên có đuôi _xa), 6,3 MB, 4 hoạt ảnh: Dung, Di, Ban, Phat_co
+
+TITAN  (thư mục 3_titan, 2 tệp)
+
+  Titan_T35.glb                               Titan T-35
+                                              110.874 tam giác, 18,3 MB, 12 hoạt ảnh: Walk_Forward, Walk_InPlace, Seismic_Stomp, Gatling_Burst, Plasma_Overload, AA_Barrage, SAM_Salvo, Q_Scissor_Sweep, W_Fault_Line, E_Sky_Net, R_Fortress_Protocol, F_Plasma_Punch
+  Titan_T36.glb                               Titan T-36 Light
+                                              98.250 tam giác, 21,2 MB, 26 hoạt ảnh: T36_Walk_Forward, T36_Walk_InPlace, T36_Upper_Traverse, T36_Twin_Cannons, T36_Anti_Air, T36_Missile_Salvo, T36_Moving_Barrage, T36_Q_Strafe, T36_Q_Strafe_Right, T36_W_Siege_Lock, T36_E_Airburst, T36_F_Impact_Leap, T36_R_Iron_Cyclone, T36_Dodge_Left, T36_Dodge_Right, T36_Roof_Hunter, T36_Climb, T36_High_Ground, T36_Immobilized, T36_Damage_R0, T36_Damage_R1, T36_Damage_R2, T36_Damage_L0, T36_Damage_L1, T36_Damage_L2, T36_Idle
+
+KHÔNG QUÂN  (thư mục 4_khong_quan, 4 tệp)
+
+  T07_Typhon.glb                              T07 Typhon, bản đủ chi tiết
+                                              12.112 tam giác, 12,1 MB, 7 hoạt ảnh: Hover, Fly, BankLeft, BankRight, TripleBurst, Hit, Crash
+  T07_Typhon_ban_trong_game.glb               T07 Typhon, bản nhẹ game đang dùng
+                                              10.000 tam giác, 0,9 MB
+  T21_Zephyr.glb                              T21 Zephyr, bản đủ chi tiết
+                                              11.488 tam giác, 12,9 MB, 7 hoạt ảnh: Hover, Fly, BankLeft, BankRight, MissileSalvo, Hit, Crash
+  T21_Zephyr_ban_trong_game.glb               T21 Zephyr, bản nhẹ game đang dùng
+                                              10.000 tam giác, 1,0 MB
+
+KHAI THÁC  (thư mục 5_khai_thac, 4 tệp)
+
+  Tho_Mo_M01.glb                              Thợ mỏ M-01
+                                              10.024 tam giác, 11,3 MB, 5 hoạt ảnh: Idle, Walk, Drill, Harvest, Death
+  Mo_Phu_M02.glb                              Mỏ phụ M-02
+                                              6.944 tam giác, 0,7 MB, 2 hoạt ảnh: Mining, Depleted
+  Nha_May_Khai_Thac.glb                       Nhà Máy Khai Thác
+                                              18.168 tam giác, 1,7 MB
+  Nha_May_Khai_Thac_cua_cuon.glb              Cửa cuốn của Nhà Máy Khai Thác
+                                              120 tam giác, 0,7 MB
+
+CÔNG TRÌNH  (thư mục 6_cong_trinh, 24 tệp)
+
+  Sieu_Can_Cu.glb                             Siêu Căn Cứ (trong game phóng to gấp ba)
+                                              52.160 tam giác, 3,5 MB
+  Be_Dap_Sieu_Can_Cu.glb                      Bệ đáp Siêu Căn Cứ
+                                              27.612 tam giác, 2,0 MB
+  Nha_Linh.glb                                Nhà Lính
+                                              20.584 tam giác, 1,9 MB
+  Nha_May_Quan_Su.glb                         Nhà Máy Quân Sự
+                                              33.604 tam giác, 2,6 MB
+  Nha_May_Nghien_Cuu_Ten_Lua.glb              Nhà Máy Nghiên Cứu Tên Lửa
+                                              27.652 tam giác, 2,3 MB
+  Vien_Nghien_Cuu_Cong_Nghe.glb               Viện Nghiên Cứu Công Nghệ
+                                              39.960 tam giác, 2,5 MB
+  Nha_May_Lap_Rap_Titan.glb                   Nhà Máy Lắp Ráp Titan
+                                              36.432 tam giác, 2,7 MB
+  Nha_May_Titan_cau_truc.glb                  Cầu trục của xưởng Titan
+                                              1.772 tam giác, 0,7 MB
+  Nha_May_Titan_tay_may.glb                   Tay máy hàn của xưởng Titan
+                                              652 tam giác, 0,7 MB
+  Nha_May_Titan_cua.glb                       Cửa xưởng Titan
+                                              600 tam giác, 0,7 MB
+  Tram_Quan_Sat.glb                           Trạm Quan Sát
+                                              16.472 tam giác, 1,3 MB
+  Tru_Phong_Thu.glb                           Trụ Phòng Thủ
+                                              28.136 tam giác, 2,2 MB
+  Phao_Sieu_Trong.glb                         Pháo Siêu Trọng
+                                              33.432 tam giác, 2,4 MB
+  Tram_Sua_Chua.glb                           Trạm Sửa Chữa
+                                              27.964 tam giác, 2,4 MB
+  Mai_Che_Tong_Hop.glb                        Mái Che Tổng Hợp
+                                              15.788 tam giác, 1,6 MB
+  Tram_Loc_Khi.glb                            Trạm Lọc Khí
+                                              32.364 tam giác, 2,2 MB
+  Cot_Thu_Loi.glb                             Cột Thu Lôi
+                                              15.120 tam giác, 1,1 MB
+  Tram_Dieu_Tiet_Nhiet.glb                    Trạm Điều Tiết Nhiệt
+                                              28.464 tam giác, 2,3 MB
+  Tram_Cach_Ly_Ion.glb                        Trạm Cách Ly Ion
+                                              39.052 tam giác, 2,5 MB
+  Radar_Tinh_The.glb                          Radar Tinh Thể
+                                              27.376 tam giác, 2,2 MB
+  Khoang_Do_Bo.glb                            Khoang đổ bộ
+                                              28.844 tam giác, 2,3 MB
+  Tuong_Phong_Thu.glb                         Tường Phòng Thủ (một đoạn)
+                                              1.692 tam giác, 0,8 MB
+  Tuong_Phong_Thu_tru_noi.glb                 Trụ nối hai đoạn tường
+                                              640 tam giác, 0,7 MB
+  Lo_Cot.glb                                  Lô Cốt
+                                              5.000 tam giác, 0,9 MB
+
+QUÁI  (thư mục 7_quai, 21 tệp)
+
+  Bo_Manh.glb                                 Bọ Mảnh
+                                              21.914 tam giác, 1,5 MB
+  Khuyen_Thach.glb                            Khuyển Thạch
+                                              23.708 tam giác, 1,8 MB
+  Bo_No.glb                                   Bọ Nổ
+                                              14.924 tam giác, 1,4 MB
+  Te_Tinh.glb                                 Tế Tinh
+                                              11.012 tam giác, 1,1 MB
+  Gai_Ban.glb                                 Gai Bắn
+                                              12.468 tam giác, 1,2 MB
+  Giap_Trung.glb                              Giáp Trùng
+                                              24.308 tam giác, 2,0 MB
+  Coc_Phun.glb                                Cóc Phun
+                                              20.876 tam giác, 1,7 MB
+  Cu_Thach.glb                                Cự Thạch
+                                              22.748 tam giác, 1,8 MB
+  To_Me.glb                                   Tổ Mẹ
+                                              29.300 tam giác, 2,2 MB
+  Phi_Thach.glb                               Phi Thạch
+                                              12.712 tam giác, 1,2 MB
+  Doi_Tinh_The.glb                            Dơi Tinh Thể
+                                              12.268 tam giác, 1,1 MB
+  Phun_Axit.glb                               Phun Axit, bản đủ chi tiết
+                                              10.600 tam giác, 11,4 MB, 5 hoạt ảnh: Hover, Fly, AcidSpit, Hit, Death
+  Phun_Axit_ban_trong_game.glb                Phun Axit, bản nhẹ game đang dùng
+                                              10.000 tam giác, 0,9 MB
+  Mau_Bao_Tu.glb                              Mẫu Bào Tử, bản đủ chi tiết
+                                              10.300 tam giác, 12,6 MB, 5 hoạt ảnh: Hover, Fly, SporeBomb, Hit, Death
+  Mau_Bao_Tu_ban_trong_game.glb               Mẫu Bào Tử, bản nhẹ game đang dùng
+                                              10.000 tam giác, 1,0 MB
+  Vuong_Duc.glb                               Vương Dực, bản đủ chi tiết
+                                              10.000 tam giác, 12,7 MB, 5 hoạt ảnh: Hover, Fly, DiveClaw, Hit, Death
+  Vuong_Duc_ban_trong_game.glb                Vương Dực, bản nhẹ game đang dùng
+                                              10.000 tam giác, 1,0 MB
+  O_Quai.glb                                  Ổ quái tiền tiêu
+                                              7.432 tam giác, 1,2 MB
+  Min_Bao_Tu.glb                              Mìn bào tử
+                                              5.672 tam giác, 0,9 MB
+  Cua_Ham.glb                                 Cửa hầm
+                                              6.712 tam giác, 1,1 MB
+  Vach_Tinh_The.glb                           Vách tinh thể
+                                              5.908 tam giác, 0,9 MB
+
+BOSS VÀ CHỈ HUY BẦY  (thư mục 8_boss_va_chi_huy, 14 tệp)
+
+  Boss_1_Ke_Pha_Thanh.glb                     Boss I · Kẻ Phá Thành
+                                              23.420 tam giác, 1,7 MB
+  Boss_2_Ma_Kinh.glb                          Boss II · Ma Kính
+                                              12.044 tam giác, 1,1 MB
+  Boss_2_Anh_Phan_Chieu.glb                   Ảnh phản chiếu của Ma Kính
+                                              10.188 tam giác, 1,1 MB
+  Boss_3_Trong_Vuc.glb                        Boss III · Trọng Vực
+                                              17.624 tam giác, 1,4 MB
+  Boss_4_Kien_Truc_Su_Dia_Tang.glb            Boss IV · Kiến Trúc Sư Địa Tầng
+                                              26.528 tam giác, 1,9 MB
+  Chua_Tinh_Thach.glb                         Chúa Tinh Thạch
+                                              15.868 tam giác, 1,4 MB
+  Vuong_Thach.glb                             Vương Thạch
+                                              38.417 tam giác, 3,3 MB
+  Nao_Vuc.glb                                 Não Vực
+                                              15.472 tam giác, 1,3 MB
+  Liep_Giap_Thach.glb                         Liệp Giáp Thạch
+                                              24.796 tam giác, 1,9 MB
+  Dia_Long.glb                                Địa Long
+                                              16.488 tam giác, 1,4 MB
+  Thien_Nao_Thach.glb                         Thiên Não Thạch
+                                              22.128 tam giác, 1,7 MB
+  Bao_Tu_Phao.glb                             Bào Tử Pháo
+                                              32.220 tam giác, 2,1 MB
+  Hoa_Doc_Thach.glb                           Hỏa Độc Thạch
+                                              12.588 tam giác, 1,2 MB
+  Son_Hoang_Thach.glb                         Sơn Hoàng Thạch
+                                              55.940 tam giác, 3,0 MB
+
+CẢNH VẬT  (thư mục 9_canh_vat, 11 tệp)
+
+  Xac_Tau.glb                                 Xác tàu
+                                              4.375 tam giác, 0,4 MB
+  Duoi_Tau.glb                                Đuôi tàu
+                                              1.276 tam giác, 0,2 MB
+  Vom_Do.glb                                  Vòm đổ
+                                              1.500 tam giác, 0,2 MB
+  Cot_Ang_Ten.glb                             Cột ăng ten
+                                              492 tam giác, 0,1 MB
+  Xuong_Co_Dai.glb                            Bộ xương cổ đại
+                                              880 tam giác, 0,0 MB
+  Bia_Da.glb                                  Bia đá
+                                              400 tam giác, 0,0 MB
+  Thap_Da.glb                                 Tháp đá
+                                              400 tam giác, 0,0 MB
+  Manh_Vo.glb                                 Mảnh vỡ
+                                              316 tam giác, 0,1 MB
+  Thung_Hang.glb                              Thùng hàng
+                                              240 tam giác, 0,1 MB
+  Kho_Tiep_Te.glb                             Kho tiếp tế
+                                              360 tam giác, 0,1 MB
+  Gian_Khoan.glb                              Giàn khoan
+                                              785 tam giác, 0,1 MB
+
+Xe viện trợ (chơi chung) không có tệp riêng: game ghép khung gầm Xe Phóng Tên Lửa với ba thùng quặng bằng mã, xem game/src/render/xe-cho.js.
+Năm loại lính, sáu xe và vỏ T-35 với ảnh dán đủ 4096 nằm trong tệp kèm theo Elysion9_V60.1_mo_hinh_chi_tiet.zip.

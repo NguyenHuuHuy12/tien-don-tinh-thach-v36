@@ -1,0 +1,120 @@
+[
+  {
+    "name": "Đất bằng",
+    "speed": 1,
+    "cost": 1,
+    "walk": true,
+    "build": true,
+    "color": "#4a5268",
+    "note": "Đi và xây bình thường."
+  },
+  {
+    "name": "Đá rời",
+    "speed": 0,
+    "cost": 2.6,
+    "walk": false,
+    "build": true,
+    "color": "#77788f",
+    "note": "Chặn bộ binh và quái nhỏ. Xe, quái lớn và đạn nổ phá được."
+  },
+  {
+    "name": "Núi / vách đá",
+    "speed": 0,
+    "cost": 99,
+    "walk": false,
+    "build": false,
+    "color": "#a8a0a0",
+    "note": "Không đi qua, không phá, chặn đường đạn thẳng."
+  },
+  {
+    "name": "Bùn tinh thể",
+    "speed": 0.55,
+    "cost": 1.85,
+    "walk": true,
+    "build": false,
+    "color": "#83603a",
+    "note": "Đi chậm 45%. Không xây được."
+  },
+  {
+    "name": "Rừng tinh thể",
+    "speed": 1,
+    "cost": 1.05,
+    "walk": true,
+    "build": false,
+    "color": "#8d3fb8",
+    "note": "Đứng trong rừng bị giảm 30% tầm nhìn. Chỉ xây ở khoảng trống."
+  },
+  {
+    "name": "Dung nham",
+    "speed": 0,
+    "cost": 99,
+    "walk": false,
+    "build": false,
+    "color": "#ff6a14",
+    "note": "Không quân nào đi qua. Chỉ vượt bằng cầu đá."
+  },
+  {
+    "name": "Hồ axit",
+    "speed": 1,
+    "cost": 6,
+    "walk": true,
+    "build": false,
+    "acid": 0.03,
+    "color": "#5ad228",
+    "note": "Mất 3% máu tối đa mỗi giây khi lội qua. Không xây được."
+  },
+  {
+    "name": "Cầu đá",
+    "speed": 1,
+    "cost": 1,
+    "walk": true,
+    "build": false,
+    "color": "#f0aa3c",
+    "note": "Đường duy nhất qua dung nham. Không xây được trên cầu."
+  },
+  {
+    "name": "Cao điểm",
+    "speed": 1,
+    "cost": 1,
+    "walk": true,
+    "build": true,
+    "color": "#e1c846",
+    "note": "Đứng cao: nhìn xa và bắn xa hơn."
+  },
+  {
+    "name": "Dốc lên cao điểm",
+    "speed": 0.9,
+    "cost": 1.15,
+    "walk": true,
+    "build": false,
+    "color": "#beaa5a",
+    "note": "Lối lên cao điểm. Không xây được trên dốc."
+  },
+  {
+    "name": "Tàn tích",
+    "speed": 1,
+    "cost": 1.1,
+    "walk": true,
+    "build": false,
+    "color": "#d7d7e6",
+    "note": "Bộ binh nấp sau tường đổ giảm 20% sát thương đạn thẳng."
+  },
+  {
+    "name": "Lòng hồ axit sâu",
+    "speed": 0,
+    "cost": 99,
+    "walk": false,
+    "build": false,
+    "color": "#1e821a",
+    "note": "Quá sâu, không lội được."
+  },
+  {
+    "name": "Xác tàu, di tích",
+    "speed": 0,
+    "cost": 99,
+    "walk": false,
+    "build": false,
+    "color": "#e8e8f8",
+    "note": "Thân tàu và di tích khổng lồ. Không đi xuyên được, chắn đạn thẳng."
+  }
+]

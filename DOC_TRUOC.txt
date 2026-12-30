@@ -1,0 +1,92 @@
+TIỀN ĐỒN TINH THẠCH / ELYSION-9
+Toàn bộ game, mã nguồn và mô hình 3D, bản V60.1 ngày 29/12/2026
+
+
+TRONG GÓI CÓ GÌ
+
+  game/            Toàn bộ game: mã nguồn, giao diện, dữ liệu, tài liệu. Chơi được ngay.
+  mo_hinh_3D/      97 mô hình 3D dạng .glb, chia theo loại.
+                   00_xem_truoc.jpg là ảnh chụp tất cả mô hình trong một trang.
+                   DANH_SACH.txt ghi tên, số tam giác và hoạt ảnh của từng mô hình.
+
+
+CHƠI NGAY (trên máy tính)
+
+  Giải nén cả gói, vào thư mục game, mở index.html bằng Chrome hoặc Edge.
+  Đừng mở thẳng trong tệp zip, vì trình duyệt sẽ không tìm thấy dữ liệu.
+  Trên điện thoại hãy chơi bằng đường dẫn trên claude.ai: điện thoại thường không mở được trang web nhiều tệp từ bộ nhớ máy.
+
+  Chơi chung ba người chỉ chạy trên trang game ở claude.ai, vì phòng chơi do trang ấy cung cấp.
+  Bản trong gói chơi một mình: Chiến dịch, Thử thách, Hướng dẫn, Phòng thử.
+
+  Tiến trình lưu trong trình duyệt theo từng nơi mở game, nên bản trong gói không thấy tiến trình của trang claude.ai và ngược lại.
+  Nếu có bảng báo “mất kết nối card đồ họa” giữa trận: bấm Chơi tiếp, hoặc Cất trận và tải lại.
+  Máy yếu: Cài đặt, tắt Bóng đổ. Bố cục cũ, góc nhìn cũ, màu quân cũng đổi ở Cài đặt hoặc nút bánh răng trong trận.
+
+
+MỚI TỪ V46 TỚI V60.1
+
+  V47–V51  Lính và Tổ Hợp SM đi như mặc giáp nặng; năm loại lính, sáu xe và Titan T-35 dùng mô hình bạn gửi;
+           khung hình đều khi lia chuột; giao tranh nặng tay.
+  V52–V53  Chơi chung tối đa ba người; bản đồ ghép từ hai bản đồ lớn, mỗi người một khu mỏ, xe viện trợ.
+  V54–V56  Hỏa lực và máu của lính, Pháo Binh nổ rộng và ghìm chân quái; chuyển động bắn và chém mới;
+           giá quân giảm, giới hạn 400 chỗ, tổ siêu chiến binh một loại.
+  V57      Tướng thứ ba: Tướng Công trình.
+  V58      Hai sĩ quan cầm cờ, tổ hộ vệ; Mưa Thép thả 12 ATLAS và một Sĩ Quan SM; Pháo Binh đi như cỗ máy.
+  V59      Cân bằng sau chơi thử; công trình của Tướng Công trình rẻ hơn 25% và bắn nhanh hơn 25%.
+  V59.1    Quân đông hiện đủ khi triệu hồi nhiều.
+  V60      Giảm nội tại và Mưa Thép của Tướng Bộ binh; cân bằng lại Praetor, Inferno, ATLAS.
+  V60.1    Mưa Thép còn 8 ATLAS và một Sĩ Quan SM.
+
+  Chi tiết từng bản:  game/CHANGELOG.md     Phím và chuột:  game/docs/PHIM_VA_CHUOT.md
+
+
+SỬA MÃ
+
+  game/src/           Mã nguồn chính, 161 tệp, chia theo việc:
+                        core/     luật chơi và vòng mô phỏng trận đấu
+                        config/   chỉ số quân, công trình, quái, bản đồ, chỉ huy, độ khó từng đợt
+                        units/    từng loại quân, sĩ quan, Titan, thợ, mỏ, máy bay, tường, Lô Cốt
+                        combat/   sát thương, chiêu của Boss
+                        command/  mệnh lệnh, đội hình, mặt trận, hậu cần, dừng chiến thuật
+                        swarm/    trí tuệ của bầy quái
+                        net/      chơi chung qua mạng
+                        app/      chiến dịch, chiêu của Tướng Công trình, vòng lặp chính
+                        ui/       giao diện trong trận
+                        render/ models/ fx/   dựng hình, mô hình, hiệu ứng
+  game/css/           Giao diện
+  game/index.html     Khung trang
+  game/js/game.js     Tệp được ghép tự động từ src, đừng sửa thẳng vào đây
+
+  Sửa xong tệp trong src thì chạy lệnh này trong thư mục game (cần cài Node.js):
+
+      node tools/build.mjs
+
+  Lệnh này còn tạo kiem_thu.html, trang dành cho việc thử (tua nhanh, chuyển đợt). Gói không kèm sẵn trang đó.
+  Bản đồ từng tệp mã: game/docs/CAU_TRUC_MA_NGUON.md
+  Cách làm tiếp:      game/NEXT_SESSION.md
+
+
+MỞ MÔ HÌNH 3D
+
+  Blender: File, Import, glTF 2.0 (.glb/.gltf), rồi chọn tệp. Unity, Unreal và Godot cũng nhập được .glb.
+
+  Cần biết:
+  - Năm loại lính, sáu xe, Titan T-35 và hai sĩ quan là đúng mô hình V60.1 đang dùng (không đổi so với V59.1), có xương và hoạt ảnh.
+    Trong game, bước chân, thế đứng khi bắn và cú ngã do mã tính thêm theo địa hình, nên động tác trong tệp là phần nền:
+    riêng Chạy và Đi của lính được ghi lại từ lúc quân chạy thật trên đất phẳng.
+  - Ba siêu chiến binh, Titan T-36, không quân, thợ mỏ, mỏ phụ, quái bay cũng có sẵn hoạt ảnh trong tệp.
+  - Các mô hình còn lại lấy thẳng từ game và cử động bằng mã, nên tệp .glb đứng yên,
+    nhưng từng khớp là một nút riêng để bạn tự làm hoạt ảnh.
+  - Tệp kèm theo Elysion9_V60.1_mo_hinh_chi_tiet.zip (không bắt buộc) có thêm mô hình lính, xe và vỏ T-35 bạn gửi ngày 26/12
+    với ảnh dán đủ 4096: lưới giữ nguyên, ảnh đổi từ PNG sang JPEG chất lượng cao. Người và vũ khí để riêng, chưa có xương.
+    Giải nén vào cùng chỗ với gói này thì chúng vào thư mục mo_hinh_3D/10_ban_chi_tiet_nguoi_dung_gui.
+  - Siêu Căn Cứ trong game được phóng to gấp ba so với tệp ở đây.
+  - Vệ Binh Khiên đã bỏ khỏi game từ V43, tệp vẫn để trong gói phòng khi cần dùng lại.
+
+
+KHÔNG CÓ TRONG GÓI
+
+  - Bản GLB gốc với ảnh PNG chưa nén, là những tệp bạn từng gửi. Vài công cụ trong game/tools (titan, titan36, khong_quan,
+    quai_bay, linh_moi, xe_moi) đọc các bản gốc ấy khi muốn làm lại dữ liệu mô hình. Chơi, sửa mã và ghép lại game thì không cần.
+  - Mô hình cũ của năm loại lính, sáu xe và T-35 trước khi thay bằng mô hình bạn gửi: vẫn nằm trong gói V46.

@@ -1,0 +1,5 @@
+SM-02 INFERNO (yêu cầu ngày 21/12): 20.000 máu, tốc độ di chuyển như SM-03 Praetor.
+A Song Diệm (Walking): vừa tiến vừa phun luân phiên 6 đợt, tầm 4 ô, thiêu đốt thêm 2 giây, hồi 8 giây.
+S Hỏa Tốc (Running): chạy nhanh về phía trước, phun cả hai súng, hành lang lửa, làm chậm 25%, 2,53 giây, hồi 12 giây.
+D Lốc Lửa (Axe Spin Attack): xoay toàn thân phun theo hướng từng nòng, quét 360°, tầm 5 ô, quái nhỏ khựng 0,6 giây, hồi 16 giây.
+F Phần Thành (Double Blade Spin): xoay mở đường, quỳ dồn lửa phía trước, mở tay quét kết thúc; tầm 7 ô, giảm 20% giáp 3 giây, 5,67 giây, hồi 32 giây.

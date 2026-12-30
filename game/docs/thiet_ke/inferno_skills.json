@@ -1,0 +1,125 @@
+[
+  {
+    "clip": "A_Song_Diem",
+    "source": "Walking",
+    "duration": 3.1,
+    "fps": 30,
+    "cooldownSeconds": 8,
+    "activeFramesInclusive": [
+      [
+        4,
+        18,
+        "L"
+      ],
+      [
+        19,
+        33,
+        "R"
+      ],
+      [
+        34,
+        48,
+        "L"
+      ],
+      [
+        49,
+        63,
+        "R"
+      ],
+      [
+        64,
+        78,
+        "L"
+      ],
+      [
+        79,
+        90,
+        "R"
+      ]
+    ],
+    "tickFrames": 3,
+    "rangeTiles": 4,
+    "coneDegrees": 24,
+    "attackPerTick": 0.24,
+    "overlap": 1,
+    "effect": "burn",
+    "effectSeconds": 2,
+    "effectValue": 0.25
+  },
+  {
+    "clip": "S_Hoa_Toc",
+    "source": "Running",
+    "duration": 2.533333333333333,
+    "fps": 30,
+    "cooldownSeconds": 12,
+    "activeFramesInclusive": [
+      [
+        7,
+        69,
+        "LR"
+      ]
+    ],
+    "tickFrames": 3,
+    "rangeTiles": 3,
+    "coneDegrees": 35,
+    "attackPerTick": 0.16,
+    "overlap": 1.25,
+    "effect": "slow",
+    "effectSeconds": 1,
+    "effectValue": 0.25
+  },
+  {
+    "clip": "D_Loc_Lua",
+    "source": "Axe_Spin_Attack",
+    "duration": 2.5,
+    "fps": 30,
+    "cooldownSeconds": 16,
+    "activeFramesInclusive": [
+      [
+        10,
+        44,
+        "LR"
+      ]
+    ],
+    "tickFrames": 3,
+    "rangeTiles": 5,
+    "coneDegrees": 38,
+    "attackPerTick": 0.32,
+    "overlap": 1,
+    "effect": "stagger",
+    "effectSeconds": 0.6,
+    "effectValue": 1
+  },
+  {
+    "clip": "F_Phan_Thanh",
+    "source": "Double_Blade_Spin",
+    "duration": 5.666666666666667,
+    "fps": 30,
+    "cooldownSeconds": 32,
+    "activeFramesInclusive": [
+      [
+        16,
+        40,
+        "LR"
+      ],
+      [
+        58,
+        119,
+        "LR"
+      ],
+      [
+        135,
+        151,
+        "LR"
+      ]
+    ],
+    "tickFrames": 3,
+    "rangeTiles": 7,
+    "coneDegrees": 22,
+    "attackPerTick": 0.34,
+    "overlap": 1.5,
+    "effect": "armorDown",
+    "effectSeconds": 3,
+    "effectValue": 0.2
+  }
+]

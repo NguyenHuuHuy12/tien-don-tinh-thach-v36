@@ -1,0 +1,250 @@
+
+== 22/12 – GÓC NHÌN CHÉO 45 ĐỘ ==
+- Camera xoay chéo 45 độ (kiểu Dawn of War), vẫn phép chiếu trực giao, áp dụng cả game và bài hướng dẫn.
+- Camera vào trận gần hơn (zoom ~8.5 ở màn 1280px), giới hạn lùi xa nhỏ nhất 2.6 để giữ khung hình.
+- Kéo chuột, phím WASD/mũi tên, cuộn mép màn hình đều đi theo hướng màn hình mới.
+- Sương mù, hình quân/quái (impostor 16 hướng), bản đồ nhỏ (khung nhìn xoay) đã khớp góc mới.
+- File sửa: src/render/terrain-fog-shaders.js, renderer.js, instancing.js, src/input/*, src/app/main-loop.js, start-and-modes.js, src/ui/hud.js, minimap-and-overlay.js, src/tutorial/tutorial-lessons.js, js/game.js
+
+== 23/12 – TITAN T-35 VÀ GÓC NHÌN THEO MỨC PHÓNG ==
+Góc nhìn
+- Phóng to (zoom từ 7 trở lên): nhìn chéo 45 độ. Thu nhỏ (zoom 4 trở xuống): về góc nhìn cũ từ phía nam. Ở giữa xoay mượt theo zoom.
+- Sửa lỗi ở bản 22/12: biến góc camera trùng tên biến Yw (khoảng cách tính tuyến) của mô phỏng; đã đổi tên.
+- Hạt hiệu ứng, quân dạng ảnh, sương mù tự lấy hướng camera nên đúng ở mọi góc. Phím 1-2-3 nhảy tới căn cứ theo góc xoay.
+Titan T-35 (đơn vị mới, phím 0, giá 4000/3000/2600, tối đa 1 trong trận)
+- Mô hình: assets/mo_hinh/T35_PlasmaStrike.glb (bản gốc), gói cho game data/nhan_vat/titan.js (tools/titan/chuyen_glb.py).
+  Giữ nguyên hình, xương, vật liệu, 12 hoạt ảnh, độ phân giải ảnh bề mặt 4096/4096/2048 (nén JPEG 92 để gói 24 MB thay vì 62 MB).
+  Gói được nạp nền sau khi vào game, không làm chậm màn hình chờ.
+- 300.000 máu, giảm sát thương vật lý 65%, axit 50%, nhiệt 70%; miễn đẩy lùi, kéo, hất tung; sửa chữa được.
+- Gatling (đạn pháo xe tăng thật, 10 viên/giây, tầm 60), Plasma 40.000 (tích 1,5 giây, xuyên 5, nổ 10 ô 3 mức),
+  10 ụ phòng không (800/0,2 giây, mỗi ụ mục tiêu riêng, bắn hạ đạn axit), tên lửa tự dẫn (8 quả, 8.000, nạp 12 giây).
+- Bước chân địa chấn đúng lúc chân chạm đất; Q W E F R đủ thông số; tự dùng kỹ năng theo tình huống; gợi ý R.
+- Thanh kỹ năng Titan ở góc trái dưới; phím Q W E F R khi đang chọn Titan.
+- Cảnh trình diễn: Trình diễn -> cảnh 1 "Titan T-35: Cỗ Máy Hủy Diệt".
+Tối ưu FPS
+- Độ phân giải động: FPS dưới 38 thì giảm dần độ phân giải khung 3D (tới 60%), FPS trên 56 thì tăng lại.
+- Không chặn luồng đọc nhật ký biên dịch shader; biên dịch trước shader của Titan khi nạp.
+- Đạn Titan: hiệu ứng nổ đầy đủ tối đa 5 vụ/giây trên màn hình (sát thương không đổi), ít hạt hơn khi thu nhỏ,
+  hố đạn trên địa hình 1/4 số viên, ảnh bề mặt 4096 được giải phóng khỏi RAM sau khi lên GPU.
+
+== 23/12 (sáng) – SỬA TITAN ==
+- Tăng tầm bắn: Gatling 60 -> 100, Plasma 90 -> 140, phòng không 80 -> 120, tên lửa 100 -> 160, E 90 -> 130; tầm nhìn 120 -> 150.
+- Lỗi Titan đứng im khi quái ở ngoài tầm: nay Titan tự tiến lên khi thấy quái ngoài tầm bắn (không đi xa chỗ đóng quân quá 220 ô),
+  hết quái 8 giây thì tự về chỗ đóng quân. Chỗ đóng quân = nơi người chơi cho Titan dừng lần cuối. Lệnh của người chơi luôn được ưu tiên.
+- Lỗi Titan không bắn được quái sát chân (thân trên không xoay kịp): nay khi có từ 2 quái mặt đất (hoặc 1 quái lớn) trong 18 ô quanh thân,
+  Titan thôi bắn Gatling/Plasma và dậm chân (hoạt ảnh Seismic_Stomp, 2,5 giây một lần): giết quái nhỏ trong 7 ô, 15.000 trong 8 ô,
+  6.000 trong 20 ô, làm chậm 40% 2 giây, đẩy lùi 6 ô. Phòng không và tên lửa vẫn bắn trong lúc dậm.
+
+== 23/12 – TITAN T-36 LIGHT, BỎ ĐIỀU KHIỂN CHIÊU TITAN, NHÓM BINH CHỦNG ==
+- Đơn vị mới Titan T-36 Light (phím -, giá 1400/1050/910, tối đa 3): sáu chân, 100.000 máu, 4 hệ vũ khí, 4 nội tại
+  (chân nhện thích nghi địa hình, săn chỉ huy, né chủ động, sáu chân độc lập 12.000 độ bền), 5 chiêu Q W E F R.
+  Mô hình assets/mo_hinh/T36_Light.glb -> data/nhan_vat/titan36.js; số liệu T36_Config.json -> src/units/titan36-config.js
+  (tools/titan36/chuyen_t36.py). Mỗi chiếc có bộ xương và hoạt ảnh riêng. Báo cáo: BAO_CAO_T36.md.
+- Titan T-35 và T-36: người chơi không bấm chiêu nữa; mọi chiêu do máy tự dùng. Thanh Titan thành bảng trạng thái chỉ xem.
+- Ô chọn quân chia nhóm: Bộ binh, Siêu chiến binh, Thiết giáp, Không quân (chưa có đơn vị bay), Pháo binh, Titan.
+- Phòng thử: gọi được tối đa 3 Titan T-36.
+- Sửa thân trên Titan quay mất kiểm soát (khớp được đặt lại tư thế gốc mỗi khung hình trước hoạt ảnh).
+
+== 23/12 – CÂN BẰNG MÁU TITAN ==
+- T-35: 300.000 -> 120.000 máu; giảm sát thương vật lý 50%, axit 40%, nhiệt 55% (khi bật R pháo đài: 75%).
+- T-36: 100.000 -> 50.000 máu, mỗi chân 12.000 -> 6.000 độ bền.
+- T-35 không chuyển sang dậm chân khi Boss áp sát (trước đây làm Titan gần như không gây sát thương lên Boss).
+
+== 23/12 – HAI CHỈ HUY ==
+- Sảnh vào trận có mục CHỈ HUY: hai thẻ chân dung (cam: Tướng Pháo binh, xanh: Tướng Bộ binh), bấm hoặc chạm để chọn,
+  thẻ đang chọn có viền sáng và dấu ✓, khung dưới ghi 2 nội tại và chiêu F. Lựa chọn nhớ trong localStorage "tdtt_cmd",
+  khóa đến hết trận. Hướng dẫn, trình diễn, hồ sơ quái: không có chỉ huy, F vẫn là Pháo kích như cũ. Phòng thử dùng chỉ huy đang chọn.
+- Tướng Pháo binh: chỉ Pháo Binh và Xe Phóng Tên Lửa: tầm tối đa x1,2 (giữ tầm tối thiểu), chu kỳ bắn x0,8
+  (loạt tên lửa giữ nhịp từng quả). F = Pháo kích như cũ, không nhân nội tại. Pháo Thủ, Pháo Siêu Trọng, Phòng Không, Titan: không đổi.
+- Tướng Bộ binh: Xạ Thủ, Bắn Tỉa, Chống Tăng, Thợ Sửa, Vệ Binh Khiên, Pháo Thủ +25% máu tối đa, +20% sát thương (Thợ Sửa không tăng sát thương);
+  Praetor, Inferno, ATLAS +15% máu, +15% sát thương kể cả kỹ năng. Không áp vào va chạm khoang, không tăng sửa chữa. Titan: không đổi.
+- F của Tướng Bộ binh = Mưa Thép Đổ Bộ: vòng ngắm 30 ô (đỏ khi không hợp lệ), chuột phải hoặc Esc để hủy. 26 khoang đơn rơi từ giây 2 đến 10:
+  2 Praetor + 4 Khiên phía trước, 2 Inferno hai cánh, 8 Xạ Thủ + 2 Pháo Thủ ở giữa, 3 Chống Tăng + 2 Bắn Tỉa phía sau, 2 ATLAS + 1 Thợ Sửa cuối.
+  Đội hình quay về hướng quái đông nhất (không thấy quái: từ căn cứ gần nhất hướng ra tâm). Tìm đủ 26 chỗ đáp trước khi tính hồi chiêu; thiếu chỗ thì báo, không mất lượt.
+  Khoang đáp lần đầu gây 200% sát thương va chạm (Boss, Titan quái vẫn miễn). Quân vừa đáp chịu 60% sát thương trong 5 giây, chạy nhanh 30% trong 10 giây.
+  Hồi 300 giây mô phỏng, miễn phí, sẵn sàng đầu trận. Viện quân không tính vào giới hạn 200 và ngưỡng 150 của Nhà Lính; HUD ghi "200/200 · +26 viện quân".
+  Mỗi lần gọi có 2 tổ SM riêng; tổ SM mua vẫn mua được (chỉ đếm SM mua). Tổ SM giờ có mã riêng, quyền dẫn đầu chuyển trong từng tổ.
+- Tệp: src/config/commanders-config.js (từ assets/chi_huy/commanders.json), src/app/commanders.js, ảnh assets/chi_huy/*.webp.
+
+== 23/12 (chiều) – TITAN YẾU ĐI, T-35 VỪA DẬM VỪA BẮN, T-36 NHỎ MỘT NỬA ==
+- T-35: 120.000 -> 80.000 máu; giảm sát thương vật lý 50% -> 30%, axit 40% -> 20%, nhiệt 55% -> 30%, khi bật R 75% -> 50%.
+- T-36: 50.000 -> 30.000 máu, mỗi chân 6.000 -> 3.000; giảm vật lý 35% -> 20% (W 50% -> 30%, R 60% -> 40%), axit 25% -> 15%, nhiệt 40% -> 25%.
+  Đo trong phòng thử (căn cứ bất tử): một mình đấu Boss 1, T-35 gục sau khoảng 24 giây, T-36 sau 11 giây.
+- T-35 dậm chân chỉ khóa chân: thân trên vẫn quay theo mục tiêu và bắn Gatling / Plasma trong lúc dậm.
+- T-36 nhỏ còn một nửa (chiều cao, bán kính va chạm, khoảng cách bước chân, vị trí nòng súng).
+- Bỏ cơ chế chân hỏng của T-36: không còn độ bền chân, chân không gãy, không chậm đi hay đứng im vì chân,
+  luôn dùng được F (nhảy) và Q; Thợ Sửa sửa thẳng vào thân; bảng Titan không còn dòng "chân hỏng".
+
+== 23/12 – BA QUÁI BAY MỚI ==
+- Phun Axit (từ đợt 3), Vương Dực (từ đợt 4), Mẫu Bào Tử (từ đợt 5): cộng thêm vào đợt (3,5% / 3% / 1,8% số quái của đợt),
+  không thay tỷ lệ quái cũ. Có trong Phòng thử và Sổ tay. Chỉ quân bắn được mục tiêu bay mới đánh được chúng.
+  * Phun Axit: 1.150 máu, bay 7,2 ô/s, cao 13. Bắn axit xa 38 ô, nổ 4 ô: 145 + ăn mòn 15/giây × 3 (trúng lại chỉ làm mới), 2,4 giây/lần.
+    Ưu tiên bộ binh ngoài rìa đội hình; bắn xong bay ngang đổi góc.
+  * Mẫu Bào Tử: 3.200 máu, 4,2 ô/s, cao 17. Lướt qua thả 3 quả (0,7 / 0,95 / 1,2 giây), mỗi quả nổ 75 trong 5 ô, 3 tâm cách 4 ô
+    dọc hướng bay; vòng tím đánh dấu chỗ nổ ngay khi bắt đầu thả. 3,6 giây/lần. Ưu tiên chỗ bộ binh đông nhất.
+  * Vương Dực: 1.850 máu, 9 ô/s, cao 14. Bổ nhào cào 180 một mục tiêu trong 6 ô (giây 0,7; hụt thì vẫn kéo lên), 2 giây/lần.
+    Ưu tiên lính đứng lẻ.
+  * Chết hoặc bị choáng giữa đòn thì hủy các mốc còn lại (đạn đã bay vẫn rơi); không có sát thương chạm theo khung hình.
+- Hình: GLB gốc (assets/mo_hinh/quai_bay) -> data/mo_hinh/mohinh11.js bằng tools/quai_bay/chuyen_quai_bay.py:
+  lưới 10.000 tam giác chia theo xương, ảnh 1024; dùng đúng các clip gốc Hover, Fly, đòn đánh, Hit, Death (rơi xuống khi chết).
+
+== 23/12 – KHÔNG QUÂN PHE NGƯỜI ==
+- Nhóm "Không quân" trong ô chọn quân có 2 máy bay (giá tạm đặt, chưa chốt):
+  * T07 Typhon (phím [), 600 / 420 / 300: 5.880 máu, 12 ô/s, bay cao 15, tầm 54. Chỉ đánh mục tiêu mặt đất:
+    xoay mũi rồi bắn 12 viên (0,45–1,55 giây), 95 mỗi viên, lan 1,5 ô; 3 giây một loạt. Ưu tiên cụm quái nhỏ.
+  * T21 Zephyr (phím ]), 1.000 / 720 / 560: 11.550 máu, 6,4 ô/s, bay cao 21, tầm 88. Đánh cả bay lẫn mặt đất:
+    6 tên lửa (0,60–1,85 giây) hai mạn, 480 mỗi quả, lan 6 ô chỉ trên tầng của mục tiêu; 7,5 giây một loạt.
+    Ưu tiên quái bay hạng nặng, sau đó cụm quái mặt đất.
+  * Bay thẳng qua địa hình; lệnh di chuyển đưa máy bay tới điểm (nhiều chiếc thì dàn quanh). Không có lệnh: giữ chỗ,
+    tự tiến lên đánh trong 90 ô. Chết giữa loạt thì hủy phần còn lại, đạn đã bắn vẫn bay. Khi rơi phát Crash rồi nổ khi chạm đất.
+  * Quái cận chiến không đánh được máy bay; quái bay, quái bắn xa, Phun Axit… thì đánh được. Axit nổ dưới đất không trúng máy bay.
+  * Không thuộc Titan, Tổ Hợp SM; không nhận nội tại chỉ huy. Vẫn tính vào giới hạn 200 quân.
+- Hình: assets/mo_hinh/khong_quan (GLB gốc) -> data/mo_hinh/mohinh12.js (tools/khong_quan/chuyen_khong_quan.py),
+  đủ 7 clip gốc (Hover, Fly, BankLeft, BankRight, đòn bắn, Hit, Crash); luồng phụt và lửa đầu nòng giữ nguyên.
+
+== 23/12 – CÂN BẰNG TỔ HỢP SM ==
+- Cả tổ (Praetor + Inferno + ATLAS) giờ ngang 4 Xe Tăng: máu 14.000 / 10.000 / 9.000 (tổng 33.000, trước 70.000);
+  mọi đòn và kỹ năng nhân 0,075 (SM_DMG_K). Đo trong phòng thử khi đánh bầy 40 quái: tổ SM 2.879 sát thương/giây,
+  4 xe tăng 2.820; đấu bầy 60 quái: SM trụ 22,3 giây diệt 20 con, 4 xe tăng trụ 18,9 giây diệt 15 con.
+- Đi bộ nặng: 5,2 ô/s (trước 22 ô/s), hành quân xa chỉ nhanh hơn 1,5 lần (quân thường 2,2 lần); hoạt ảnh đổi sang bước đi
+  (Walking) thay vì chạy, Running chỉ còn trong các đòn lao.
+- Giá 1300 / 750 / 650 (trước 2400 / 1600 / 1400), bằng giá 4 xe tăng. Bỏ giới hạn một tổ mỗi trận (Phòng thử cũng vậy);
+  mỗi lần mua là một tổ riêng, đi đội hình riêng. Va chạm khoang của SM 3.000 (trước 8.000).
+
+== Chiến dịch "Ba nhịp gõ" (6 màn, theo Elysion9_Chien_Dich_V2) ==
+- Nút "Chiến dịch" ở màn hình mở đầu → chọn màn (M01–M06). Màn sau mở khi thắng màn trước; tiến độ lưu trong trình duyệt.
+  M06 chọn chỉ huy trước khi vào.
+- Mỗi màn là một khúc 900 ô của bản đồ thế giới, giữ đúng cao điểm, khe, cầu dung nham, ổ quái, mỏ phụ theo tài liệu.
+  Quân, công trình, lượt gọi miễn phí đặt sẵn theo từng màn.
+- Đợt đánh theo kịch bản: bảng nhiệm vụ (đợt, hướng dẫn, điều kiện), vòng vàng đánh dấu điểm chính, nút Sẵn sàng / Gọi sớm.
+  Đợt cần thao tác (đáp quân, chiếm mỏ, lên cao điểm, dựng trạm, cứu thợ…) chỉ qua khi đạt điều kiện; gợi ý lại sau 12 giây.
+- Hội thoại có chân dung 2 chỉ huy (mở màn, báo cáo cuối màn theo kết quả: đạt/thưởng/thiếu, thua kèm lý do và lời khuyên).
+  Space/Enter để tiếp, Esc bỏ qua. M01 có cảnh ống nhòm trước đợt 4.
+- Thợ mỏ tự đi: ra mỏ khi đã chiếm, bỏ chạy khi quái tới, quay lại sau khi dọn sạch; mỗi máy khoan +50% sản lượng mỏ.
+- Cứu hộ M04: 3 thợ không bị nhắm trước khi gặp quân, đi theo quân, về tới bờ tây là được tính.
+- Điểm lưu: "Chơi lại từ mốc" theo mốc của từng màn (lưu trong bộ nhớ, tải lại trang sẽ mất).
+- Bỏ công trình chống môi trường: M05 không còn Mái Che Tổng Hợp/mưa axit. Thay bằng Trạm Sửa Chữa dựng sẵn cạnh mỏ Q3N;
+  đợt 6 đổi thành "Trạm tiếp tế": giữ được căn cứ và trạm sửa chữa đến hết đợt.
+- Đơn giản hoá: vị trí quái xuất hiện là gần đúng theo tài liệu; một số điều kiện đợt kiểm tra gần đúng;
+  chuyển căn cứ ở M03 dùng giao diện phóng căn cứ sẵn có.
+
+== 23/12 – SỬA LỖI CHIẾN DỊCH, MÀN CHỌN CHẾ ĐỘ ==
+- Thanh tài nguyên chớp tắt: có hai chỗ cùng ghi vào thanh trên (vòng trận và chiến dịch) nên chữ đổi qua lại mỗi khung hình.
+  Giờ chỉ một chỗ ghi, ô có bề rộng cố định.
+- Hướng dẫn không tự sang bài: bài đã làm xong vẫn đợi bấm "Sẵn sàng". Giờ xong việc là tự qua bước kế (chiến dịch);
+  "Hướng dẫn tân thủ" cũng tự sang bài sau 5 giây, bấm Tiếp để sang ngay.
+- Camera đầu trận mở đúng chỗ của bước đầu tiên; sau cảnh ống nhòm quay lại đúng điểm chính.
+- Hội thoại hai chỉ huy vẽ lại: hình đứng nửa người, nền khoang chỉ huy, bản đồ hologram của màn ở giữa.
+- Màn đầu có hai lựa chọn: CHIẾN DỊCH và THỬ THÁCH; thời lượng và độ khó chỉ hiện trong Thử thách.
+- Sửa thêm: M03 đợt 4 và 9 không thể hoàn thành, M02 đợt 2 bị kẹt, Boss chiến dịch đánh mạnh gấp 10–20 lần dự kiến,
+  suất miễn phí vẫn trừ tiền, hết quân mà không đủ tài nguyên gọi lại (giờ hạm đội cấp một suất), đếm trùng quân mất,
+  quái ra ngoài khung bản đồ, pháo bị lính chắn đường đạn; bố cục màn hình nhỏ và điện thoại.
+
+== 23/12 – THỢ MỎ M-01 VÀ MỎ PHỤ M-02 ==
+- Thợ mỏ dùng mô hình M-01 với đủ chu kỳ Idle / Walk / Drill / Harvest / Death. Có ở cả Chiến dịch, Thử thách, Phòng thử.
+  Căn cứ cấp miễn phí 3 thợ lúc đầu, 60 giây thêm 1, tối đa 10 mỗi căn cứ và 30 toàn trận. Thợ khoan quanh căn cứ chỉ là hình ảnh,
+  không cộng thêm tài nguyên; riêng Chiến dịch mỗi thợ ở mỏ phụ +50% sản lượng mỏ như cũ. Quái mặt đất lại gần 25 ô thì thợ rút.
+- Mỏ phụ dùng mô hình M-02. Chiếm: quân đứng trong 18 ô khoảng 10 giây (đông quân nhanh hơn, tối đa 1,6 lần), quái ở gần thì ngừng đếm.
+  Chiếm xong thợ mỏ đi tới thiết lập: 1 thợ 12 giây, 2 thợ 8 giây, 3 thợ 6 giây; xong mới có tài nguyên.
+  Chỉ còn quái đứng cạnh mỏ 8 giây thì mất mỏ, chiếm lại phải thiết lập lại.
+- Mặt đất quanh 21 mỏ được san phẳng để máy khoan không lún vào vách.
+
+== 23/12 – MÁY BAY TO GẤP 3 ==
+- T07 Typhon và T21 Zephyr: mô hình nhân đúng 3 lần cả ba trục (6,30 -> 18,90 và 7,86 -> 23,57 ở hệ số dựng hình); một hằng số duy nhất
+  AC_SIZE trong src/models/air-models.js, nhân một lần lúc dựng mô hình nên chơi lại hay gọi thêm không bị nhân chồng.
+- Theo cỡ mới: điểm ra đạn và tên lửa (lấy từ nòng của mô hình), lửa động cơ, vụ nổ khi rơi, vòng chọn ôm thân, thanh máu ở độ cao của thân,
+  vùng bấm chuột dọc theo thân, giãn cách đội hình và khi đứng chồng nhau, vùng vẽ khi ra khỏi mép màn hình.
+- Độ cao: bụng máy bay luôn cao hơn điểm đất cao nhất dưới thân, nhìn trước 40 ô khi bay, tự nâng lên trên nóc công trình, căn cứ, mỏ phụ.
+- Không đổi: máu, sát thương, tốc độ, tầm bắn, giá, bán kính trúng đòn. Máy bay không còn chen chỗ với quân dưới đất.
+
+== 24/12 – PHÁ ĐƯỢC MỌI Ổ QUÁI TRONG CHIẾN DỊCH ==
+- Nguyên nhân: ở mỗi màn chỉ ổ nhiệm vụ (N3, N13…) nhận sát thương, các ổ "ngủ" còn lại bất tử nhưng vẫn hiện tên và thanh máu như ổ thường,
+  nên bắn mãi không hết máu. Ổ nhiệm vụ thì cứ 6 giây bị đánh lại gọi thêm một tốp bọ, quân bỏ ổ quay ra bắn bọ, máu ổ xuống rất chậm.
+- Sửa: ổ nào cũng phá được, có thưởng tài nguyên. Ổ ngủ chỉ là không cho quái ra theo đợt; quân không tự bắn ổ ngủ cho tới khi được lệnh.
+- Lệnh mới: chọn quân rồi bấm thẳng vào ổ. Từng loại quân tới đúng tầm bắn, chỗ không bị vách chắn, rồi dồn hỏa lực vào ổ;
+  quái tới sát 14 ô thì quân tự vệ trước. Pháo, tên lửa đủ tầm thì đứng yên bắn. Máy bay giờ cũng đánh được ổ.
+- Lính gác ổ trong chiến dịch: một tốp khi bắt đầu bị đánh và mỗi lần mất thêm 25% máu, tối đa 4 tốp (trước: vô hạn). Chế độ Thử thách giữ luật cũ.
+- Tên trên ổ ghi rõ: "Mục tiêu: ổ N3 · 62%", "Ổ quái N1 · đang ngủ".
+- Đo với 8 Xạ Thủ: ổ N2, N3 (9.000 máu) hạ sau 35–45 giây; trước khi sửa, N1, N2, N4 không mất máu nào sau 60 giây.
+
+== 24/12 – CHƯƠNG 2 "TIẾNG ĐÁP", TỐI ƯU FPS, DỌN LỖI ==
+- Chương 2: sáu màn M07–M12, 64 đợt, sáu bản đồ mới, nối thẳng từ kết thúc M06. Mỗi màn có lời hai tướng trước trận, nhắc theo tình huống trong
+  trận, báo cáo sau trận ghép từ số liệu thật, lời riêng khi thắng và thua, mốc lưu, mở khóa màn kế. Chi tiết: CHAPTER_2_DESIGN.md.
+- Lệnh mới: chọn quân rồi bấm thẳng vào Boss hoặc chỉ huy bầy để dồn hỏa lực. Đơn vị mà bài đang bảo dùng có vòng sáng bao quanh.
+- Riêng Chương 2: bom rải thảm dùng một lần mỗi màn; một lượt pháo kích F lấy khoảng một phần ba máu ổ quái; quái lội axit không mất máu.
+- Chất lượng hình giữ nguyên: game không còn tự hạ độ phân giải, tắt quầng sáng hay đổi quái 3D thành ảnh khi máy chậm. Ai muốn nhẹ máy thì tự
+  chọn ở bảng Đồ họa, mục Hình ảnh.
+- Tối ưu không đổi hình: vẽ gộp theo lô, bỏ mặt khuất trong mô hình, đường đi tính dần, quái và quân dùng chung một hình dạng dữ liệu, Titan bỏ qua mảnh ẩn,
+  chương trình đổ bóng biên dịch sẵn ở sảnh, hình vẽ nội suy giữa hai bước mô phỏng. Số đo trước và sau: PERFORMANCE_REPORT.md.
+- Sửa lỗi: danh sách kèm nguyên nhân ở BUG_REPORT.md.
+- Kiểm thử: mở kiem_thu.html để tua nhanh, sang đợt, thắng, thua, và đo FPS bằng card của máy. Bản chơi (index.html) không có các công cụ này.
+
+== 24/12 (chiều) – SIÊU CĂN CỨ, GIỮ THỢ GIỮ MỎ, NHÀ MÁY LẮP RÁP TITAN ==
+Theo hai tin nhắn 12:52 và 13:33.
+
+Tổ Hợp SM
+- Gọi bao nhiêu tổ thì hiện đủ bấy nhiêu chiến binh. Lỗi cũ: cả trận chỉ có một mô hình cho mỗi loại (Praetor, Inferno, ATLAS) nên từ tổ thứ
+  hai trở đi quân có thật, bắn thật nhưng không ai thấy. Giờ mỗi người có bộ xương và chuyển động riêng.
+
+Siêu Căn Cứ (Thử thách, Phòng thử, Hướng dẫn)
+- Ba căn cứ gộp thành một, to gấp 3, máu bằng cả ba (96.000), đào cả ba loại quặng. Mỗi khu có một bệ đáp dựng sẵn với mạch quặng ba màu quanh bệ.
+- (Phần đào cạn rồi bay sang khu kế đã bỏ tối cùng ngày, xem mục 19:08 ở cuối.)
+- Chiến dịch vốn chỉ có một căn cứ trên bản đồ hẹp nên giữ cỡ cũ.
+
+Thợ mỏ và Nhà Máy Khai Thác
+- Đầu trận có sẵn 9 thợ (Chiến dịch 6, riêng M01 là 3). Căn cứ không tự gửi thêm người nữa, thợ chết là mất.
+- Bỏ ba lò luyện thép, tinh, plasma. Thay bằng Nhà Máy Khai Thác (phím U, 360 thép, 200 tinh, 60 plasma, tối đa 6): mỗi cái nuôi 5 thợ,
+  15 giây ra một người, thợ chết thì làm lại.
+- Thu nhập nằm ở thợ. Mỏ phụ chỉ ra quặng khi có thợ khoan. (Mức thu nhập mới: xem mục 19:08 ở cuối.)
+- Phím 1, 2, 3 và ba thẻ bên trái: Siêu Căn Cứ, mỏ phụ đang giữ, thợ mỏ.
+
+Quái săn thợ và chiếm mỏ
+- Một phần mỗi đợt đi thẳng tới mỏ phụ nhiều thợ, ít quân giữ nhất; số còn lại đánh căn cứ. Tổng số quái không đổi.
+- Quái thấy thợ trong 45 ô thì bỏ lính mà đuổi thợ (trừ khi lính đứng sát bên). Quái bay cũng tìm thợ trước.
+- Mỏ đang bị nhắm có vòng đỏ, ghi số quái đang kéo tới; trên bản đồ nhỏ mỏ đó nháy đỏ.
+
+Nhà đủ to cho người đi ra
+- Cửa Nhà Máy Khai Thác cao 13 ô, cửa Nhà Lính cao 11 ô (thợ cao 11, lính cao 10). Thợ và lính được sinh ra trong nhà, đợi cửa cuốn lên rồi
+  bước ra. Thợ đầu trận đi ra từ cổng Siêu Căn Cứ. Nhà Máy Quân Sự và Nhà Máy Nghiên Cứu Tên Lửa cũng to lên theo tỷ lệ.
+- Nhà to tự san phẳng nền và lối ra. Chỗ nào trước cửa vướng vách đá thì không cho xây.
+- Ở Chiến dịch, căn cứ nhỏ nên thợ có sẵn xuống bằng khoang đổ bộ.
+
+Nhà Máy Lắp Ráp Titan (mới, phím I, 900 thép, 600 tinh, 450 plasma, mỗi trận một cái)
+- Titan không còn thả từ trời. Xây nhà máy mất 45 giây. Bấm vào nhà máy (hoặc thẻ Titan) để chọn: T-36 lắp 40 giây, T-35 lắp 90 giây, xếp
+  hàng được 3 chiếc. Titan hiện dần từ chân lên đầu, phần chưa lắp là hình chiếu xanh, có cầu trục và tay máy hàn. Xong thì tự bước ra cổng.
+- Hủy thì được trả lại đủ. Nhà máy sập khi đang lắp thì chỉ thu lại được một nửa.
+- Phòng thử vẫn gọi Titan thẳng ra sân được để thử nhanh.
+
+Sửa thêm
+- Quái kẹt ở mũi đá, sát vách, trong hốc kín, hoặc bị chính ổ của chúng chắn lối (ổ N10, N14) làm trận Thử thách không kết thúc được. Giờ
+  quái nhỏ vòng qua ổ, Boss bước qua ổ, hai con chèn nhau trong khe thì lách qua nhau.
+- Quân ta đi qua cụm nhà to không còn khựng lại 5 giây: men theo cả cụm như một bức tường liền.
+- Chiến dịch: thợ chết hết thì bảng nhiệm vụ, bộ đàm và nút xây chỉ chỗ dựng Nhà Máy Khai Thác; không đủ tiền thì được cấp một suất miễn phí.
+- Khoang rơi đúng lúc quái dựng tường đất làm quân kẹt trong tường.
+- Chỉ huy bầy mất hết đàn cứ lượn ngoài tầm súng làm M10 đợt 4 không xong: sau 20 giây một mình nó sẽ lao vào.
+- Lỗi báo ra bảng điều khiển khi vào trận quá sớm lúc còn đang biên dịch hình.
+- Nhà và căn cứ giờ to nên dễ bấm trúng: đang chọn quân mà bấm trúng Nhà Lính, trụ, trạm sửa chữa hay Siêu Căn Cứ thì quân tới đứng cạnh đó,
+  Nhà Lính không còn bị tắt nhầm. Muốn tắt bật Nhà Lính thì bỏ chọn quân trước (chuột phải).
+- Bảng Titan và bảng nâng cấp mở chồng nhau: phím Esc, P đóng đúng bảng đang nhìn thấy.
+- Điện thoại cầm ngang: bảng Titan gọn lại, tên dài trên thẻ hẹp không tràn mép.
+- Thả quân trúng nóc căn cứ hoặc nhà thì khoang dạt ra mép, không rơi xuyên nóc rồi hất quân ra rìa nữa.
+
+== 24/12 (tối) – XOAY QUANH BẢO VỆ THỢ VÀ MỎ, KHÔNG CÒN BAY ĐI ==
+Theo tin nhắn 19:08: "không còn khai thác hết bay đi nữa mà là xoay quanh lối chơi bảo vệ thợ và mỏ, mất mỏ là mất tài nguyên, tốc độ thu
+thập chậm lại".
+
+- Siêu Căn Cứ đứng yên cả trận, quặng không cạn. Bỏ hẳn cột sáng, đồng hồ quặng còn lại và lệnh dời căn cứ.
+- Trận Thử thách diễn ra trọn trong Khu nhà (1.800 x 600 ô, 9 mỏ phụ, 9 ổ quái). Camera và hai bản đồ chỉ gồm khu này.
+- Căn cứ đào chậm còn một nửa: cả 9 thợ quanh căn cứ được 3 Thép mỗi giây (trước là 6), hết thợ thì còn 1,5.
+- Một mỏ phụ đủ 3 thợ được 2,88 Thép, 1,92 Nguyên Tinh, 1,2 Plasma mỗi giây. Muốn có quân thì phải ra giữ mỏ.
+- Mất mỏ là mất tài nguyên: quái phá kho ở mỏ (nhiều nhất 216 Thép, 144 Nguyên Tinh, 90 Plasma), số đó bị trừ thẳng, thu nhập tụt ngay,
+  thanh tài nguyên nháy đỏ, có còi và lời báo. Giành lại thì thợ thiết lập lại, tinh thể mọc lại.
+- 40% quân số đợt đầu nhắm thẳng vào mỏ, tăng dần tới 65%.
+- Thanh tài nguyên ghi thu nhập mỗi giây và phần đến từ mỏ. Hai bản đồ tô mỏ theo tình hình: cam chưa chiếm, xanh dương chờ thợ, xanh ngọc
+  đang ra quặng, đỏ nháy đang bị đánh hoặc đã mất. Bản đồ toàn cảnh (M) ghi cả tên mỏ và số thợ.
+- Ô "Lượng quặng" ở màn hình vào trận đổi thành "Tốc độ thu quặng": Chậm x0,7 · Thường x1 · Nhanh x1,4.
+- Mỏ chỉ còn quái đứng thì có còi và báo số giây còn lại. Phím 2 tới thẳng mỏ đang bị đánh, phím 3 tới thợ đang chạy trốn.
+- Xe nặng bị đám đông chen lên hòn đá nhỏ thì nghiền vỡ đá, không nằm lồng trong đá nữa.
+- Giá dài trên thẻ quân (Tổ Hợp SM, T21, Titan) không còn tràn mép thẻ; giá T-35 ghi gọn 4k·3k·2,6k.
+- Chiến dịch: M03 bỏ phần phóng căn cứ, thay bằng chiếm và giữ mỏ M10 từ đợt 4 tới đợt cuối. Ở M01 và M03 căn cứ đào chậm hơn, mỏ cho nhiều
+  hơn; các màn khác giữ nhịp thu nhập cũ. Mất mỏ ở chiến dịch cũng mất kho. Bản đồ toàn cảnh trong màn chỉ gồm khu của màn đó.

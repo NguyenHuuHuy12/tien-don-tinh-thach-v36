@@ -1,0 +1,3358 @@
+[
+  {
+    "id": "M01",
+    "title": "Chạm đất",
+    "zone": "Khu nhà • Tây",
+    "goal": "Giữ căn cứ, chiếm M1, đánh bại Boss I.",
+    "width": 900,
+    "height": 600,
+    "worldOriginX": 0,
+    "worldOriginZ": 0,
+    "camera": {
+      "projection": "orthographic",
+      "angle": 50,
+      "zoom": 9,
+      "x": 238,
+      "z": 178
+    },
+    "marks": [
+      {
+        "id": "H1",
+        "kind": "H",
+        "x": 232,
+        "z": 183,
+        "name": "Cao điểm 1",
+        "note": "Cao cấp 1. Nhìn xa, bắn xa hơn.",
+        "r": 26,
+        "worldX": 232
+      },
+      {
+        "id": "H2",
+        "kind": "H",
+        "x": 238,
+        "z": 417,
+        "name": "Cao điểm 2",
+        "note": "Cao cấp 1. Nhìn xa, bắn xa hơn.",
+        "r": 26,
+        "worldX": 238
+      },
+      {
+        "id": "H3",
+        "kind": "H",
+        "x": 420,
+        "z": 198,
+        "name": "Cao điểm 3",
+        "note": "Cao cấp 2. Nhìn xa, bắn xa hơn.",
+        "r": 27,
+        "worldX": 420
+      },
+      {
+        "id": "H4",
+        "kind": "H",
+        "x": 428,
+        "z": 393,
+        "name": "Cao điểm 4",
+        "note": "Cao cấp 1. Nhìn xa, bắn xa hơn.",
+        "r": 24,
+        "worldX": 428
+      },
+      {
+        "id": "H5",
+        "kind": "H",
+        "x": 640,
+        "z": 220.5,
+        "name": "Cao điểm 5",
+        "note": "Cao cấp 2. Nhìn xa, bắn xa hơn.",
+        "r": 28,
+        "worldX": 640
+      },
+      {
+        "id": "H6",
+        "kind": "H",
+        "x": 648,
+        "z": 408,
+        "name": "Cao điểm 6",
+        "note": "Cao cấp 1. Nhìn xa, bắn xa hơn.",
+        "r": 24,
+        "worldX": 648
+      },
+      {
+        "id": "H7",
+        "kind": "H",
+        "x": 842,
+        "z": 192,
+        "name": "Cao điểm 7",
+        "note": "Cao cấp 1. Nhìn xa, bắn xa hơn.",
+        "r": 26,
+        "worldX": 842
+      },
+      {
+        "id": "H8",
+        "kind": "H",
+        "x": 835,
+        "z": 427.5,
+        "name": "Cao điểm 8",
+        "note": "Cao cấp 2. Nhìn xa, bắn xa hơn.",
+        "r": 28,
+        "worldX": 835
+      },
+      {
+        "id": "K1",
+        "kind": "K",
+        "x": 338,
+        "z": 123,
+        "name": "Khe hẹp",
+        "note": "Cửa bắc dãy núi thứ nhất. Quái dồn lại khi qua đây.",
+        "r": 14,
+        "worldX": 338
+      },
+      {
+        "id": "K2",
+        "kind": "K",
+        "x": 340,
+        "z": 321,
+        "name": "Khe hẹp",
+        "note": "Cửa giữa dãy núi thứ nhất. Quái dồn lại khi qua đây.",
+        "r": 14,
+        "worldX": 340
+      },
+      {
+        "id": "K3",
+        "kind": "K",
+        "x": 336,
+        "z": 477,
+        "name": "Khe hẹp",
+        "note": "Cửa nam dãy núi thứ nhất. Quái dồn lại khi qua đây.",
+        "r": 14,
+        "worldX": 336
+      },
+      {
+        "id": "K4",
+        "kind": "K",
+        "x": 764,
+        "z": 84,
+        "name": "Khe hẹp",
+        "note": "Đèo bắc. Quái dồn lại khi qua đây.",
+        "r": 14,
+        "worldX": 764
+      },
+      {
+        "id": "K5",
+        "kind": "K",
+        "x": 764,
+        "z": 297,
+        "name": "Khe hẹp",
+        "note": "Đèo giữa, lối ngắn nhất ra chiến trường. Quái dồn lại khi qua đây.",
+        "r": 14,
+        "worldX": 764
+      },
+      {
+        "id": "K6",
+        "kind": "K",
+        "x": 764,
+        "z": 526.5,
+        "name": "Khe hẹp",
+        "note": "Đèo nam. Quái dồn lại khi qua đây.",
+        "r": 14,
+        "worldX": 764
+      },
+      {
+        "id": "L1",
+        "kind": "L",
+        "x": 568,
+        "z": 90,
+        "name": "Cầu dung nham",
+        "note": "Cầu rộng.",
+        "r": 15,
+        "worldX": 568
+      },
+      {
+        "id": "L2",
+        "kind": "L",
+        "x": 545,
+        "z": 195,
+        "name": "Cầu dung nham",
+        "note": "Cầu hẹp, xe lớn khó qua.",
+        "r": 9,
+        "worldX": 545
+      },
+      {
+        "id": "L3",
+        "kind": "L",
+        "x": 563.3,
+        "z": 300,
+        "name": "Cầu dung nham",
+        "note": "Cầu rộng.",
+        "r": 14,
+        "worldX": 563.3
+      },
+      {
+        "id": "L4",
+        "kind": "L",
+        "x": 552.7,
+        "z": 516,
+        "name": "Cầu dung nham",
+        "note": "Cầu rộng.",
+        "r": 15,
+        "worldX": 552.7
+      },
+      {
+        "id": "A1",
+        "kind": "A",
+        "x": 705,
+        "z": 237,
+        "name": "Hồ axit",
+        "note": "Mất 3% máu tối đa mỗi giây. Giữa hồ không lội được.",
+        "r": 26,
+        "worldX": 705
+      },
+      {
+        "id": "A9",
+        "kind": "A",
+        "x": 822,
+        "z": 51,
+        "name": "Hồ axit",
+        "note": "Mất 3% máu tối đa mỗi giây. Giữa hồ không lội được.",
+        "r": 18,
+        "worldX": 822
+      },
+      {
+        "id": "B1",
+        "kind": "B",
+        "x": 636,
+        "z": 51,
+        "name": "Đầm bùn",
+        "note": "Đi chậm 45%, không xây được. Có đảo đất cứng.",
+        "r": 40,
+        "worldX": 636
+      },
+      {
+        "id": "B2",
+        "kind": "B",
+        "x": 624,
+        "z": 558,
+        "name": "Đầm bùn",
+        "note": "Đi chậm 45%, không xây được. Có đảo đất cứng.",
+        "r": 46,
+        "worldX": 624
+      },
+      {
+        "id": "B5",
+        "kind": "B",
+        "x": 880,
+        "z": 579,
+        "name": "Đầm bùn",
+        "note": "Đi chậm 45%, không xây được. Có đảo đất cứng.",
+        "r": 48,
+        "worldX": 880
+      },
+      {
+        "id": "B6",
+        "kind": "B",
+        "x": 452,
+        "z": 438,
+        "name": "Đầm bùn",
+        "note": "Đi chậm 45%, không xây được. Có đảo đất cứng.",
+        "r": 30,
+        "worldX": 452
+      },
+      {
+        "id": "D1",
+        "kind": "D",
+        "x": 92,
+        "z": 177,
+        "name": "Đồng bằng",
+        "note": "Đất phẳng tập kết, xây nhà lính.",
+        "r": 24,
+        "worldX": 92
+      },
+      {
+        "id": "D2",
+        "kind": "D",
+        "x": 92,
+        "z": 423,
+        "name": "Đồng bằng",
+        "note": "Đất phẳng tập kết, xây nhà lính.",
+        "r": 24,
+        "worldX": 92
+      },
+      {
+        "id": "D3",
+        "kind": "D",
+        "x": 270,
+        "z": 294,
+        "name": "Đồng bằng",
+        "note": "Đất phẳng tập kết, xây nhà lính.",
+        "r": 24,
+        "worldX": 270
+      },
+      {
+        "id": "D4",
+        "kind": "D",
+        "x": 680,
+        "z": 270,
+        "name": "Đồng bằng",
+        "note": "Đất phẳng tập kết, xây nhà lính.",
+        "r": 24,
+        "worldX": 680
+      },
+      {
+        "id": "R1",
+        "kind": "R",
+        "x": 222,
+        "z": 183,
+        "name": "Phố đổ nát",
+        "note": "Bộ binh sau tường đổ giảm 20% sát thương đạn thẳng.",
+        "r": 32,
+        "worldX": 222
+      },
+      {
+        "id": "R2",
+        "kind": "R",
+        "x": 228,
+        "z": 408,
+        "name": "Phố đổ nát",
+        "note": "Bộ binh sau tường đổ giảm 20% sát thương đạn thẳng.",
+        "r": 32,
+        "worldX": 228
+      },
+      {
+        "id": "R3",
+        "kind": "R",
+        "x": 512,
+        "z": 388.5,
+        "name": "Phố đổ nát",
+        "note": "Bộ binh sau tường đổ giảm 20% sát thương đạn thẳng.",
+        "r": 32,
+        "worldX": 512
+      },
+      {
+        "id": "R4",
+        "kind": "R",
+        "x": 884,
+        "z": 312,
+        "name": "Phố đổ nát",
+        "note": "Bộ binh sau tường đổ giảm 20% sát thương đạn thẳng.",
+        "r": 32,
+        "worldX": 884
+      },
+      {
+        "id": "M1",
+        "kind": "M",
+        "x": 288,
+        "z": 168,
+        "name": "Mỏ phụ",
+        "note": "Đưa quân vào giữ để đào nhanh hơn (chung trữ lượng của khu).",
+        "r": 12,
+        "worldX": 288
+      },
+      {
+        "id": "M2",
+        "kind": "M",
+        "x": 292,
+        "z": 438,
+        "name": "Mỏ phụ",
+        "note": "Đưa quân vào giữ để đào nhanh hơn (chung trữ lượng của khu).",
+        "r": 12,
+        "worldX": 292
+      },
+      {
+        "id": "M3",
+        "kind": "M",
+        "x": 505,
+        "z": 195,
+        "name": "Mỏ phụ",
+        "note": "Đưa quân vào giữ để đào nhanh hơn (chung trữ lượng của khu).",
+        "r": 12,
+        "worldX": 505
+      },
+      {
+        "id": "M4",
+        "kind": "M",
+        "x": 644,
+        "z": 314,
+        "name": "Mỏ phụ",
+        "note": "Đưa quân vào giữ để đào nhanh hơn (chung trữ lượng của khu).",
+        "r": 12,
+        "worldX": 644
+      },
+      {
+        "id": "M5",
+        "kind": "M",
+        "x": 725,
+        "z": 504,
+        "name": "Mỏ phụ",
+        "note": "Đưa quân vào giữ để đào nhanh hơn (chung trữ lượng của khu).",
+        "r": 12,
+        "worldX": 725
+      },
+      {
+        "id": "M6",
+        "kind": "M",
+        "x": 818,
+        "z": 114,
+        "name": "Mỏ phụ",
+        "note": "Đưa quân vào giữ để đào nhanh hơn (chung trữ lượng của khu).",
+        "r": 12,
+        "worldX": 818
+      }
+    ],
+    "setup": "Một căn cứ hoạt động phía sau D1, hai lượt Z và ba M-01 miễn phí. Trước đợt 5 cấp thêm hai tổ chống tăng và pháo yểm trợ tự động.",
+    "fail": "Căn cứ bị phá.",
+    "bonus": "Bốn Xạ Thủ đầu tiên đều sống.",
+    "checkpoint": "Trước đợt 5",
+    "opening": "Mỏ cuối cùng trên Trái Đất đã đóng cửa. Sau nhiều năm trôi dạt, hạm đội tìm thấy thép dưới lớp đá đen của Elysion-9.",
+    "brief": [
+      {
+        "speaker": "P",
+        "text": "Đây là chuyến cuối khoang đổ bộ còn đủ nhiên liệu cho một lần quay về. Tôi cần biết mỏ ấy có đáng để hạ cả đoàn xuống không."
+      },
+      {
+        "speaker": "B",
+        "text": "Cho tôi bốn người ở D1. Họ sẽ mở đường đến M1. Thợ khoan chỉ bước ra khi đèn mỏ chuyển xanh."
+      },
+      {
+        "speaker": "P",
+        "text": "Trên H1 có một vệt đen. Trông như bụi cuốn, nhưng nó đang đi ngược gió."
+      },
+      {
+        "speaker": "B",
+        "text": "Tôi sẽ đặt một tổ trên đỉnh. Nếu họ hạ ống nhòm mà không trả lời, anh cứ nhìn theo hướng súng của họ."
+      }
+    ],
+    "reports": {
+      "+": {
+        "speaker": "B",
+        "text": "M1 vẫn chạy. Họ báo đã nhìn rõ thứ tràn qua khe đá. Mỗi chấm đen là một con bọ."
+      },
+      "*": {
+        "speaker": "P",
+        "text": "Cả bốn tín hiệu từ khoang đầu còn sáng. Tôi vừa nhận thêm một tín hiệu thứ năm, từ một xác tàu phía đông."
+      },
+      "-": {
+        "speaker": "P",
+        "text": "Ghi lại người mất liên lạc. Hãy kiểm tra tín hiệu phía đông trước khi gọi thêm quân xuống."
+      },
+      "!": {
+        "speaker": "B",
+        "text": "Ba tiếng gõ, nghỉ một nhịp, rồi lặp lại. Trên danh sách đổ bộ của tôi không có con tàu đó."
+      },
+      "F": {
+        "speaker": "B",
+        "text": "Tôi đã để đường từ mỏ về bãi đáp trống quá lâu."
+      },
+      "R": {
+        "speaker": "P",
+        "text": "Lần tới để một tổ giữ chân dốc. Đừng cho thợ chạy ngay sau mũi tiến công."
+      }
+    },
+    "waves": [
+      {
+        "wave": 1,
+        "title": "Khoang đầu tiên",
+        "key": "D1",
+        "x": 92,
+        "z": 177,
+        "height": 0.6666666666666666,
+        "roster": {
+          "Bọ Mảnh": 6
+        },
+        "adaptive": false,
+        "enemy": "6 Bọ Mảnh",
+        "behavior": "Ba cặp bọ tiến từ phía đông bãi đáp.",
+        "prompt": "Nhấn Z, chọn nền trống gần D1 rồi bấm trái. Khoang chạm đất sẽ mở ra bốn Xạ Thủ.",
+        "check": "Một tiểu đội đáp trong 18 ô quanh D1.",
+        "retry": "Bóng đỏ báo vị trí bị chắn. Chuột phải để hủy, thử lại trên đất phẳng."
+      },
+      {
+        "wave": 2,
+        "title": "Đèn mỏ chuyển xanh",
+        "key": "M1",
+        "x": 288,
+        "z": 168,
+        "height": 1.0,
+        "roster": {
+          "Bọ Mảnh": 8
+        },
+        "adaptive": false,
+        "enemy": "8 Bọ Mảnh",
+        "behavior": "Bọ tiến tới mỏ từ phía K1.",
+        "prompt": "Giữ chuột trái kéo khung chọn lính. Bấm trái xuống đất cạnh M1. Theo dõi thợ mỏ tự ra khỏi căn cứ.",
+        "check": "M1 thuộc phe mình và có một M-01 làm việc đủ 5 giây.",
+        "retry": "Đưa lính vào trong 12 ô, dọn quái mặt đất quanh mỏ. Không phải mua thợ."
+      },
+      {
+        "wave": 3,
+        "title": "Bảo vệ ca khoan",
+        "key": "M1",
+        "x": 288,
+        "z": 168,
+        "height": 1.0,
+        "roster": {
+          "Bọ Mảnh": 6,
+          "Khuyển Thạch": 2
+        },
+        "adaptive": false,
+        "enemy": "6 Bọ Mảnh + 2 Khuyển Thạch",
+        "behavior": "Khuyển tạt sườn sau khi bọ chạm tuyến trước.",
+        "prompt": "Đặt lính giữa mỏ và hướng quái tới. Nếu thợ bỏ chạy, dọn sạch quanh mỏ rồi chờ 10 giây.",
+        "check": "Mỏ còn hoạt động sau đợt đánh.",
+        "retry": "Không kéo thợ trở lại chỗ nguy hiểm. Nếu mất mỏ, dùng bộ binh chiếm lại."
+      },
+      {
+        "wave": 4,
+        "title": "Vệt đen phía chân trời",
+        "key": "H1",
+        "x": 232,
+        "z": 183,
+        "height": 10.666666666666666,
+        "roster": {
+          "Bọ Mảnh": 12,
+          "Khuyển Thạch": 3
+        },
+        "adaptive": false,
+        "enemy": "12 Bọ Mảnh + 3 Khuyển Thạch",
+        "behavior": "Ba nhóm qua K1 rồi tỏa ra. Cắt cảnh ống nhòm trước khi mở đợt.",
+        "prompt": "Nhấn M, bấm H1 rồi Esc. Chọn hai lính trở lên và bấm lên mặt đỉnh. Giữ nhóm còn lại ở mỏ.",
+        "check": "Hai lính đứng trên H1 trong 5 giây.",
+        "retry": "Bấm vào đất trên đỉnh, để quân tự tìm dốc. Nhấn E nếu sương che khuất."
+      },
+      {
+        "wave": 5,
+        "title": "Chấn động đầu tiên",
+        "key": "H1",
+        "x": 232,
+        "z": 183,
+        "height": 10.666666666666666,
+        "roster": {
+          "Boss I": 1,
+          "Bọ Mảnh": 8
+        },
+        "adaptive": false,
+        "enemy": "1 Boss I + 8 Bọ Mảnh",
+        "behavior": "Bọ đi trước. Boss I đến sau 15 giây từ phía đông. Pháo của hạm đội yểm trợ trong màn học.",
+        "prompt": "Giữ lính trên cao, tách khỏi vùng báo chiêu. Hạ bọ áp sát trước khi cùng hỏa lực yểm trợ đánh Boss.",
+        "check": "Boss I bị hạ và M1 được giữ hoặc chiếm lại.",
+        "retry": "Lùi khỏi vùng sáng khi Boss chuẩn bị đánh. Đặt lính dự bị ở chân dốc."
+      }
+    ]
+  },
+  {
+    "id": "M02",
+    "title": "Tín hiệu cuối",
+    "zone": "Khu nhà • Đông",
+    "goal": "Lấy hộp đen, phá N3, hạ Boss I, giữ bờ đông L7.",
+    "width": 900,
+    "height": 600,
+    "worldOriginX": 900,
+    "worldOriginZ": 0,
+    "camera": {
+      "projection": "orthographic",
+      "angle": 50,
+      "zoom": 9,
+      "x": 85,
+      "z": 410
+    },
+    "marks": [
+      {
+        "id": "H9",
+        "kind": "H",
+        "x": 22,
+        "z": 183,
+        "name": "Cao điểm 9",
+        "note": "Cao cấp 2. Nhìn xa, bắn xa hơn.",
+        "r": 26,
+        "worldX": 922
+      },
+      {
+        "id": "H10",
+        "kind": "H",
+        "x": 225,
+        "z": 387,
+        "name": "Cao điểm 10",
+        "note": "Cao cấp 1. Nhìn xa, bắn xa hơn.",
+        "r": 26,
+        "worldX": 1125
+      },
+      {
+        "id": "H11",
+        "kind": "H",
+        "x": 348,
+        "z": 214.5,
+        "name": "Cao điểm 11",
+        "note": "Cao cấp 2. Nhìn xa, bắn xa hơn.",
+        "r": 28,
+        "worldX": 1248
+      },
+      {
+        "id": "H12",
+        "kind": "H",
+        "x": 452,
+        "z": 438,
+        "name": "Cao điểm 12",
+        "note": "Cao cấp 1. Nhìn xa, bắn xa hơn.",
+        "r": 24,
+        "worldX": 1352
+      },
+      {
+        "id": "H13",
+        "kind": "H",
+        "x": 702,
+        "z": 207,
+        "name": "Cao điểm 13",
+        "note": "Cao cấp 2. Nhìn xa, bắn xa hơn.",
+        "r": 27,
+        "worldX": 1602
+      },
+      {
+        "id": "H14",
+        "kind": "H",
+        "x": 708,
+        "z": 429,
+        "name": "Cao điểm 14",
+        "note": "Cao cấp 1. Nhìn xa, bắn xa hơn.",
+        "r": 24,
+        "worldX": 1608
+      },
+      {
+        "id": "K7",
+        "kind": "K",
+        "x": 280,
+        "z": 144,
+        "name": "Khe hẹp",
+        "note": "Hẻm bắc. Quái dồn lại khi qua đây.",
+        "r": 14,
+        "worldX": 1180
+      },
+      {
+        "id": "K8",
+        "kind": "K",
+        "x": 280,
+        "z": 285,
+        "name": "Khe hẹp",
+        "note": "Hẻm giữa. Quái dồn lại khi qua đây.",
+        "r": 14,
+        "worldX": 1180
+      },
+      {
+        "id": "K9",
+        "kind": "K",
+        "x": 280,
+        "z": 477,
+        "name": "Khe hẹp",
+        "note": "Hẻm nam. Quái dồn lại khi qua đây.",
+        "r": 14,
+        "worldX": 1180
+      },
+      {
+        "id": "K10",
+        "kind": "K",
+        "x": 624,
+        "z": 69,
+        "name": "Khe hẹp",
+        "note": "Cổng tổ bắc. Quái dồn lại khi qua đây.",
+        "r": 14,
+        "worldX": 1524
+      },
+      {
+        "id": "K11",
+        "kind": "K",
+        "x": 624,
+        "z": 342,
+        "name": "Khe hẹp",
+        "note": "Cổng tổ giữa. Quái dồn lại khi qua đây.",
+        "r": 14,
+        "worldX": 1524
+      },
+      {
+        "id": "K12",
+        "kind": "K",
+        "x": 624,
+        "z": 516,
+        "name": "Khe hẹp",
+        "note": "Cổng tổ nam. Quái dồn lại khi qua đây.",
+        "r": 14,
+        "worldX": 1524
+      },
+      {
+        "id": "L5",
+        "kind": "L",
+        "x": 142.29999999999995,
+        "z": 93,
+        "name": "Cầu dung nham",
+        "note": "Cầu rộng.",
+        "r": 14,
+        "worldX": 1042.3
+      },
+      {
+        "id": "L6",
+        "kind": "L",
+        "x": 154.20000000000005,
+        "z": 321,
+        "name": "Cầu dung nham",
+        "note": "Cầu rộng.",
+        "r": 15,
+        "worldX": 1054.2
+      },
+      {
+        "id": "L7",
+        "kind": "L",
+        "x": 139.9000000000001,
+        "z": 402,
+        "name": "Cầu dung nham",
+        "note": "Cầu hẹp, xe lớn khó qua.",
+        "r": 9,
+        "worldX": 1039.9
+      },
+      {
+        "id": "L8",
+        "kind": "L",
+        "x": 153.5999999999999,
+        "z": 504,
+        "name": "Cầu dung nham",
+        "note": "Cầu rộng.",
+        "r": 14,
+        "worldX": 1053.6
+      },
+      {
+        "id": "A2",
+        "kind": "A",
+        "x": 102,
+        "z": 138,
+        "name": "Hồ axit",
+        "note": "Mất 3% máu tối đa mỗi giây. Giữa hồ không lội được.",
+        "r": 22,
+        "worldX": 1002
+      },
+      {
+        "id": "A3",
+        "kind": "A",
+        "x": 208,
+        "z": 564,
+        "name": "Hồ axit",
+        "note": "Mất 3% máu tối đa mỗi giây. Giữa hồ không lội được.",
+        "r": 24,
+        "worldX": 1108
+      },
+      {
+        "id": "A4",
+        "kind": "A",
+        "x": 355,
+        "z": 378,
+        "name": "Hồ axit",
+        "note": "Mất 3% máu tối đa mỗi giây. Giữa hồ không lội được.",
+        "r": 22,
+        "worldX": 1255
+      },
+      {
+        "id": "A5",
+        "kind": "A",
+        "x": 486,
+        "z": 162,
+        "name": "Hồ axit",
+        "note": "Mất 3% máu tối đa mỗi giây. Giữa hồ không lội được.",
+        "r": 20,
+        "worldX": 1386
+      },
+      {
+        "id": "A6",
+        "kind": "A",
+        "x": 562,
+        "z": 558,
+        "name": "Hồ axit",
+        "note": "Mất 3% máu tối đa mỗi giây. Giữa hồ không lội được.",
+        "r": 22,
+        "worldX": 1462
+      },
+      {
+        "id": "A7",
+        "kind": "A",
+        "x": 686,
+        "z": 138,
+        "name": "Hồ axit",
+        "note": "Mất 3% máu tối đa mỗi giây. Giữa hồ không lội được.",
+        "r": 24,
+        "worldX": 1586
+      },
+      {
+        "id": "A8",
+        "kind": "A",
+        "x": 802,
+        "z": 435,
+        "name": "Hồ axit",
+        "note": "Mất 3% máu tối đa mỗi giây. Giữa hồ không lội được.",
+        "r": 26,
+        "worldX": 1702
+      },
+      {
+        "id": "B3",
+        "kind": "B",
+        "x": 108,
+        "z": 393,
+        "name": "Đầm bùn",
+        "note": "Đi chậm 45%, không xây được. Có đảo đất cứng.",
+        "r": 34,
+        "worldX": 1008
+      },
+      {
+        "id": "B4",
+        "kind": "B",
+        "x": 336,
+        "z": 66,
+        "name": "Đầm bùn",
+        "note": "Đi chậm 45%, không xây được. Có đảo đất cứng.",
+        "r": 42,
+        "worldX": 1236
+      },
+      {
+        "id": "B7",
+        "kind": "B",
+        "x": 700,
+        "z": 270,
+        "name": "Đầm bùn",
+        "note": "Đi chậm 45%, không xây được. Có đảo đất cứng.",
+        "r": 28,
+        "worldX": 1600
+      },
+      {
+        "id": "D5",
+        "kind": "D",
+        "x": 348,
+        "z": 459,
+        "name": "Đồng bằng",
+        "note": "Đất phẳng tập kết, xây nhà lính.",
+        "r": 24,
+        "worldX": 1248
+      },
+      {
+        "id": "R5",
+        "kind": "R",
+        "x": 191,
+        "z": 237,
+        "name": "Phố đổ nát",
+        "note": "Bộ binh sau tường đổ giảm 20% sát thương đạn thẳng.",
+        "r": 32,
+        "worldX": 1091
+      },
+      {
+        "id": "R6",
+        "kind": "R",
+        "x": 435,
+        "z": 270,
+        "name": "Phố đổ nát",
+        "note": "Bộ binh sau tường đổ giảm 20% sát thương đạn thẳng.",
+        "r": 32,
+        "worldX": 1335
+      },
+      {
+        "id": "X1",
+        "kind": "X",
+        "x": 72,
+        "z": 417,
+        "name": "Xác tàu thuộc địa",
+        "note": "Thân tàu khổng lồ, không đi xuyên được. Chắn đạn thẳng.",
+        "r": 46,
+        "worldX": 972
+      },
+      {
+        "id": "N1",
+        "kind": "N",
+        "x": 35,
+        "z": 72,
+        "name": "Ổ quái tiền tiêu",
+        "note": "Phá được. Phá xong quái không sinh ra ở đây nữa, được thưởng tài nguyên.",
+        "r": 16,
+        "worldX": 935
+      },
+      {
+        "id": "N2",
+        "kind": "N",
+        "x": 85,
+        "z": 240,
+        "name": "Ổ quái tiền tiêu",
+        "note": "Phá được. Phá xong quái không sinh ra ở đây nữa, được thưởng tài nguyên.",
+        "r": 16,
+        "worldX": 985
+      },
+      {
+        "id": "N3",
+        "kind": "N",
+        "x": 15,
+        "z": 354,
+        "name": "Ổ quái tiền tiêu",
+        "note": "Phá được. Phá xong quái không sinh ra ở đây nữa, được thưởng tài nguyên.",
+        "r": 16,
+        "worldX": 915
+      },
+      {
+        "id": "N4",
+        "kind": "N",
+        "x": 50,
+        "z": 549,
+        "name": "Ổ quái tiền tiêu",
+        "note": "Phá được. Phá xong quái không sinh ra ở đây nữa, được thưởng tài nguyên.",
+        "r": 16,
+        "worldX": 950
+      },
+      {
+        "id": "N5",
+        "kind": "N",
+        "x": 500,
+        "z": 66,
+        "name": "Ổ quái tiền tiêu",
+        "note": "Phá được. Phá xong quái không sinh ra ở đây nữa, được thưởng tài nguyên.",
+        "r": 16,
+        "worldX": 1400
+      },
+      {
+        "id": "N6",
+        "kind": "N",
+        "x": 445,
+        "z": 237,
+        "name": "Ổ quái tiền tiêu",
+        "note": "Phá được. Phá xong quái không sinh ra ở đây nữa, được thưởng tài nguyên.",
+        "r": 16,
+        "worldX": 1345
+      },
+      {
+        "id": "N7",
+        "kind": "N",
+        "x": 505,
+        "z": 393,
+        "name": "Ổ quái tiền tiêu",
+        "note": "Phá được. Phá xong quái không sinh ra ở đây nữa, được thưởng tài nguyên.",
+        "r": 16,
+        "worldX": 1405
+      },
+      {
+        "id": "N8",
+        "kind": "N",
+        "x": 470,
+        "z": 558,
+        "name": "Ổ quái tiền tiêu",
+        "note": "Phá được. Phá xong quái không sinh ra ở đây nữa, được thưởng tài nguyên.",
+        "r": 16,
+        "worldX": 1370
+      },
+      {
+        "id": "N9",
+        "kind": "N",
+        "x": 190,
+        "z": 450,
+        "name": "Ổ quái tiền tiêu",
+        "note": "Phá được. Phá xong quái không sinh ra ở đây nữa, được thưởng tài nguyên.",
+        "r": 16,
+        "worldX": 1090
+      },
+      {
+        "id": "M7",
+        "kind": "M",
+        "x": 228,
+        "z": 234,
+        "name": "Mỏ phụ",
+        "note": "Đưa quân vào giữ để đào nhanh hơn (chung trữ lượng của khu).",
+        "r": 12,
+        "worldX": 1128
+      },
+      {
+        "id": "M8",
+        "kind": "M",
+        "x": 229,
+        "z": 499,
+        "name": "Mỏ phụ",
+        "note": "Đưa quân vào giữ để đào nhanh hơn (chung trữ lượng của khu).",
+        "r": 12,
+        "worldX": 1129
+      },
+      {
+        "id": "M9",
+        "kind": "M",
+        "x": 555,
+        "z": 157,
+        "name": "Mỏ phụ",
+        "note": "Đưa quân vào giữ để đào nhanh hơn (chung trữ lượng của khu).",
+        "r": 12,
+        "worldX": 1455
+      }
+    ],
+    "setup": "Một căn cứ, hai đội Xạ Thủ, một suất B và hai Lính Chống Tăng đã triển khai. Chỉ N3 hoạt động.",
+    "fail": "Mất căn cứ hoặc không thể bổ sung bất kỳ bộ binh nào để vượt cầu.",
+    "bonus": "Hai Lính Chống Tăng ban đầu sống sót.",
+    "checkpoint": "Sau khi hạ N3 và sau đợt 5",
+    "opening": "Phù hiệu trên xác tàu giống hệt phù hiệu của đoàn đổ bộ. Một đèn báo nhỏ vẫn chớp phía dưới thân tàu.",
+    "brief": [
+      {
+        "speaker": "B",
+        "text": "Tôi đã đọc được số hiệu. Tàu trinh sát không người lái, rời Trái Đất trước chúng ta 47 năm."
+      },
+      {
+        "speaker": "P",
+        "text": "Tôi có tọa độ ổ N3. Một loạt đạn sẽ dọn sạch cả sườn phía nam."
+      },
+      {
+        "speaker": "B",
+        "text": "Khoan. Hộp đen nằm ngay dưới thân tàu. Cho người của tôi ba giây cạnh chiếc đèn."
+      },
+      {
+        "speaker": "P",
+        "text": "Được. Lấy xong thì đánh dấu ổ. Tôi sẽ giữ bờ tây cho đến khi người cuối cùng qua L7."
+      }
+    ],
+    "reports": {
+      "+": {
+        "speaker": "P",
+        "text": "Dữ liệu đã qua cầu. Đoạn cuối được ghi sau khi con tàu cạn pin mười một ngày."
+      },
+      "*": {
+        "speaker": "B",
+        "text": "Cả hai tổ chống tăng đã sang bờ. Một người trong số họ nhận ra tiếng máy khoan trong băng."
+      },
+      "-": {
+        "speaker": "B",
+        "text": "Tôi đã gom được phần còn lại của đội bên bờ đông. Mở đoạn băng lên."
+      },
+      "!": {
+        "speaker": "P",
+        "text": "Cứ mỗi lần mũi khoan dừng, dưới đất lại vang lên ba tiếng. Bản ghi chỉ về khu rừng trước mặt."
+      },
+      "F": {
+        "speaker": "P",
+        "text": "Đầu cầu không còn đủ người để giữ thiết bị truyền tin."
+      },
+      "R": {
+        "speaker": "B",
+        "text": "Lần tới cho khiên qua trước. Đội bắn yểm trợ chỉ rời bờ tây khi đã có chỗ đứng bên kia."
+      }
+    },
+    "waves": [
+      {
+        "wave": 1,
+        "title": "Tín hiệu từ tàu đắm",
+        "key": "61,455",
+        "x": 61,
+        "z": 455,
+        "height": 1.0,
+        "roster": {
+          "Bọ Mảnh": 10
+        },
+        "adaptive": false,
+        "enemy": "10 Bọ Mảnh",
+        "behavior": "Bọ vòng qua phần thân tàu bị vỡ.",
+        "prompt": "Cho một lính đi vòng đến đèn ở mép nam X1, đứng lại 3 giây.",
+        "check": "Nhặt hộp đen trong vòng 9 ô quanh đèn.",
+        "retry": "Không thể đứng trong thân tàu. Đi về phía nam của xác tàu."
+      },
+      {
+        "wave": 2,
+        "title": "Tấm khiên đầu tiên",
+        "key": "N3",
+        "x": 15,
+        "z": 354,
+        "height": 1.0,
+        "roster": {
+          "Bọ Mảnh": 8,
+          "Khuyển Thạch": 4
+        },
+        "adaptive": false,
+        "enemy": "8 Bọ Mảnh + 4 Khuyển Thạch",
+        "behavior": "Khuyển bám theo lính đi đầu.",
+        "prompt": "Nhấn B, thả Vệ Binh Khiên sau đội hình rồi đưa lên trước Xạ Thủ.",
+        "check": "Một Vệ Binh Khiên chặn địch trong khi Xạ Thủ còn sống.",
+        "retry": "Không thả sát N3. Chọn bãi xanh rồi đi bộ tới."
+      },
+      {
+        "wave": 3,
+        "title": "Khoét giáp",
+        "key": "N3",
+        "x": 15,
+        "z": 354,
+        "height": 1.0,
+        "roster": {
+          "Cự Thạch": 1,
+          "Bọ Mảnh": 10
+        },
+        "adaptive": false,
+        "enemy": "1 Cự Thạch + 10 Bọ Mảnh",
+        "behavior": "Cự Thạch tiến trước, bọ bám sau.",
+        "prompt": "Nhấn C để gọi Lính Chống Tăng. Đặt họ sau khiên và giữ Cự Thạch trong tầm.",
+        "check": "Hạ Cự Thạch.",
+        "retry": "Nếu bọ chạm được tuyến sau, cho khiên lùi ngang để chặn."
+      },
+      {
+        "wave": 4,
+        "title": "Dập nguồn tiếp viện",
+        "key": "N3",
+        "x": 15,
+        "z": 354,
+        "height": 1.0,
+        "roster": {
+          "Bọ Mảnh": 12,
+          "Khuyển Thạch": 4
+        },
+        "adaptive": false,
+        "enemy": "12 Bọ Mảnh + 4 Khuyển Thạch",
+        "behavior": "N3 có quân giữ ổ. Những ổ khác tạm ngủ.",
+        "prompt": "Đưa hỏa lực tới gần N3 để tự bắn. Giữ lối về xác tàu.",
+        "check": "N3 đã bị phá.",
+        "retry": "Đưa quân vào tầm từ đất trống, tránh để thân tàu che đường đạn."
+      },
+      {
+        "wave": 5,
+        "title": "Giữ bờ tây",
+        "key": "L7",
+        "x": 139.9000000000001,
+        "z": 402,
+        "height": 1.0,
+        "roster": {
+          "Boss I": 1,
+          "Khuyển Thạch": 10
+        },
+        "adaptive": false,
+        "enemy": "1 Boss I + 10 Khuyển Thạch",
+        "behavior": "Boss I tiếp cận từ bờ đông, khuyển vòng qua mép cầu.",
+        "prompt": "Đặt Vệ Binh Khiên phía trước, chia Lính Chống Tăng thành hai nhóm tránh cùng trúng chiêu.",
+        "check": "Boss I bị hạ.",
+        "retry": "Nếu bị đẩy lùi, tập hợp ở bờ tây. Chưa cần vượt cầu."
+      },
+      {
+        "wave": 6,
+        "title": "Qua sông lửa",
+        "key": "L7",
+        "x": 139.9000000000001,
+        "z": 402,
+        "height": 1.0,
+        "roster": {
+          "Bọ Mảnh": 12,
+          "Cóc Phun": 2
+        },
+        "adaptive": false,
+        "enemy": "12 Bọ Mảnh + 2 Cóc Phun",
+        "behavior": "Cóc Phun giữ phía đông, bọ băng cầu.",
+        "prompt": "Để một nhóm bắn yểm trợ. Chọn nhóm khiên và bấm vào đất trống sau cầu L7.",
+        "check": "Một quân bộ vượt L7 từ tây sang đông.",
+        "retry": "Điểm đến phải nằm sau cầu. Nếu đường đông, đi theo từng nhóm nhỏ."
+      },
+      {
+        "wave": 7,
+        "title": "Bên kia cầu",
+        "key": "153,402",
+        "x": 153,
+        "z": 402,
+        "height": 0.6666666666666666,
+        "roster": {
+          "Bọ Mảnh": 16,
+          "Khuyển Thạch": 6
+        },
+        "adaptive": false,
+        "enemy": "16 Bọ Mảnh + 6 Khuyển Thạch",
+        "behavior": "Hai mũi ép đầu cầu cách nhau 12 giây.",
+        "prompt": "Cho nhóm còn lại qua, chốt bãi ngay phía đông. Dữ liệu cần 8 giây để truyền.",
+        "check": "Hai lính sống ở bờ đông trong 12 ô quanh bãi đủ 8 giây.",
+        "retry": "Nếu quân bị đẩy ra ngoài vòng, tập hợp lại. Tiến độ chỉ chạy khi có đủ hai người."
+      }
+    ]
+  },
+  {
+    "id": "M03",
+    "title": "Mất liên lạc",
+    "zone": "Rừng Tinh Thể",
+    "goal": "Đưa căn cứ tới Q1T, khai thác thép, duy trì trạm H15 và hạ Boss I.",
+    "width": 900,
+    "height": 600,
+    "worldOriginX": 1800,
+    "worldOriginZ": 0,
+    "camera": {
+      "projection": "orthographic",
+      "angle": 50,
+      "zoom": 9,
+      "x": 310,
+      "z": 202
+    },
+    "marks": [
+      {
+        "id": "H15",
+        "kind": "H",
+        "x": 310,
+        "z": 200,
+        "name": "Cao điểm 15",
+        "note": "Cao cấp 1. Nhìn xa, bắn xa hơn.",
+        "r": 26,
+        "worldX": 2110
+      },
+      {
+        "id": "H16",
+        "kind": "H",
+        "x": 315,
+        "z": 400,
+        "name": "Cao điểm 16",
+        "note": "Cao cấp 2. Nhìn xa, bắn xa hơn.",
+        "r": 26,
+        "worldX": 2115
+      },
+      {
+        "id": "H17",
+        "kind": "H",
+        "x": 545,
+        "z": 205,
+        "name": "Cao điểm 17",
+        "note": "Cao cấp 2. Nhìn xa, bắn xa hơn.",
+        "r": 27,
+        "worldX": 2345
+      },
+      {
+        "id": "H18",
+        "kind": "H",
+        "x": 790,
+        "z": 385,
+        "name": "Cao điểm 18",
+        "note": "Cao cấp 1. Nhìn xa, bắn xa hơn.",
+        "r": 26,
+        "worldX": 2590
+      },
+      {
+        "id": "K13",
+        "kind": "K",
+        "x": 175,
+        "z": 92,
+        "name": "Khe hẹp",
+        "note": "Đèo bắc. Quái dồn lại khi qua đây.",
+        "r": 14,
+        "worldX": 1975
+      },
+      {
+        "id": "K14",
+        "kind": "K",
+        "x": 175,
+        "z": 299.1,
+        "name": "Khe hẹp",
+        "note": "Đèo giữa. Quái dồn lại khi qua đây.",
+        "r": 14,
+        "worldX": 1975
+      },
+      {
+        "id": "K15",
+        "kind": "K",
+        "x": 175,
+        "z": 508.7,
+        "name": "Khe hẹp",
+        "note": "Đèo nam. Quái dồn lại khi qua đây.",
+        "r": 14,
+        "worldX": 1975
+      },
+      {
+        "id": "L9",
+        "kind": "L",
+        "x": 642.1999999999998,
+        "z": 109.4,
+        "name": "Cầu dung nham",
+        "note": "Cầu rộng.",
+        "r": 16,
+        "worldX": 2442.2
+      },
+      {
+        "id": "L10",
+        "kind": "L",
+        "x": 661.5,
+        "z": 321.2,
+        "name": "Cầu dung nham",
+        "note": "Cầu rộng.",
+        "r": 16,
+        "worldX": 2461.5
+      },
+      {
+        "id": "L11",
+        "kind": "L",
+        "x": 636.8000000000002,
+        "z": 474.3,
+        "name": "Cầu dung nham",
+        "note": "Cầu rộng.",
+        "r": 16,
+        "worldX": 2436.8
+      },
+      {
+        "id": "L12",
+        "kind": "L",
+        "x": 638.9000000000001,
+        "z": 200,
+        "name": "Cầu dung nham",
+        "note": "Cầu hẹp, xe lớn khó qua.",
+        "r": 9,
+        "worldX": 2438.9
+      },
+      {
+        "id": "A10",
+        "kind": "A",
+        "x": 550,
+        "z": 190,
+        "name": "Hồ axit",
+        "note": "Mất 3% máu tối đa mỗi giây. Giữa hồ không lội được.",
+        "r": 22,
+        "worldX": 2350
+      },
+      {
+        "id": "B8",
+        "kind": "B",
+        "x": 450,
+        "z": 210,
+        "name": "Đầm bùn",
+        "note": "Đi chậm 45%, không xây được. Có đảo đất cứng.",
+        "r": 34,
+        "worldX": 2250
+      },
+      {
+        "id": "B9",
+        "kind": "B",
+        "x": 760,
+        "z": 400,
+        "name": "Đầm bùn",
+        "note": "Đi chậm 45%, không xây được. Có đảo đất cứng.",
+        "r": 30,
+        "worldX": 2560
+      },
+      {
+        "id": "R7",
+        "kind": "R",
+        "x": 290,
+        "z": 205,
+        "name": "Phố đổ nát",
+        "note": "Bộ binh sau tường đổ giảm 20% sát thương đạn thẳng.",
+        "r": 32,
+        "worldX": 2090
+      },
+      {
+        "id": "R8",
+        "kind": "R",
+        "x": 325,
+        "z": 390,
+        "name": "Phố đổ nát",
+        "note": "Bộ binh sau tường đổ giảm 20% sát thương đạn thẳng.",
+        "r": 32,
+        "worldX": 2125
+      },
+      {
+        "id": "N10",
+        "kind": "N",
+        "x": 690,
+        "z": 150,
+        "name": "Ổ quái tiền tiêu",
+        "note": "Phá được. Phá xong quái không sinh ra ở đây nữa, được thưởng tài nguyên.",
+        "r": 16,
+        "worldX": 2490
+      },
+      {
+        "id": "N11",
+        "kind": "N",
+        "x": 850,
+        "z": 300,
+        "name": "Ổ quái tiền tiêu",
+        "note": "Phá được. Phá xong quái không sinh ra ở đây nữa, được thưởng tài nguyên.",
+        "r": 16,
+        "worldX": 2650
+      },
+      {
+        "id": "N12",
+        "kind": "N",
+        "x": 700,
+        "z": 455,
+        "name": "Ổ quái tiền tiêu",
+        "note": "Phá được. Phá xong quái không sinh ra ở đây nữa, được thưởng tài nguyên.",
+        "r": 16,
+        "worldX": 2500
+      },
+      {
+        "id": "M10",
+        "kind": "M",
+        "x": 219,
+        "z": 155,
+        "name": "Mỏ phụ",
+        "note": "Đưa quân vào giữ để đào nhanh hơn (chung trữ lượng của khu).",
+        "r": 12,
+        "worldX": 2019
+      },
+      {
+        "id": "M11",
+        "kind": "M",
+        "x": 542,
+        "z": 436,
+        "name": "Mỏ phụ",
+        "note": "Đưa quân vào giữ để đào nhanh hơn (chung trữ lượng của khu).",
+        "r": 12,
+        "worldX": 2342
+      },
+      {
+        "id": "M12",
+        "kind": "M",
+        "x": 800,
+        "z": 215,
+        "name": "Mỏ phụ",
+        "note": "Đưa quân vào giữ để đào nhanh hơn (chung trữ lượng của khu).",
+        "r": 12,
+        "worldX": 2600
+      },
+      {
+        "id": "Q1T",
+        "kind": "P",
+        "x": 420,
+        "z": 80,
+        "name": "Mỏ Thép khu 1",
+        "note": "Phóng căn cứ tới đây để đào khi mỏ khu trước cạn.",
+        "r": 16,
+        "worldX": 2220
+      },
+      {
+        "id": "Q1N",
+        "kind": "P",
+        "x": 420,
+        "z": 332,
+        "name": "Mỏ Nguyên Tinh khu 1",
+        "note": "Phóng căn cứ tới đây để đào khi mỏ khu trước cạn.",
+        "r": 16,
+        "worldX": 2220
+      },
+      {
+        "id": "Q1P",
+        "kind": "P",
+        "x": 420,
+        "z": 495,
+        "name": "Mỏ Plasma khu 1",
+        "note": "Phóng căn cứ tới đây để đào khi mỏ khu trước cạn.",
+        "r": 16,
+        "worldX": 2220
+      }
+    ],
+    "setup": "Căn cứ thép gần cạn, trinh sát, tám Xạ Thủ, hai Lính Chống Tăng, hai suất xây Trạm Quan Sát. Mỏ cạn sau khi trạm đầu tiên hoạt động.",
+    "fail": "Căn cứ thép bị phá. Căn cứ đang bay vẫn được tính là còn sống.",
+    "bonus": "Trạm đầu tiên không bị phá.",
+    "checkpoint": "Sau đợt 4 và đợt 7",
+    "opening": "Đội khảo sát tiến vào rừng. Tín hiệu của họ biến mất sau các cụm tinh thể, trong khi mỏ thép hậu phương chỉ còn đủ cho một ca khoan.",
+    "brief": [
+      {
+        "speaker": "P",
+        "text": "Pháo của tôi đủ tầm tới khe đá. Nhưng màn hình không hiện một mục tiêu nào."
+      },
+      {
+        "speaker": "B",
+        "text": "Tín hiệu trinh sát mất ở K13. Tôi sẽ đưa người qua khe, rồi dựng trạm trên H15."
+      },
+      {
+        "speaker": "P",
+        "text": "Còn mỏ thép? Đèn dự trữ đã đỏ."
+      },
+      {
+        "speaker": "B",
+        "text": "Khi trạm hoạt động, anh cho căn cứ bay tới Q1T. Tôi muốn lính tới bãi đáp trước cả thợ mỏ."
+      }
+    ],
+    "reports": {
+      "+": {
+        "speaker": "B",
+        "text": "Máy khoan đã chạy lại. Trạm thu được tiếng gõ ở hai đầu khu rừng cùng một lúc."
+      },
+      "*": {
+        "speaker": "P",
+        "text": "Trạm đầu tiên ghi liên tục từ khi dựng. Tôi đối được thời điểm của cả ba xung."
+      },
+      "-": {
+        "speaker": "P",
+        "text": "Ta mất một đoạn ghi khi đổi trạm. Chừng này vẫn đủ để xác định hướng phát."
+      },
+      "!": {
+        "speaker": "B",
+        "text": "Phía bên kia sông lửa. Ba đèn cứu hộ vừa bật lên ở đó."
+      },
+      "F": {
+        "speaker": "B",
+        "text": "Đoàn khảo sát mất liên lạc giữa lúc căn cứ chuyển đi."
+      },
+      "R": {
+        "speaker": "P",
+        "text": "Hãy giữ quân ở cả H15 và bãi đáp Q1T. Trạm phải thấy được địch thì pháo mới giúp được họ."
+      }
+    },
+    "waves": [
+      {
+        "wave": 1,
+        "title": "Bước vào rừng",
+        "key": "K13",
+        "x": 175,
+        "z": 92,
+        "height": 1.0,
+        "roster": {
+          "Bọ Mảnh": 10
+        },
+        "adaptive": false,
+        "enemy": "10 Bọ Mảnh",
+        "behavior": "Bọ ẩn sau hai mép khe.",
+        "prompt": "Đưa trinh sát tới K13. Quan sát tầm nhìn thu hẹp giữa tinh thể.",
+        "check": "Có một lính tới cách K13 tối đa 16 ô.",
+        "retry": "Rừng giảm 30% tầm nhìn. E làm mỏng sương hiển thị, không tăng tầm nhìn thật."
+      },
+      {
+        "wave": 2,
+        "title": "Dựng mắt quan sát",
+        "key": "H15",
+        "x": 310,
+        "z": 200,
+        "height": 10.666666666666666,
+        "roster": {
+          "Bọ Mảnh": 12,
+          "Khuyển Thạch": 4
+        },
+        "adaptive": false,
+        "enemy": "12 Bọ Mảnh + 4 Khuyển Thạch",
+        "behavior": "Khuyển vòng sau dốc.",
+        "prompt": "Chiếm H15, nhấn 4 đặt Trạm Quan Sát trên nền trống.",
+        "check": "Trạm hoạt động trong 30 ô quanh H15.",
+        "retry": "Tránh cụm tinh thể và mép dốc. Nếu mất trạm, dùng suất xây lại."
+      },
+      {
+        "wave": 3,
+        "title": "Bảo vệ trạm",
+        "key": "H15",
+        "x": 310,
+        "z": 200,
+        "height": 10.666666666666666,
+        "roster": {
+          "Cóc Phun": 3,
+          "Bọ Mảnh": 12
+        },
+        "adaptive": false,
+        "enemy": "3 Cóc Phun + 12 Bọ Mảnh",
+        "behavior": "Cóc bắn vào nhóm quân dày nhất quanh trạm.",
+        "prompt": "Tách đội khỏi vùng axit. Cho một nhóm vòng qua khe để áp sát Cóc Phun.",
+        "check": "Hạ cả ba Cóc Phun và có trạm hoạt động.",
+        "retry": "Bấm đất ngoài vòng báo đạn ngay khi nó hiện ra."
+      },
+      {
+        "wave": 4,
+        "title": "Mỏ cạn",
+        "key": "Q1T",
+        "x": 420,
+        "z": 80,
+        "height": 0.6666666666666666,
+        "roster": {
+          "Bọ Mảnh": 16,
+          "Khuyển Thạch": 4
+        },
+        "adaptive": false,
+        "enemy": "16 Bọ Mảnh + 4 Khuyển Thạch",
+        "behavior": "Địch đi vòng tới bãi khai thác mới.",
+        "prompt": "Khi mỏ thép cũ cạn, bấm chỉ báo phóng căn cứ thép, chọn Q1T. Cho quân bảo vệ bãi đáp.",
+        "check": "Căn cứ đáp tại Q1T và thu được thép.",
+        "retry": "Chọn đúng mỏ thép. Không nhầm M-01 chạy bộ với căn cứ đang bay."
+      },
+      {
+        "wave": 5,
+        "title": "Giữ bãi đáp",
+        "key": "Q1T",
+        "x": 420,
+        "z": 80,
+        "height": 0.6666666666666666,
+        "roster": {
+          "Boss I": 1,
+          "Cự Thạch": 2
+        },
+        "adaptive": false,
+        "enemy": "1 Boss I + 2 Cự Thạch",
+        "behavior": "Boss I đi giữa, Cự Thạch ép hai bên.",
+        "prompt": "Tập trung hỏa lực chống tăng. Giữ một đội ở sườn trạm.",
+        "check": "Boss I bị hạ và căn cứ thép an toàn.",
+        "retry": "Khi Boss báo chiêu, tách hai nhóm sang hai phía thay vì lùi cùng hướng."
+      },
+      {
+        "wave": 6,
+        "title": "Ca khoan mới",
+        "key": "M10",
+        "x": 219,
+        "z": 155,
+        "height": 1.0,
+        "roster": {
+          "Khuyển Thạch": 8,
+          "Bọ Mảnh": 12
+        },
+        "adaptive": false,
+        "enemy": "8 Khuyển Thạch + 12 Bọ Mảnh",
+        "behavior": "Địch tìm cách chặn đường tới mỏ phụ.",
+        "prompt": "Dùng quân chiếm M10 nếu an toàn. Theo dõi thợ tìm mỏ còn chỗ sau khi căn cứ đáp.",
+        "check": "Dọn đợt. M10 là bài tập tùy chọn.",
+        "retry": "Khi đường tới mỏ nguy hiểm, ưu tiên giữ căn cứ. Không cần ép thợ ra ngoài."
+      },
+      {
+        "wave": 7,
+        "title": "Mất tầm nhìn",
+        "key": "H15",
+        "x": 310,
+        "z": 200,
+        "height": 10.666666666666666,
+        "roster": {
+          "Bọ Mảnh": 18,
+          "Cóc Phun": 4
+        },
+        "adaptive": false,
+        "enemy": "18 Bọ Mảnh + 4 Cóc Phun",
+        "behavior": "Sương dày. Hai nhóm đánh quanh trạm.",
+        "prompt": "Mở bản đồ M để kiểm tra hai hướng. Bật E để đọc mặt đất khi điều quân.",
+        "check": "Trạm H15 đang hoạt động.",
+        "retry": "Nếu trạm bị phá, xây lại trước khi rời khu vực. Không phải tìm quái bằng cách tắt sương."
+      },
+      {
+        "wave": 8,
+        "title": "Đòn nghi binh",
+        "key": "Q1T",
+        "x": 420,
+        "z": 80,
+        "height": 0.6666666666666666,
+        "roster": {
+          "Cự Thạch": 2,
+          "Khuyển Thạch": 10
+        },
+        "adaptive": false,
+        "enemy": "2 Cự Thạch + 10 Khuyển Thạch",
+        "behavior": "Cự Thạch xuất hiện gần trạm, khuyển tới mỏ sau 12 giây.",
+        "prompt": "Giữ Lính Chống Tăng bên trạm, điều dự bị về Q1T.",
+        "check": "Căn cứ thép sống sót.",
+        "retry": "Đừng kéo toàn bộ lực lượng về H15."
+      },
+      {
+        "wave": 9,
+        "title": "Giải mã nhịp gõ",
+        "key": "Q1T",
+        "x": 420,
+        "z": 80,
+        "height": 0.6666666666666666,
+        "roster": {
+          "Bọ Mảnh": 20,
+          "Cóc Phun": 4,
+          "Cự Thạch": 2
+        },
+        "adaptive": false,
+        "enemy": "20 Bọ Mảnh + 4 Cóc Phun + 2 Cự Thạch",
+        "behavior": "Ba nhóm lần lượt đánh khe, trạm và mỏ.",
+        "prompt": "Tự bố trí hai tuyến. Giữ đường truyền giữa trạm và mỏ đến cuối trận.",
+        "check": "Trạm H15 hoạt động và Q1T có căn cứ thép còn sống.",
+        "retry": "Chỉ cần giữ cả hai điểm ở cuối đợt. Có thể xây lại trạm."
+      }
+    ]
+  },
+  {
+    "id": "M04",
+    "title": "Cầu lửa",
+    "zone": "Đồng Dung Nham",
+    "goal": "Phá N13, cứu ít nhất một thợ, giữ căn cứ và hạ Boss I, II.",
+    "width": 900,
+    "height": 600,
+    "worldOriginX": 2700,
+    "worldOriginZ": 0,
+    "camera": {
+      "projection": "orthographic",
+      "angle": 50,
+      "zoom": 9,
+      "x": 610,
+      "z": 189
+    },
+    "marks": [
+      {
+        "id": "H19",
+        "kind": "H",
+        "x": 310,
+        "z": 200,
+        "name": "Cao điểm 19",
+        "note": "Cao cấp 2. Nhìn xa, bắn xa hơn.",
+        "r": 26,
+        "worldX": 3010
+      },
+      {
+        "id": "H20",
+        "kind": "H",
+        "x": 315,
+        "z": 400,
+        "name": "Cao điểm 20",
+        "note": "Cao cấp 1. Nhìn xa, bắn xa hơn.",
+        "r": 26,
+        "worldX": 3015
+      },
+      {
+        "id": "H21",
+        "kind": "H",
+        "x": 545,
+        "z": 205,
+        "name": "Cao điểm 21",
+        "note": "Cao cấp 2. Nhìn xa, bắn xa hơn.",
+        "r": 27,
+        "worldX": 3245
+      },
+      {
+        "id": "H22",
+        "kind": "H",
+        "x": 790,
+        "z": 385,
+        "name": "Cao điểm 22",
+        "note": "Cao cấp 1. Nhìn xa, bắn xa hơn.",
+        "r": 26,
+        "worldX": 3490
+      },
+      {
+        "id": "K16",
+        "kind": "K",
+        "x": 175,
+        "z": 114.2,
+        "name": "Khe hẹp",
+        "note": "Đèo bắc. Quái dồn lại khi qua đây.",
+        "r": 14,
+        "worldX": 2875
+      },
+      {
+        "id": "K17",
+        "kind": "K",
+        "x": 175,
+        "z": 266,
+        "name": "Khe hẹp",
+        "note": "Đèo giữa. Quái dồn lại khi qua đây.",
+        "r": 14,
+        "worldX": 2875
+      },
+      {
+        "id": "K18",
+        "kind": "K",
+        "x": 175,
+        "z": 512.1,
+        "name": "Khe hẹp",
+        "note": "Đèo nam. Quái dồn lại khi qua đây.",
+        "r": 14,
+        "worldX": 2875
+      },
+      {
+        "id": "L13",
+        "kind": "L",
+        "x": 632.8000000000002,
+        "z": 74.3,
+        "name": "Cầu dung nham",
+        "note": "Cầu rộng.",
+        "r": 16,
+        "worldX": 3332.8
+      },
+      {
+        "id": "L14",
+        "kind": "L",
+        "x": 608.0999999999999,
+        "z": 321.5,
+        "name": "Cầu dung nham",
+        "note": "Cầu rộng.",
+        "r": 16,
+        "worldX": 3308.1
+      },
+      {
+        "id": "L15",
+        "kind": "L",
+        "x": 651.9000000000001,
+        "z": 509.1,
+        "name": "Cầu dung nham",
+        "note": "Cầu rộng.",
+        "r": 16,
+        "worldX": 3351.9
+      },
+      {
+        "id": "L16",
+        "kind": "L",
+        "x": 645.5999999999999,
+        "z": 200,
+        "name": "Cầu dung nham",
+        "note": "Cầu hẹp, xe lớn khó qua.",
+        "r": 9,
+        "worldX": 3345.6
+      },
+      {
+        "id": "L17",
+        "kind": "L",
+        "x": 825.6999999999998,
+        "z": 91.4,
+        "name": "Cầu dung nham",
+        "note": "Cầu rộng.",
+        "r": 16,
+        "worldX": 3525.7
+      },
+      {
+        "id": "L18",
+        "kind": "L",
+        "x": 820.5999999999999,
+        "z": 333.4,
+        "name": "Cầu dung nham",
+        "note": "Cầu rộng.",
+        "r": 16,
+        "worldX": 3520.6
+      },
+      {
+        "id": "L19",
+        "kind": "L",
+        "x": 826.6999999999998,
+        "z": 482.8,
+        "name": "Cầu dung nham",
+        "note": "Cầu rộng.",
+        "r": 16,
+        "worldX": 3526.7
+      },
+      {
+        "id": "L20",
+        "kind": "L",
+        "x": 810.3000000000002,
+        "z": 200,
+        "name": "Cầu dung nham",
+        "note": "Cầu hẹp, xe lớn khó qua.",
+        "r": 9,
+        "worldX": 3510.3
+      },
+      {
+        "id": "A11",
+        "kind": "A",
+        "x": 500,
+        "z": 200,
+        "name": "Hồ axit",
+        "note": "Mất 3% máu tối đa mỗi giây. Giữa hồ không lội được.",
+        "r": 18,
+        "worldX": 3200
+      },
+      {
+        "id": "B10",
+        "kind": "B",
+        "x": 430,
+        "z": 390,
+        "name": "Đầm bùn",
+        "note": "Đi chậm 45%, không xây được. Có đảo đất cứng.",
+        "r": 26,
+        "worldX": 3130
+      },
+      {
+        "id": "R9",
+        "kind": "R",
+        "x": 270,
+        "z": 200,
+        "name": "Phố đổ nát",
+        "note": "Bộ binh sau tường đổ giảm 20% sát thương đạn thẳng.",
+        "r": 32,
+        "worldX": 2970
+      },
+      {
+        "id": "R10",
+        "kind": "R",
+        "x": 300,
+        "z": 405,
+        "name": "Phố đổ nát",
+        "note": "Bộ binh sau tường đổ giảm 20% sát thương đạn thẳng.",
+        "r": 32,
+        "worldX": 3000
+      },
+      {
+        "id": "N13",
+        "kind": "N",
+        "x": 690,
+        "z": 150,
+        "name": "Ổ quái tiền tiêu",
+        "note": "Phá được. Phá xong quái không sinh ra ở đây nữa, được thưởng tài nguyên.",
+        "r": 16,
+        "worldX": 3390
+      },
+      {
+        "id": "N14",
+        "kind": "N",
+        "x": 850,
+        "z": 300,
+        "name": "Ổ quái tiền tiêu",
+        "note": "Phá được. Phá xong quái không sinh ra ở đây nữa, được thưởng tài nguyên.",
+        "r": 16,
+        "worldX": 3550
+      },
+      {
+        "id": "N15",
+        "kind": "N",
+        "x": 700,
+        "z": 455,
+        "name": "Ổ quái tiền tiêu",
+        "note": "Phá được. Phá xong quái không sinh ra ở đây nữa, được thưởng tài nguyên.",
+        "r": 16,
+        "worldX": 3400
+      },
+      {
+        "id": "M13",
+        "kind": "M",
+        "x": 264,
+        "z": 144,
+        "name": "Mỏ phụ",
+        "note": "Đưa quân vào giữ để đào nhanh hơn (chung trữ lượng của khu).",
+        "r": 12,
+        "worldX": 2964
+      },
+      {
+        "id": "M14",
+        "kind": "M",
+        "x": 560,
+        "z": 440,
+        "name": "Mỏ phụ",
+        "note": "Đưa quân vào giữ để đào nhanh hơn (chung trữ lượng của khu).",
+        "r": 12,
+        "worldX": 3260
+      },
+      {
+        "id": "M15",
+        "kind": "M",
+        "x": 771,
+        "z": 205,
+        "name": "Mỏ phụ",
+        "note": "Đưa quân vào giữ để đào nhanh hơn (chung trữ lượng của khu).",
+        "r": 12,
+        "worldX": 3471
+      },
+      {
+        "id": "Q2T",
+        "kind": "P",
+        "x": 420,
+        "z": 83,
+        "name": "Mỏ Thép khu 2",
+        "note": "Phóng căn cứ tới đây để đào khi mỏ khu trước cạn.",
+        "r": 16,
+        "worldX": 3120
+      },
+      {
+        "id": "Q2N",
+        "kind": "P",
+        "x": 420,
+        "z": 289,
+        "name": "Mỏ Nguyên Tinh khu 2",
+        "note": "Phóng căn cứ tới đây để đào khi mỏ khu trước cạn.",
+        "r": 16,
+        "worldX": 3120
+      },
+      {
+        "id": "Q2P",
+        "kind": "P",
+        "x": 420,
+        "z": 525,
+        "name": "Mỏ Plasma khu 2",
+        "note": "Phóng căn cứ tới đây để đào khi mỏ khu trước cạn.",
+        "r": 16,
+        "worldX": 3120
+      }
+    ],
+    "setup": "Một căn cứ, hai lượt G, hai khiên, tám Xạ Thủ, bốn Lính Chống Tăng. Ba thợ cứu hộ có ID riêng, miễn bị nhắm tới trước khi gặp đoàn quân.",
+    "fail": "Mất căn cứ hoặc cả ba thợ cứu hộ đều chết trước khi bàn giao.",
+    "bonus": "Cứu cả ba thợ mỏ.",
+    "checkpoint": "Sau đợt 5, trước khi gặp thợ và sau đợt 9",
+    "opening": "Ba người thợ bị kẹt bên kia sông. Nhiệt độ tăng dần và tín hiệu cứu hộ yếu đi sau mỗi nhịp rung.",
+    "brief": [
+      {
+        "speaker": "B",
+        "text": "Tôi đếm được ba đèn trên mũ bảo hộ. Họ đang nép vào những tảng đá phía đông L16."
+      },
+      {
+        "speaker": "P",
+        "text": "Từ H21 đến ổ của chúng là 155 ô. Khẩu pháo cơ bản của tôi chỉ với tới 144."
+      },
+      {
+        "speaker": "B",
+        "text": "Anh cần đi thêm bao xa?"
+      },
+      {
+        "speaker": "P",
+        "text": "Cho tôi bãi đất trước cầu. Tôi sẽ chuyển một khẩu xuống đó. Khẩu còn lại giữ đường về cho anh."
+      }
+    ],
+    "reports": {
+      "+": {
+        "speaker": "B",
+        "text": "Đã điểm danh ở bờ tây. Số thợ được đưa về là {rescued} trên ba người."
+      },
+      "*": {
+        "speaker": "P",
+        "text": "Ba đèn, đủ cả ba. Chuyển họ lên tàu trước khi trời tối."
+      },
+      "-": {
+        "speaker": "P",
+        "text": "Gửi tọa độ cuối của những người chưa về cho đội tìm kiếm. Chúng ta phải rời bờ sông."
+      },
+      "!": {
+        "speaker": "B",
+        "text": "Một người mang về mảnh quặng. Khi nó rung lên, cả đàn trên vách núi đồng loạt mở cánh."
+      },
+      "F": {
+        "speaker": "B",
+        "text": "Hành lang sơ tán đã bị cắt. Tôi xin nhận lại đội hình trước khi qua cầu."
+      },
+      "R": {
+        "speaker": "P",
+        "text": "Để một khẩu ở H21. Chuyển cả hai xuống bờ sẽ bỏ trống đường rút."
+      }
+    },
+    "waves": [
+      {
+        "wave": 1,
+        "title": "Khẩu pháo đầu tiên",
+        "key": "H21",
+        "x": 545,
+        "z": 205,
+        "height": 11.0,
+        "roster": {
+          "Bọ Mảnh": 10
+        },
+        "adaptive": false,
+        "enemy": "10 Bọ Mảnh",
+        "behavior": "Bọ xuất hiện trong tầm sau khi pháo dựng chân.",
+        "prompt": "Nhấn G, đặt Pháo Binh lên H21. Ngừng di chuyển 2 giây và chờ bắn.",
+        "check": "Một khẩu triển khai trên H21 và khai hỏa hoặc hết mục tiêu thử.",
+        "retry": "Pháo cần tầm nhìn. Đưa trinh sát lên trước."
+      },
+      {
+        "wave": 2,
+        "title": "Vùng chết",
+        "key": "H21",
+        "x": 545,
+        "z": 205,
+        "height": 11.0,
+        "roster": {
+          "Khuyển Thạch": 10
+        },
+        "adaptive": false,
+        "enemy": "10 Khuyển Thạch",
+        "behavior": "Khuyển lao vào chân dốc.",
+        "prompt": "Chặn địch bằng khiên từ xa. Pháo không bắn được mục tiêu gần hơn 20 ô.",
+        "check": "Dọn đợt và giữ ít nhất một khẩu pháo.",
+        "retry": "Nếu địch áp sát, dùng Xạ Thủ dọn quanh nòng."
+      },
+      {
+        "wave": 3,
+        "title": "Chỉnh tầm",
+        "key": "L16",
+        "x": 645.5999999999999,
+        "z": 200,
+        "height": 1.0,
+        "roster": {
+          "Bọ Mảnh": 14,
+          "Cóc Phun": 3
+        },
+        "adaptive": false,
+        "enemy": "14 Bọ Mảnh + 3 Cóc Phun",
+        "behavior": "Cóc Phun đứng sau bờ đông.",
+        "prompt": "Đưa trinh sát ra phía tây L16 để pháo có mục tiêu.",
+        "check": "Có lính quan sát bờ cầu hoặc toàn bộ Cóc Phun bị hạ.",
+        "retry": "Không đưa pháo ra sát đầu cầu."
+      },
+      {
+        "wave": 4,
+        "title": "Đổi trận địa",
+        "key": "608,192",
+        "x": 608,
+        "z": 192,
+        "height": 0.6666666666666666,
+        "roster": {
+          "Cự Thạch": 2,
+          "Bọ Mảnh": 12
+        },
+        "adaptive": false,
+        "enemy": "2 Cự Thạch + 12 Bọ Mảnh",
+        "behavior": "Cự Thạch qua cầu trước.",
+        "prompt": "Đưa một khẩu đến bãi đánh dấu, giữ khẩu còn lại trên cao. Dừng 2 giây.",
+        "check": "Pháo đứng yên trong 14 ô quanh bãi, hoặc N13 đã bị hạ từ xa.",
+        "retry": "Từ H21 tới N13 khoảng 155 ô, quá tầm gốc 144. Bãi mới cách ổ khoảng 92 ô."
+      },
+      {
+        "wave": 5,
+        "title": "Chặn đầu cầu",
+        "key": "L16",
+        "x": 645.5999999999999,
+        "z": 200,
+        "height": 1.0,
+        "roster": {
+          "Boss I": 1,
+          "Bọ Mảnh": 16
+        },
+        "adaptive": false,
+        "enemy": "1 Boss I + 16 Bọ Mảnh",
+        "behavior": "Boss I tiến qua L16, bọ luồn hai bên.",
+        "prompt": "Chờ Boss rời cầu rồi giãn đội tránh chiêu. Duy trì tầm nhìn cho pháo.",
+        "check": "Hạ Boss I.",
+        "retry": "Đừng ra lệnh di chuyển liên tục cho khẩu đang bắn."
+      },
+      {
+        "wave": 6,
+        "title": "Phá chốt",
+        "key": "N13",
+        "x": 690,
+        "z": 150,
+        "height": 0.6666666666666666,
+        "roster": {
+          "Bọ Mảnh": 16,
+          "Cóc Phun": 4
+        },
+        "adaptive": false,
+        "enemy": "16 Bọ Mảnh + 4 Cóc Phun",
+        "behavior": "Hộ vệ ở bờ đông.",
+        "prompt": "Giữ trinh sát sống để pháo bắn N13. Nếu đã hạ ổ, dọn quân hộ vệ.",
+        "check": "N13 bị phá.",
+        "retry": "Kiểm tra cả tầm nhìn và khoảng cách, sau đó dừng pháo."
+      },
+      {
+        "wave": 7,
+        "title": "Ba đèn cứu hộ",
+        "key": "L16",
+        "x": 645.5999999999999,
+        "z": 200,
+        "height": 1.0,
+        "roster": {
+          "Khuyển Thạch": 18
+        },
+        "adaptive": false,
+        "enemy": "18 Khuyển Thạch",
+        "behavior": "Khuyển đánh đội tiếp cận thợ mỏ.",
+        "prompt": "Đưa một nhóm bộ binh qua L16. Tiếp cận ba M-01 có đèn vàng bên bờ đông.",
+        "check": "Một lính đến điểm hẹn phía đông, kích hoạt nhóm cứu hộ.",
+        "retry": "M-01 cứu hộ có dấu vàng. Thợ tự sinh ở căn cứ không thay thế được họ."
+      },
+      {
+        "wave": 8,
+        "title": "Hành lang rút lui",
+        "key": "L16",
+        "x": 645.5999999999999,
+        "z": 200,
+        "height": 1.0,
+        "roster": {
+          "Bọ Mảnh": 16,
+          "Cự Thạch": 2
+        },
+        "adaptive": false,
+        "enemy": "16 Bọ Mảnh + 2 Cự Thạch",
+        "behavior": "Cự Thạch giữ đầu cầu, bọ đuổi người rút.",
+        "prompt": "Dẫn nhóm thợ qua L16 về bờ tây. Chia quân giữ trước và sau đoàn.",
+        "check": "Ít nhất một thợ cứu hộ tới bờ tây.",
+        "retry": "Dọn sạch hai đầu cầu. Nếu ba thợ đều mất, nạp lại trước khi gặp họ."
+      },
+      {
+        "wave": 9,
+        "title": "Thu hồi đội hình",
+        "key": "H21",
+        "x": 545,
+        "z": 205,
+        "height": 11.0,
+        "roster": {
+          "Khuyển Thạch": 12,
+          "Cóc Phun": 3
+        },
+        "adaptive": false,
+        "enemy": "12 Khuyển Thạch + 3 Cóc Phun",
+        "behavior": "Cóc dồn đạn vào bãi tập kết.",
+        "prompt": "Hộ tống thợ về khu an toàn phía tây H21. Đưa pháo lên vị trí có người che chắn.",
+        "check": "Có ít nhất một thợ được bàn giao an toàn.",
+        "retry": "Thợ đã bàn giao rời chiến trường. Không tính họ vào số tử trận."
+      },
+      {
+        "wave": 10,
+        "title": "Bức tường sống",
+        "key": "H21",
+        "x": 545,
+        "z": 205,
+        "height": 11.0,
+        "roster": {
+          "Boss II": 1,
+          "Cự Thạch": 2,
+          "Chỉ huy bầy đàn": 1,
+          "Bọ Mảnh": 12
+        },
+        "adaptive": false,
+        "enemy": "1 Boss II + 2 Cự Thạch + 1 Chỉ huy bầy đàn + 12 Bọ Mảnh",
+        "behavior": "Boss II và chỉ huy bầy đàn đầu tiên. Chỉ huy dẫn bọ đánh pháo.",
+        "prompt": "Dồn hỏa lực vào chỉ huy. Khi nó chết, tận dụng 2 giây nhóm dưới quyền tê liệt để đổi vị trí.",
+        "check": "Boss II và chỉ huy bị hạ.",
+        "retry": "Boss vẫn hoạt động. Chỉ nhóm đang nhận lệnh của chỉ huy bị tê liệt."
+      }
+    ]
+  },
+  {
+    "id": "M05",
+    "title": "Bầu trời độc",
+    "zone": "Đầm Axit",
+    "goal": "Giữ căn cứ Q3N qua 12 đợt, hạ Boss II và III.",
+    "width": 900,
+    "height": 600,
+    "worldOriginX": 3600,
+    "worldOriginZ": 0,
+    "camera": {
+      "projection": "orthographic",
+      "angle": 50,
+      "zoom": 9,
+      "x": 310,
+      "z": 200
+    },
+    "marks": [
+      {
+        "id": "H23",
+        "kind": "H",
+        "x": 310,
+        "z": 200,
+        "name": "Cao điểm 23",
+        "note": "Cao cấp 1. Nhìn xa, bắn xa hơn.",
+        "r": 26,
+        "worldX": 3910
+      },
+      {
+        "id": "H24",
+        "kind": "H",
+        "x": 315,
+        "z": 400,
+        "name": "Cao điểm 24",
+        "note": "Cao cấp 2. Nhìn xa, bắn xa hơn.",
+        "r": 26,
+        "worldX": 3915
+      },
+      {
+        "id": "H25",
+        "kind": "H",
+        "x": 545,
+        "z": 205,
+        "name": "Cao điểm 25",
+        "note": "Cao cấp 2. Nhìn xa, bắn xa hơn.",
+        "r": 27,
+        "worldX": 4145
+      },
+      {
+        "id": "H26",
+        "kind": "H",
+        "x": 790,
+        "z": 385,
+        "name": "Cao điểm 26",
+        "note": "Cao cấp 1. Nhìn xa, bắn xa hơn.",
+        "r": 26,
+        "worldX": 4390
+      },
+      {
+        "id": "K19",
+        "kind": "K",
+        "x": 175,
+        "z": 122.1,
+        "name": "Khe hẹp",
+        "note": "Đèo bắc. Quái dồn lại khi qua đây.",
+        "r": 14,
+        "worldX": 3775
+      },
+      {
+        "id": "K20",
+        "kind": "K",
+        "x": 175,
+        "z": 300.8,
+        "name": "Khe hẹp",
+        "note": "Đèo giữa. Quái dồn lại khi qua đây.",
+        "r": 14,
+        "worldX": 3775
+      },
+      {
+        "id": "K21",
+        "kind": "K",
+        "x": 175,
+        "z": 477.3,
+        "name": "Khe hẹp",
+        "note": "Đèo nam. Quái dồn lại khi qua đây.",
+        "r": 14,
+        "worldX": 3775
+      },
+      {
+        "id": "A12",
+        "kind": "A",
+        "x": 130,
+        "z": 400,
+        "name": "Hồ axit",
+        "note": "Mất 3% máu tối đa mỗi giây. Giữa hồ không lội được.",
+        "r": 34,
+        "worldX": 3730
+      },
+      {
+        "id": "A13",
+        "kind": "A",
+        "x": 280,
+        "z": 200,
+        "name": "Hồ axit",
+        "note": "Mất 3% máu tối đa mỗi giây. Giữa hồ không lội được.",
+        "r": 40,
+        "worldX": 3880
+      },
+      {
+        "id": "A14",
+        "kind": "A",
+        "x": 390,
+        "z": 400,
+        "name": "Hồ axit",
+        "note": "Mất 3% máu tối đa mỗi giây. Giữa hồ không lội được.",
+        "r": 26,
+        "worldX": 3990
+      },
+      {
+        "id": "A15",
+        "kind": "A",
+        "x": 530,
+        "z": 170,
+        "name": "Hồ axit",
+        "note": "Mất 3% máu tối đa mỗi giây. Giữa hồ không lội được.",
+        "r": 30,
+        "worldX": 4130
+      },
+      {
+        "id": "A16",
+        "kind": "A",
+        "x": 630,
+        "z": 400,
+        "name": "Hồ axit",
+        "note": "Mất 3% máu tối đa mỗi giây. Giữa hồ không lội được.",
+        "r": 38,
+        "worldX": 4230
+      },
+      {
+        "id": "A17",
+        "kind": "A",
+        "x": 780,
+        "z": 200,
+        "name": "Hồ axit",
+        "note": "Mất 3% máu tối đa mỗi giây. Giữa hồ không lội được.",
+        "r": 30,
+        "worldX": 4380
+      },
+      {
+        "id": "A18",
+        "kind": "A",
+        "x": 340,
+        "z": 60,
+        "name": "Hồ axit",
+        "note": "Mất 3% máu tối đa mỗi giây. Giữa hồ không lội được.",
+        "r": 40,
+        "worldX": 3940
+      },
+      {
+        "id": "A19",
+        "kind": "A",
+        "x": 600,
+        "z": 560,
+        "name": "Hồ axit",
+        "note": "Mất 3% máu tối đa mỗi giây. Giữa hồ không lội được.",
+        "r": 44,
+        "worldX": 4200
+      },
+      {
+        "id": "B11",
+        "kind": "B",
+        "x": 100,
+        "z": 190,
+        "name": "Đầm bùn",
+        "note": "Đi chậm 45%, không xây được. Có đảo đất cứng.",
+        "r": 46,
+        "worldX": 3700
+      },
+      {
+        "id": "B12",
+        "kind": "B",
+        "x": 280,
+        "z": 430,
+        "name": "Đầm bùn",
+        "note": "Đi chậm 45%, không xây được. Có đảo đất cứng.",
+        "r": 52,
+        "worldX": 3880
+      },
+      {
+        "id": "B13",
+        "kind": "B",
+        "x": 660,
+        "z": 210,
+        "name": "Đầm bùn",
+        "note": "Đi chậm 45%, không xây được. Có đảo đất cứng.",
+        "r": 40,
+        "worldX": 4260
+      },
+      {
+        "id": "B14",
+        "kind": "B",
+        "x": 820,
+        "z": 420,
+        "name": "Đầm bùn",
+        "note": "Đi chậm 45%, không xây được. Có đảo đất cứng.",
+        "r": 30,
+        "worldX": 4420
+      },
+      {
+        "id": "R11",
+        "kind": "R",
+        "x": 295,
+        "z": 300,
+        "name": "Phố đổ nát",
+        "note": "Bộ binh sau tường đổ giảm 20% sát thương đạn thẳng.",
+        "r": 32,
+        "worldX": 3895
+      },
+      {
+        "id": "N16",
+        "kind": "N",
+        "x": 690,
+        "z": 150,
+        "name": "Ổ quái tiền tiêu",
+        "note": "Phá được. Phá xong quái không sinh ra ở đây nữa, được thưởng tài nguyên.",
+        "r": 16,
+        "worldX": 4290
+      },
+      {
+        "id": "N17",
+        "kind": "N",
+        "x": 850,
+        "z": 300,
+        "name": "Ổ quái tiền tiêu",
+        "note": "Phá được. Phá xong quái không sinh ra ở đây nữa, được thưởng tài nguyên.",
+        "r": 16,
+        "worldX": 4450
+      },
+      {
+        "id": "N18",
+        "kind": "N",
+        "x": 700,
+        "z": 455,
+        "name": "Ổ quái tiền tiêu",
+        "note": "Phá được. Phá xong quái không sinh ra ở đây nữa, được thưởng tài nguyên.",
+        "r": 16,
+        "worldX": 4300
+      },
+      {
+        "id": "M16",
+        "kind": "M",
+        "x": 266,
+        "z": 148,
+        "name": "Mỏ phụ",
+        "note": "Đưa quân vào giữ để đào nhanh hơn (chung trữ lượng của khu).",
+        "r": 12,
+        "worldX": 3866
+      },
+      {
+        "id": "M17",
+        "kind": "M",
+        "x": 560,
+        "z": 440,
+        "name": "Mỏ phụ",
+        "note": "Đưa quân vào giữ để đào nhanh hơn (chung trữ lượng của khu).",
+        "r": 12,
+        "worldX": 4160
+      },
+      {
+        "id": "M18",
+        "kind": "M",
+        "x": 827,
+        "z": 227,
+        "name": "Mỏ phụ",
+        "note": "Đưa quân vào giữ để đào nhanh hơn (chung trữ lượng của khu).",
+        "r": 12,
+        "worldX": 4427
+      },
+      {
+        "id": "Q3T",
+        "kind": "P",
+        "x": 420,
+        "z": 119,
+        "name": "Mỏ Thép khu 3",
+        "note": "Phóng căn cứ tới đây để đào khi mỏ khu trước cạn.",
+        "r": 16,
+        "worldX": 4020
+      },
+      {
+        "id": "Q3N",
+        "kind": "P",
+        "x": 420,
+        "z": 268,
+        "name": "Mỏ Nguyên Tinh khu 3",
+        "note": "Phóng căn cứ tới đây để đào khi mỏ khu trước cạn.",
+        "r": 16,
+        "worldX": 4020
+      },
+      {
+        "id": "Q3P",
+        "kind": "P",
+        "x": 420,
+        "z": 506,
+        "name": "Mỏ Plasma khu 3",
+        "note": "Phóng căn cứ tới đây để đào khi mỏ khu trước cạn.",
+        "r": 16,
+        "worldX": 4020
+      }
+    ],
+    "setup": "Một căn cứ tại Q3N, hai lượt N, Mái Che Tổng Hợp đã xây, hai pháo, hai khiên, bốn Lính Chống Tăng và tám Xạ Thủ. T21 tùy chọn.",
+    "fail": "Q3N bị phá.",
+    "bonus": "Hai khẩu phòng không triển khai đầu tiên còn sống.",
+    "checkpoint": "Sau đợt 5 và sau đợt 10",
+    "opening": "Đàn bay ép đoàn xe về các hồ axit. Trên màn hình, đường bay của chúng đổi hướng cùng một nhịp.",
+    "brief": [
+      {
+        "speaker": "P",
+        "text": "Tôi thấy xác những chiếc mũ bảo hộ ở mép hồ. Lũ bay đang dồn người xuống nước."
+      },
+      {
+        "speaker": "B",
+        "text": "H23 nhìn được cả mỏ. Anh đặt phòng không trên đỉnh là đủ chứ?"
+      },
+      {
+        "speaker": "P",
+        "text": "Từ đó tới mỏ gần 130 ô. Xe của tôi chỉ bắn tới 105. Tôi cần thêm một khẩu ở bãi phía tây."
+      },
+      {
+        "speaker": "B",
+        "text": "Tôi giữ bãi cho anh. Khi chúng cụp cánh, lính của tôi sẽ tách sang hai bên."
+      }
+    ],
+    "reports": {
+      "+": {
+        "speaker": "P",
+        "text": "Q3N vẫn phát tín hiệu. Khi con chỉ huy ngã, một phần đàn bọ đứng yên đúng hai giây."
+      },
+      "*": {
+        "speaker": "B",
+        "text": "Cả hai khẩu đầu tiên đều trở về. Bản ghi từ hai vị trí cho ta một góc giao rất rõ."
+      },
+      "-": {
+        "speaker": "B",
+        "text": "Tôi đã cho nhặt bộ nhớ của khẩu bị hạ. Các đợt đổi hướng đều trùng với tín hiệu trong quặng."
+      },
+      "!": {
+        "speaker": "P",
+        "text": "Có ba nguồn phát. Cho tôi bản đồ các cửa hang phía đông."
+      },
+      "F": {
+        "speaker": "P",
+        "text": "Một khoảng trống trong lưới phòng không là đủ để đàn bay lọt qua."
+      },
+      "R": {
+        "speaker": "B",
+        "text": "Tôi sẽ giữ đội dự bị cạnh Q3N. Anh cho xe dừng trước khi đàn tới."
+      }
+    },
+    "waves": [
+      {
+        "wave": 1,
+        "title": "Cánh đầu tiên",
+        "key": "H23",
+        "x": 310,
+        "z": 200,
+        "height": 11.0,
+        "roster": {
+          "Phun Axit": 4
+        },
+        "adaptive": false,
+        "enemy": "4 Phun Axit",
+        "behavior": "Phun Axit tiến vào tầm từ phía bắc.",
+        "prompt": "Nhấn N, triển khai Pháo Phòng Không ở H23 rồi dừng xe.",
+        "check": "Có pháo phòng không trên H23 và đã bắn hoặc hết mục tiêu bay.",
+        "retry": "Xe phải dừng. Nòng hướng lên trời, không bắn quái đất."
+      },
+      {
+        "wave": 2,
+        "title": "Khoảng trống trên trời",
+        "key": "377,250",
+        "x": 377,
+        "z": 250,
+        "height": 1.0,
+        "roster": {
+          "Phun Axit": 6
+        },
+        "adaptive": false,
+        "enemy": "6 Phun Axit",
+        "behavior": "Tốp thứ hai bay tới Q3N ngoài vùng che của H23.",
+        "prompt": "Đặt khẩu thứ hai ở bãi phía tây mỏ và để nó đứng yên.",
+        "check": "Pháo dừng trong 18 ô quanh bãi, Q3N nằm trong tầm.",
+        "retry": "H23 cách mỏ khoảng 130 ô. Tầm phòng không 105, bãi mới cách mỏ khoảng 47 ô."
+      },
+      {
+        "wave": 3,
+        "title": "Đòn bổ nhào",
+        "key": "Q3N",
+        "x": 420,
+        "z": 268,
+        "height": 0.6666666666666666,
+        "roster": {
+          "Vương Dực": 6
+        },
+        "adaptive": false,
+        "enemy": "6 Vương Dực",
+        "behavior": "Vương Dực chọn quân lẻ.",
+        "prompt": "Đưa lính về vùng phòng không, né sang bên lúc quái mở càng.",
+        "check": "Hạ sáu Vương Dực.",
+        "retry": "Cú kẹp chạm ở giây 0,70. Ra khỏi tầm trước khi càng khép."
+      },
+      {
+        "wave": 4,
+        "title": "Ba vòng tròn",
+        "key": "Q3N",
+        "x": 420,
+        "z": 268,
+        "height": 0.6666666666666666,
+        "roster": {
+          "Mẫu Bào Tử": 3,
+          "Phun Axit": 4
+        },
+        "adaptive": false,
+        "enemy": "3 Mẫu Bào Tử + 4 Phun Axit",
+        "behavior": "Bào tử rơi ba lần cách nhau 0,25 giây.",
+        "prompt": "Tách nhóm sang hai bên khi vòng đầu hiện ra. Chừa khoảng trống quanh mỏ.",
+        "check": "Dọn cả hai tốp.",
+        "retry": "Đừng chạy dọc hàng vòng cảnh báo. Đổi hướng ngang."
+      },
+      {
+        "wave": 5,
+        "title": "Giáp dưới cánh",
+        "key": "H23",
+        "x": 310,
+        "z": 200,
+        "height": 11.0,
+        "roster": {
+          "Boss II": 1,
+          "Vương Dực": 6
+        },
+        "adaptive": false,
+        "enemy": "1 Boss II + 6 Vương Dực",
+        "behavior": "Boss II dưới đất, Vương Dực trên cao.",
+        "prompt": "Giữ pháo phòng không đứng yên. Cho Lính Chống Tăng tập trung vào Boss.",
+        "check": "Hạ Boss II.",
+        "retry": "Không kéo xe phòng không theo Boss."
+      },
+      {
+        "wave": 6,
+        "title": "Mưa axit",
+        "key": "Q3N",
+        "x": 420,
+        "z": 268,
+        "height": 0.6666666666666666,
+        "roster": {
+          "Bọ Mảnh": 14,
+          "Phun Axit": 4
+        },
+        "adaptive": false,
+        "enemy": "14 Bọ Mảnh + 4 Phun Axit",
+        "behavior": "Mưa axit bắt đầu sau cảnh báo 15 giây.",
+        "prompt": "Đưa lính vào vùng Mái Che Tổng Hợp đã dựng sẵn. Theo dõi biểu tượng bảo vệ.",
+        "check": "Dọn đợt, giữ căn cứ mỏ.",
+        "retry": "Sử dụng mái che có sẵn. Không cần nghiên cứu trong lúc mưa."
+      },
+      {
+        "wave": 7,
+        "title": "Tuyến đường khô",
+        "key": "H23",
+        "x": 310,
+        "z": 200,
+        "height": 11.0,
+        "roster": {
+          "Khuyển Thạch": 18,
+          "Cóc Phun": 2
+        },
+        "adaptive": false,
+        "enemy": "18 Khuyển Thạch + 2 Cóc Phun",
+        "behavior": "Khuyển đẩy bộ binh ra mép nước.",
+        "prompt": "Đi theo nền đá đến H23. Chỉ vùng nước thật trên lưới mới gây sát thương.",
+        "check": "Có ít nhất một lính trên cao điểm sau đợt.",
+        "retry": "Lòng sâu không đi qua được. Axit nông lấy 3% máu tối đa mỗi giây."
+      },
+      {
+        "wave": 8,
+        "title": "Giành lại bầu trời",
+        "key": "Q3N",
+        "x": 420,
+        "z": 268,
+        "height": 0.6666666666666666,
+        "roster": {
+          "Mẫu Bào Tử": 4,
+          "Vương Dực": 8
+        },
+        "adaptive": false,
+        "enemy": "4 Mẫu Bào Tử + 8 Vương Dực",
+        "behavior": "Hai hướng bay đánh lệch nhau 10 giây.",
+        "prompt": "Nếu có T21, dùng nó đánh tốp bay sau. Nếu không, đặt phòng không thành hai lớp.",
+        "check": "Không còn quái bay.",
+        "retry": "T07 chỉ bắn mặt đất. Không dùng T07 để chặn đàn bay."
+      },
+      {
+        "wave": 9,
+        "title": "Gọng kìm",
+        "key": "377,250",
+        "x": 377,
+        "z": 250,
+        "height": 1.0,
+        "roster": {
+          "Cự Thạch": 3,
+          "Phun Axit": 5,
+          "Bọ Mảnh": 16
+        },
+        "adaptive": false,
+        "enemy": "3 Cự Thạch + 5 Phun Axit + 16 Bọ Mảnh",
+        "behavior": "Cự Thạch nhắm pháo phòng không, Phun Axit theo sau.",
+        "prompt": "Giữ một khiên và tổ chống tăng bên khẩu thứ hai.",
+        "check": "Có phòng không che Q3N khi hết đợt.",
+        "retry": "Xe bị mất có thể thay thế. Đừng bỏ trống bãi quá lâu."
+      },
+      {
+        "wave": 10,
+        "title": "Người ra lệnh",
+        "key": "Q3N",
+        "x": 420,
+        "z": 268,
+        "height": 0.6666666666666666,
+        "roster": {
+          "Boss III": 1,
+          "Chỉ huy bầy đàn": 1,
+          "Bọ Mảnh": 20,
+          "Vương Dực": 4
+        },
+        "adaptive": false,
+        "enemy": "1 Boss III + 1 Chỉ huy bầy đàn + 20 Bọ Mảnh + 4 Vương Dực",
+        "behavior": "Chỉ huy dẫn bọ đánh lạc hướng. Boss III vào sau 20 giây.",
+        "prompt": "Diệt chỉ huy trước khi bầy chạm tuyến sau. Tranh thủ 2 giây để giải vây.",
+        "check": "Hạ Boss III và chỉ huy.",
+        "retry": "Kéo quân bị bao vây ra trong lúc nhóm bọ đứng yên."
+      },
+      {
+        "wave": 11,
+        "title": "Đổi mục tiêu",
+        "key": "H23",
+        "x": 310,
+        "z": 200,
+        "height": 11.0,
+        "roster": {
+          "Chỉ huy bầy đàn": 1,
+          "Vương Dực": 6,
+          "Mẫu Bào Tử": 3,
+          "Khuyển Thạch": 14
+        },
+        "adaptive": false,
+        "enemy": "1 Chỉ huy bầy đàn + 6 Vương Dực + 3 Mẫu Bào Tử + 14 Khuyển Thạch",
+        "behavior": "Chỉ huy ưu tiên khẩu pháo tách đội.",
+        "prompt": "Đánh chặn đàn bay, giữ một tổ cơ động để cứu pháo.",
+        "check": "Hạ chỉ huy và hộ vệ.",
+        "retry": "Đội nào không thuộc chỉ huy vừa chết vẫn chiến đấu."
+      },
+      {
+        "wave": 12,
+        "title": "Ba nguồn tín hiệu",
+        "key": "Q3N",
+        "x": 420,
+        "z": 268,
+        "height": 0.6666666666666666,
+        "roster": {
+          "Mẫu Bào Tử": 4,
+          "Phun Axit": 6,
+          "Cự Thạch": 2,
+          "Chỉ huy bầy đàn": 1
+        },
+        "adaptive": false,
+        "enemy": "4 Mẫu Bào Tử + 6 Phun Axit + 2 Cự Thạch + 1 Chỉ huy bầy đàn",
+        "behavior": "Đợt hỗn hợp ép ba hướng quanh mỏ.",
+        "prompt": "Tự bố trí hỏa lực theo cả hai tầng. Giữ mỏ đến lúc giải mã xong.",
+        "check": "Căn cứ Nguyên Tinh sống và khu vực sạch quái.",
+        "retry": "Nếu cần nhường H23, ưu tiên rút lực lượng về mỏ."
+      }
+    ]
+  },
+  {
+    "id": "M06",
+    "title": "Miệng vực",
+    "zone": "Hang Ổ",
+    "goal": "Qua L22, giữ H29, phá ba ổ, hạ ba Boss của màn và giữ bãi phóng đến khi hoàn tất đợt 15.",
+    "width": 900,
+    "height": 600,
+    "worldOriginX": 4500,
+    "worldOriginZ": 0,
+    "camera": {
+      "projection": "orthographic",
+      "angle": 50,
+      "zoom": 9,
+      "x": 810,
+      "z": 300
+    },
+    "marks": [
+      {
+        "id": "H27",
+        "kind": "H",
+        "x": 310,
+        "z": 200,
+        "name": "Cao điểm 27",
+        "note": "Cao cấp 2. Nhìn xa, bắn xa hơn.",
+        "r": 26,
+        "worldX": 4810
+      },
+      {
+        "id": "H28",
+        "kind": "H",
+        "x": 315,
+        "z": 400,
+        "name": "Cao điểm 28",
+        "note": "Cao cấp 1. Nhìn xa, bắn xa hơn.",
+        "r": 26,
+        "worldX": 4815
+      },
+      {
+        "id": "H29",
+        "kind": "H",
+        "x": 545,
+        "z": 205,
+        "name": "Cao điểm 29",
+        "note": "Cao cấp 2. Nhìn xa, bắn xa hơn.",
+        "r": 27,
+        "worldX": 5045
+      },
+      {
+        "id": "H30",
+        "kind": "H",
+        "x": 790,
+        "z": 385,
+        "name": "Cao điểm 30",
+        "note": "Cao cấp 1. Nhìn xa, bắn xa hơn.",
+        "r": 26,
+        "worldX": 5290
+      },
+      {
+        "id": "K22",
+        "kind": "K",
+        "x": 175,
+        "z": 86.9,
+        "name": "Khe hẹp",
+        "note": "Đèo bắc. Quái dồn lại khi qua đây.",
+        "r": 14,
+        "worldX": 4675
+      },
+      {
+        "id": "K23",
+        "kind": "K",
+        "x": 175,
+        "z": 334,
+        "name": "Khe hẹp",
+        "note": "Đèo giữa. Quái dồn lại khi qua đây.",
+        "r": 14,
+        "worldX": 4675
+      },
+      {
+        "id": "K24",
+        "kind": "K",
+        "x": 175,
+        "z": 486.8,
+        "name": "Khe hẹp",
+        "note": "Đèo nam. Quái dồn lại khi qua đây.",
+        "r": 14,
+        "worldX": 4675
+      },
+      {
+        "id": "K25",
+        "kind": "K",
+        "x": 630,
+        "z": 124.9,
+        "name": "Khe hẹp",
+        "note": "Đèo bắc. Quái dồn lại khi qua đây.",
+        "r": 14,
+        "worldX": 5130
+      },
+      {
+        "id": "K26",
+        "kind": "K",
+        "x": 630,
+        "z": 275,
+        "name": "Khe hẹp",
+        "note": "Đèo giữa. Quái dồn lại khi qua đây.",
+        "r": 14,
+        "worldX": 5130
+      },
+      {
+        "id": "K27",
+        "kind": "K",
+        "x": 630,
+        "z": 494.4,
+        "name": "Khe hẹp",
+        "note": "Đèo nam. Quái dồn lại khi qua đây.",
+        "r": 14,
+        "worldX": 5130
+      },
+      {
+        "id": "L21",
+        "kind": "L",
+        "x": 479.6999999999998,
+        "z": 124.9,
+        "name": "Cầu dung nham",
+        "note": "Cầu rộng.",
+        "r": 16,
+        "worldX": 4979.7
+      },
+      {
+        "id": "L22",
+        "kind": "L",
+        "x": 516.8000000000002,
+        "z": 292.1,
+        "name": "Cầu dung nham",
+        "note": "Cầu rộng.",
+        "r": 16,
+        "worldX": 5016.8
+      },
+      {
+        "id": "L23",
+        "kind": "L",
+        "x": 487.5,
+        "z": 481.2,
+        "name": "Cầu dung nham",
+        "note": "Cầu rộng.",
+        "r": 16,
+        "worldX": 4987.5
+      },
+      {
+        "id": "L24",
+        "kind": "L",
+        "x": 506.8000000000002,
+        "z": 200,
+        "name": "Cầu dung nham",
+        "note": "Cầu hẹp, xe lớn khó qua.",
+        "r": 9,
+        "worldX": 5006.8
+      },
+      {
+        "id": "A20",
+        "kind": "A",
+        "x": 350,
+        "z": 420,
+        "name": "Hồ axit",
+        "note": "Mất 3% máu tối đa mỗi giây. Giữa hồ không lội được.",
+        "r": 24,
+        "worldX": 4850
+      },
+      {
+        "id": "A21",
+        "kind": "A",
+        "x": 720,
+        "z": 190,
+        "name": "Hồ axit",
+        "note": "Mất 3% máu tối đa mỗi giây. Giữa hồ không lội được.",
+        "r": 30,
+        "worldX": 5220
+      },
+      {
+        "id": "B15",
+        "kind": "B",
+        "x": 260,
+        "z": 190,
+        "name": "Đầm bùn",
+        "note": "Đi chậm 45%, không xây được. Có đảo đất cứng.",
+        "r": 28,
+        "worldX": 4760
+      },
+      {
+        "id": "R12",
+        "kind": "R",
+        "x": 335,
+        "z": 305,
+        "name": "Phố đổ nát",
+        "note": "Bộ binh sau tường đổ giảm 20% sát thương đạn thẳng.",
+        "r": 32,
+        "worldX": 4835
+      },
+      {
+        "id": "N19",
+        "kind": "N",
+        "x": 690,
+        "z": 150,
+        "name": "Ổ quái tiền tiêu",
+        "note": "Phá được. Phá xong quái không sinh ra ở đây nữa, được thưởng tài nguyên.",
+        "r": 16,
+        "worldX": 5190
+      },
+      {
+        "id": "N20",
+        "kind": "N",
+        "x": 850,
+        "z": 300,
+        "name": "Ổ quái tiền tiêu",
+        "note": "Phá được. Phá xong quái không sinh ra ở đây nữa, được thưởng tài nguyên.",
+        "r": 16,
+        "worldX": 5350
+      },
+      {
+        "id": "N21",
+        "kind": "N",
+        "x": 700,
+        "z": 455,
+        "name": "Ổ quái tiền tiêu",
+        "note": "Phá được. Phá xong quái không sinh ra ở đây nữa, được thưởng tài nguyên.",
+        "r": 16,
+        "worldX": 5200
+      },
+      {
+        "id": "M19",
+        "kind": "M",
+        "x": 229,
+        "z": 152,
+        "name": "Mỏ phụ",
+        "note": "Đưa quân vào giữ để đào nhanh hơn (chung trữ lượng của khu).",
+        "r": 12,
+        "worldX": 4729
+      },
+      {
+        "id": "M20",
+        "kind": "M",
+        "x": 561,
+        "z": 442,
+        "name": "Mỏ phụ",
+        "note": "Đưa quân vào giữ để đào nhanh hơn (chung trữ lượng của khu).",
+        "r": 12,
+        "worldX": 5061
+      },
+      {
+        "id": "M21",
+        "kind": "M",
+        "x": 810,
+        "z": 203,
+        "name": "Mỏ phụ",
+        "note": "Đưa quân vào giữ để đào nhanh hơn (chung trữ lượng của khu).",
+        "r": 12,
+        "worldX": 5310
+      },
+      {
+        "id": "Q4T",
+        "kind": "P",
+        "x": 420,
+        "z": 118,
+        "name": "Mỏ Thép khu 4",
+        "note": "Phóng căn cứ tới đây để đào khi mỏ khu trước cạn.",
+        "r": 16,
+        "worldX": 4920
+      },
+      {
+        "id": "Q4N",
+        "kind": "P",
+        "x": 420,
+        "z": 309,
+        "name": "Mỏ Nguyên Tinh khu 4",
+        "note": "Phóng căn cứ tới đây để đào khi mỏ khu trước cạn.",
+        "r": 16,
+        "worldX": 4920
+      },
+      {
+        "id": "Q4P",
+        "kind": "P",
+        "x": 420,
+        "z": 475,
+        "name": "Mỏ Plasma khu 4",
+        "note": "Phóng căn cứ tới đây để đào khi mỏ khu trước cạn.",
+        "r": 16,
+        "worldX": 4920
+      }
+    ],
+    "setup": "Chọn Tướng Pháo binh hoặc Tướng Bộ binh. Một căn cứ bãi phóng, hai đội bộ binh, pháo, phòng không, dự bị và một tổ SM chính quy. Không bắt buộc Titan hay phi cơ.",
+    "fail": "Căn cứ bãi phóng bị phá trước khi hoàn thành nhiệm vụ.",
+    "bonus": "Giữ ít nhất một thành viên tổ SM chính quy ban đầu.",
+    "checkpoint": "Sau đợt 5, 10, 12 và 14",
+    "opening": "Chuyến tàu chở quặng cuối cùng đang nạp động cơ. Phía đông bãi phóng, ba cửa hang thay nhau phát tín hiệu.",
+    "brief": [
+      {
+        "speaker": "B",
+        "text": "Tàu cần một phút để thoát khỏi tầm đàn bay. Nếu rút hết quân bây giờ, chúng sẽ tới bãi trước."
+      },
+      {
+        "speaker": "P",
+        "text": "Ba cửa hang. Anh muốn tôi tập trung hỏa lực vào cửa nào?"
+      },
+      {
+        "speaker": "B",
+        "text": "Cửa nào cũng được, miễn là ta vẫn còn người ở cầu. Để một đội ở lại với tôi."
+      },
+      {
+        "speaker": "P",
+        "text": "Tôi giao quyền điều động cho anh nếu anh dẫn đầu. Nếu tôi chỉ huy, hãy giữ tầm nhìn cho pháo. Chuyến này chỉ có một người phát lệnh."
+      }
+    ],
+    "reports": {
+      "+": {
+        "speaker": "P",
+        "text": "Cả ba nguồn dưới đất đã im. Tàu vượt tầng mây rồi."
+      },
+      "*": {
+        "speaker": "B",
+        "text": "Tôi còn nghe được tín hiệu từ tổ SM đầu tiên. Cho họ lên chuyến thu hồi."
+      },
+      "-": {
+        "speaker": "B",
+        "text": "Tổ SM đầu tiên không còn ai trả lời. Ghi lại vị trí họ giữ đến phút cuối."
+      },
+      "!": {
+        "speaker": "P",
+        "text": "Đợi đã. Trong khoang hàng vừa có ba tiếng gõ. Và máy thu vừa bắt được ba tiếng đáp lại… từ hướng Trái Đất."
+      },
+      "F": {
+        "speaker": "P",
+        "text": "Bãi phóng đã mất. Tôi đã để hỏa lực đi quá xa khỏi con tàu."
+      },
+      "R": {
+        "speaker": "B",
+        "text": "Giữ lại một đội phía sau L22. Đừng để thứ chúng ta đuổi theo quyết định nơi ta phải phòng thủ."
+      }
+    },
+    "waves": [
+      {
+        "wave": 1,
+        "title": "Chọn người chỉ huy",
+        "key": "L22",
+        "x": 516.8000000000002,
+        "z": 292.1,
+        "height": 1.0,
+        "roster": {
+          "Bọ Mảnh": 20,
+          "Khuyển Thạch": 4
+        },
+        "adaptive": false,
+        "enemy": "20 Bọ Mảnh + 4 Khuyển Thạch",
+        "behavior": "Bọ chắn bờ đông.",
+        "prompt": "Chọn một trong hai tướng trước trận. Dùng bộ binh qua L22, giữ lại quân ở bãi phóng.",
+        "check": "Có lính bộ vượt L22 từ tây sang đông.",
+        "retry": "Cả hai tướng xuất hiện trong hội thoại. Chỉ một người cấp nội tại và kỹ năng."
+      },
+      {
+        "wave": 2,
+        "title": "Giữ bàn đạp",
+        "key": "H29",
+        "x": 545,
+        "z": 205,
+        "height": 10.666666666666666,
+        "roster": {
+          "Cự Thạch": 3,
+          "Bọ Mảnh": 16
+        },
+        "adaptive": false,
+        "enemy": "3 Cự Thạch + 16 Bọ Mảnh",
+        "behavior": "Cự Thạch tiến từ bắc xuống.",
+        "prompt": "Đưa quân lên H29 và giữ trong 10 giây.",
+        "check": "Ít nhất một lính giữ đỉnh đủ thời gian.",
+        "retry": "Dùng khiên chắn dốc, cho hỏa lực đứng lùi."
+      },
+      {
+        "wave": 3,
+        "title": "Mệnh lệnh đặc biệt",
+        "key": "H29",
+        "x": 545,
+        "z": 205,
+        "height": 10.666666666666666,
+        "roster": {
+          "Bọ Mảnh": 24,
+          "Cóc Phun": 5
+        },
+        "adaptive": false,
+        "enemy": "24 Bọ Mảnh + 5 Cóc Phun",
+        "behavior": "Địch tụ ở lối ra khỏi khe.",
+        "prompt": "Nhấn F. Tướng Pháo binh pháo kích hộ vệ. Tướng Bộ binh thả Mưa Thép ở bãi trống hợp lệ.",
+        "check": "Dùng chiêu hợp lệ hoặc dọn đợt mà không cần chiêu.",
+        "retry": "Mưa Thép thả một tổ 12 ATLAS và 1 Sĩ Quan SM, ngoài giới hạn quân. Không thả quá gần ổ."
+      },
+      {
+        "wave": 4,
+        "title": "Bảo vệ đường về",
+        "key": "L22",
+        "x": 516.8000000000002,
+        "z": 292.1,
+        "height": 1.0,
+        "roster": {
+          "Khuyển Thạch": 16,
+          "Vương Dực": 6
+        },
+        "adaptive": false,
+        "enemy": "16 Khuyển Thạch + 6 Vương Dực",
+        "behavior": "Địch vòng xe phòng không về cầu.",
+        "prompt": "Đưa dự bị tới L22. Không rút toàn bộ quân đang giữ đỉnh.",
+        "check": "Bãi phóng còn hoạt động.",
+        "retry": "Dùng M chuyển góc nhìn nhanh giữa cầu và bãi."
+      },
+      {
+        "wave": 5,
+        "title": "Phá vòng vây",
+        "key": "H29",
+        "x": 545,
+        "z": 205,
+        "height": 10.666666666666666,
+        "roster": {
+          "Boss II": 1,
+          "Cự Thạch": 3,
+          "Phun Axit": 6
+        },
+        "adaptive": false,
+        "enemy": "1 Boss II + 3 Cự Thạch + 6 Phun Axit",
+        "behavior": "Boss II ép trung lộ, Phun Axit vào hai sườn.",
+        "prompt": "Tách hỏa lực chống đất và chống bay. Canh vùng chết của pháo.",
+        "check": "Hạ Boss II.",
+        "retry": "Không tính sát thương va chạm khoang lên Boss."
+      },
+      {
+        "wave": 6,
+        "title": "Ba cánh cửa",
+        "key": "N19",
+        "x": 690,
+        "z": 150,
+        "height": 0.6666666666666666,
+        "roster": {
+          "Bọ Mảnh": 22,
+          "Cóc Phun": 4
+        },
+        "adaptive": false,
+        "enemy": "22 Bọ Mảnh + 4 Cóc Phun",
+        "behavior": "Mở đồng thời ba ổ. Hộ vệ bảo vệ cửa người chơi tiếp cận đầu tiên.",
+        "prompt": "Chọn N19 phía bắc, N20 phía đông hoặc N21 phía nam. Mốc chỉ là gợi ý.",
+        "check": "Dọn quân hộ vệ. Có thể phá bất kỳ ổ nào từ đây.",
+        "retry": "Không cần đánh N19 trước. Kiểm tra mỏ và đường rút trước khi tiến."
+      },
+      {
+        "wave": 7,
+        "title": "Mũi đánh thứ nhất",
+        "key": "N21",
+        "x": 700,
+        "z": 455,
+        "height": 0.6666666666666666,
+        "roster": {
+          "Khuyển Thạch": 18,
+          "Cự Thạch": 3
+        },
+        "adaptive": false,
+        "enemy": "18 Khuyển Thạch + 3 Cự Thạch",
+        "behavior": "Khuyển vòng ra sau đoàn tiến công.",
+        "prompt": "Phá một ổ bất kỳ và giữ quân dự bị gần cầu.",
+        "check": "Tổng số ổ đã phá đạt ít nhất một.",
+        "retry": "Ổ bị hạ ở đợt 6 vẫn được tính."
+      },
+      {
+        "wave": 8,
+        "title": "Bẻ gãy phản kích",
+        "key": "N20",
+        "x": 850,
+        "z": 300,
+        "height": 0.6666666666666666,
+        "roster": {
+          "Vương Dực": 8,
+          "Mẫu Bào Tử": 4
+        },
+        "adaptive": false,
+        "enemy": "8 Vương Dực + 4 Mẫu Bào Tử",
+        "behavior": "Đàn bay tìm tuyến pháo.",
+        "prompt": "Kéo phòng không đi sau đội tiến công. Dừng xe khi tiếp địch.",
+        "check": "Dọn hết đàn bay.",
+        "retry": "Nếu không có không quân, dùng hai cụm xe phòng không hỗ trợ nhau."
+      },
+      {
+        "wave": 9,
+        "title": "Mũi đánh thứ hai",
+        "key": "N21",
+        "x": 700,
+        "z": 455,
+        "height": 0.6666666666666666,
+        "roster": {
+          "Cự Thạch": 4,
+          "Bọ Mảnh": 18
+        },
+        "adaptive": false,
+        "enemy": "4 Cự Thạch + 18 Bọ Mảnh",
+        "behavior": "Bọ giữ chân lực lượng chính, Cự Thạch đánh bãi.",
+        "prompt": "Đánh ổ thứ hai. Điều dự bị chặn Cự Thạch.",
+        "check": "Tổng số ổ đã phá đạt ít nhất hai.",
+        "retry": "Bất kỳ hai ổ nào cũng hợp lệ."
+      },
+      {
+        "wave": 10,
+        "title": "Tín hiệu đổi nhịp",
+        "key": "H29",
+        "x": 545,
+        "z": 205,
+        "height": 10.666666666666666,
+        "roster": {
+          "Boss III": 1,
+          "Chỉ huy bầy đàn": 1,
+          "Phun Axit": 6,
+          "Khuyển Thạch": 12
+        },
+        "adaptive": false,
+        "enemy": "1 Boss III + 1 Chỉ huy bầy đàn + 6 Phun Axit + 12 Khuyển Thạch",
+        "behavior": "Boss III đến cùng một chỉ huy. Ghi nhận cách bố trí hỏa lực.",
+        "prompt": "Đánh chỉ huy để mở lối rút rồi dồn hỏa lực vào Boss.",
+        "check": "Hạ cả Boss III và chỉ huy.",
+        "retry": "Đợt kế tiếp phản ứng với cách bạn vừa đánh. Thay đổi vị trí trước khi nó tới."
+      },
+      {
+        "wave": 11,
+        "title": "Địch đã học",
+        "key": "H29",
+        "x": 545,
+        "z": 205,
+        "height": 10.666666666666666,
+        "roster": {},
+        "adaptive": true,
+        "enemy": "AUTO · Theo đội hình trước",
+        "behavior": "Chốt thành phần dựa trên 30 giây cuối đợt 10.",
+        "prompt": "Xem dấu hiệu trinh sát. Bổ sung loại quân còn thiếu trước khi đợt mới xuất hiện.",
+        "check": "Dọn nhóm thích nghi thứ nhất.",
+        "retry": "Bầy địch chỉ đổi thành phần giữa các đợt. Có thể đổi đội hình sau khi chúng chốt quân."
+      },
+      {
+        "wave": 12,
+        "title": "Cửa cuối cùng",
+        "key": "N20",
+        "x": 850,
+        "z": 300,
+        "height": 0.6666666666666666,
+        "roster": {
+          "Chỉ huy bầy đàn": 1,
+          "Cóc Phun": 6,
+          "Bọ Mảnh": 20
+        },
+        "adaptive": false,
+        "enemy": "1 Chỉ huy bầy đàn + 6 Cóc Phun + 20 Bọ Mảnh",
+        "behavior": "Hộ vệ tràn từ rìa đông nếu ba cửa đã tắt.",
+        "prompt": "Phá ổ còn lại rồi tập hợp theo hướng bãi phóng.",
+        "check": "Cả N19, N20 và N21 đều đã mất.",
+        "retry": "Mở bản đồ kiểm tra ba cờ mục tiêu, không cần quay lại ổ đã phá."
+      },
+      {
+        "wave": 13,
+        "title": "Đường rút",
+        "key": "L22",
+        "x": 516.8000000000002,
+        "z": 292.1,
+        "height": 1.0,
+        "roster": {},
+        "adaptive": true,
+        "enemy": "AUTO · Theo đội hình trước",
+        "behavior": "Chốt đội hình từ cuối đợt 12. Đánh vào cánh ít hỏa lực.",
+        "prompt": "Vừa rút vừa bọc hậu. Dùng kỹ năng nếu đã hồi.",
+        "check": "Dọn nhóm thích nghi thứ hai.",
+        "retry": "Không cần tiêu diệt quái đúng vị trí đánh dấu."
+      },
+      {
+        "wave": 14,
+        "title": "Khoảng trời cuối",
+        "key": "H29",
+        "x": 545,
+        "z": 205,
+        "height": 10.666666666666666,
+        "roster": {
+          "Chỉ huy bầy đàn": 2,
+          "Vương Dực": 8,
+          "Mẫu Bào Tử": 3,
+          "Bọ Mảnh": 18
+        },
+        "adaptive": false,
+        "enemy": "2 Chỉ huy bầy đàn + 8 Vương Dực + 3 Mẫu Bào Tử + 18 Bọ Mảnh",
+        "behavior": "Hai chỉ huy chia đàn đánh từ hai hướng.",
+        "prompt": "Gọi lực lượng về giữ bãi. Chia nhóm đánh hai chỉ huy.",
+        "check": "Hai chỉ huy đều bị hạ, bãi phóng còn sống.",
+        "retry": "Hạ một chỉ huy chỉ làm tê liệt quân của nó."
+      },
+      {
+        "wave": 15,
+        "title": "Ba nhịp đáp lại",
+        "key": "L22",
+        "x": 516.8000000000002,
+        "z": 292.1,
+        "height": 1.0,
+        "roster": {
+          "Boss IV": 1,
+          "Chỉ huy bầy đàn": 2,
+          "Bọ Mảnh": 24,
+          "Mẫu Bào Tử": 4
+        },
+        "adaptive": false,
+        "enemy": "1 Boss IV + 2 Chỉ huy bầy đàn + 24 Bọ Mảnh + 4 Mẫu Bào Tử",
+        "behavior": "Boss IV vào từ rìa đông. Hai nhóm hộ vệ nhắm bãi phóng. Đếm 60 giây từ lúc Boss xuất hiện.",
+        "prompt": "Giữ bãi phóng, hạ Boss IV và dọn hộ vệ. Không đuổi bọ quá xa.",
+        "check": "Hết 60 giây, Boss IV chết và không còn quân đợt 15.",
+        "retry": "Nếu hết giờ mà Boss còn sống, tiếp tục phòng thủ. Không tự kết thúc trận."
+      }
+    ]
+  }
+]

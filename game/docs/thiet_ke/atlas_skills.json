@@ -1,0 +1,85 @@
+[
+  {
+    "clip": "A_Dot_Kich",
+    "duration": 2.0,
+    "fps": 30,
+    "events": [
+      2,
+      8,
+      14,
+      22,
+      28,
+      34,
+      42,
+      48,
+      54
+    ],
+    "cooldown": 8,
+    "eventTypes": [
+      "fire",
+      "fire",
+      "fire",
+      "fire",
+      "fire",
+      "fire",
+      "fire",
+      "fire",
+      "fire"
+    ],
+    "rangeTiles": 12,
+    "attackMultiplier": 0.65,
+    "moveTiles": 6
+  },
+  {
+    "clip": "S_Bat_Lui",
+    "duration": 0.9333333333333333,
+    "fps": 30,
+    "events": [
+      4
+    ],
+    "cooldown": 11,
+    "eventTypes": [
+      "pulse"
+    ],
+    "radiusTiles": 3,
+    "moveTiles": -4,
+    "attackMultiplier": 0.8,
+    "slow": 0.35,
+    "slowSeconds": 1.5
+  },
+  {
+    "clip": "D_Luu_Dan",
+    "duration": 5.8,
+    "fps": 30,
+    "events": [
+      105,
+      134
+    ],
+    "cooldown": 18,
+    "eventTypes": [
+      "release",
+      "impact"
+    ],
+    "rangeTiles": 10,
+    "radiusTiles": 4,
+    "attackMultiplier": 3.6,
+    "edgeMultiplier": 1.8,
+    "stunSeconds": 1
+  },
+  {
+    "clip": "F_Xuyen_Tuyen",
+    "duration": 4.266666666666667,
+    "fps": 30,
+    "events": [
+      105
+    ],
+    "cooldown": 28,
+    "eventTypes": [
+      "pierce"
+    ],
+    "rangeTiles": 22,
+    "attackMultiplier": 6,
+    "armorIgnore": 0.6,
+    "secondaryMultiplier": 2.4
+  }
+]

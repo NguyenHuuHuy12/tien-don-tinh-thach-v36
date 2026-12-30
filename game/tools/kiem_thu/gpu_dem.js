@@ -1,0 +1,26 @@
+(()=>{const G=window.__GPU={ctx:0,buf:0,tex:0,rb:0,pk:0,pkTex:0,pkBuf:0,prog:0,progMs:0,maxTex:[],log:[],draw:{n:0,v:0,mv:0},up:0};
+const P=WebGL2RenderingContext.prototype,gc=HTMLCanvasElement.prototype.getContext;
+HTMLCanvasElement.prototype.getContext=function(k,...a){const c=gc.call(this,k,...a);if(/webgl/.test(k)&&c&&!c.__d){c.__d=1;G.ctx++;c.canvas.addEventListener('webglcontextlost',()=>G.log.push('mat ngu canh'))}return c};
+const BS=new Map(),TS=new Map(),RS=new Map(),bd=new Map();let tb=new Map(),unit=0,rbb=null;
+const pk=()=>{const s=G.buf+G.tex+G.rb;s>G.pk&&(G.pk=s,G.pkTex=G.tex,G.pkBuf=G.buf)};
+const w=(n,f)=>{const o=P[n];P[n]=function(...a){const r=o.apply(this,a);try{f.call(this,a,r)}catch(e){G.log.push(n+':'+e.message)}return r}};
+w('bindBuffer',a=>bd.set(a[0],a[1]));w('bindVertexArray',a=>bd.delete(34963));
+w('bufferData',a=>{const b=bd.get(a[0]);if(!b)return;const n=typeof a[1]==='number'?a[1]:(a[1]?.byteLength||0);G.buf+=n-(BS.get(b)||0);BS.set(b,n);G.up+=typeof a[1]==='number'?0:n;pk()});
+w('deleteBuffer',a=>{G.buf-=BS.get(a[0])||0;BS.delete(a[0])});
+w('activeTexture',a=>unit=a[0]);w('bindTexture',a=>{const m=tb.get(unit)||{};m[a[0]]=a[1];tb.set(unit,m)});
+const cur=t=>{const m=tb.get(unit)||{};const k=(t>=34069&&t<=34074)?34067:t;return m[k]};
+const bpp={0x8058:4,0x8C43:4,0x881A:8,0x8814:16,0x8229:1,0x822B:2,0x822D:2,0x822E:4,0x8C3A:4,0x8051:3,0x8C41:3,0x1908:4,0x1907:3,0x88F0:4,0x81A6:4,0x8CAC:4,0x81A5:2,0x8230:8,0x823B:0,0x8D7C:4,0x8232:1,0x822F:4,0x881B:6,0x8815:12,0x8d62:2,0x8056:2,0x8057:2};
+const add=(t,n,s)=>{if(!t)return;const o=TS.get(t)||{n:0,s:''};o.n+=n;o.s=s||o.s;TS.set(t,o);G.tex+=n;pk()};
+w('texStorage2D',a=>{let n=0,W=a[3],H=a[4];for(let i=0;i<a[1];i++){n+=W*H*(bpp[a[2]]||4);W=Math.max(1,W>>1);H=Math.max(1,H>>1)}add(cur(a[0]),n*(a[0]===34067?6:1),a[3]+'x'+a[4]+' f'+a[2].toString(16)+' mip'+a[1])});
+w('texStorage3D',a=>{let n=0,W=a[3],H=a[4];for(let i=0;i<a[1];i++){n+=W*H*a[5]*(bpp[a[2]]||4);W=Math.max(1,W>>1);H=Math.max(1,H>>1)}add(cur(a[0]),n,a[3]+'x'+a[4]+'x'+a[5]+' f'+a[2].toString(16)+' mip'+a[1])});
+w('texImage2D',a=>{let W,H;if(a.length>=9){W=a[3];H=a[4]}else{const s=a[5];W=s.width||s.videoWidth;H=s.height||s.videoHeight}const t=cur(a[0]);const o=TS.get(t);if(o&&a[1]===0&&a[0]===3553){G.tex-=o.n;o.n=0;o.mip=0}add(t,W*H*(bpp[a[2]]||4),W+'x'+H+' ti'+a[2].toString(16))});
+w('generateMipmap',a=>{const t=cur(a[0]),o=TS.get(t);o&&/ ti/.test(o.s)&&!o.mip&&(o.mip=1,add(t,o.n/3,o.s+'+mip'))});
+w('deleteTexture',a=>{const o=TS.get(a[0]);o&&(G.tex-=o.n,TS.delete(a[0]))});
+w('bindRenderbuffer',a=>rbb=a[1]);const rs=(n)=>{G.rb+=n-(RS.get(rbb)||0);RS.set(rbb,n);pk()};
+w('renderbufferStorage',a=>rs(a[2]*a[3]*(bpp[a[1]]||4)));w('renderbufferStorageMultisample',a=>{rbb.__s=a.slice(1).join(',');rs(a[1]*a[3]*a[4]*(bpp[a[2]]||4))});w('deleteRenderbuffer',a=>{G.rb-=RS.get(a[0])||0;RS.delete(a[0])});
+const lk=P.linkProgram;P.linkProgram=function(p){G.prog++;return lk.call(this,p)};
+for(const [n,c,i] of [['drawElements',1,0],['drawArrays',2,0],['drawElementsInstanced',1,4],['drawArraysInstanced',2,3]])w(n,a=>{const v=a[c]*(i?a[i]:1);G.draw.n++;G.draw.v+=v;v>G.draw.mv&&(G.draw.mv=v)});
+G.rbs=()=>[...RS.entries()].map(([b,n])=>(n/1048576).toFixed(1)+' '+(b&&b.__s)).filter(x=>!/^0.0/.test(x));G.top=(k=25)=>[...TS.values()].sort((a,b)=>b.n-a.n).slice(0,k).map(o=>(o.n/1048576).toFixed(1)+'MB '+o.s);
+G.topB=(k=12)=>[...BS.values()].sort((a,b)=>b-a).slice(0,k).map(n=>(n/1048576).toFixed(1));
+G.tk=()=>({rbs:G.rbs(),ctx:G.ctx,tong:Math.round((G.buf+G.tex+G.rb)/1048576),tex:Math.round(G.tex/1048576),buf:Math.round(G.buf/1048576),rb:Math.round(G.rb/1048576),dinh:Math.round(G.pk/1048576),nTex:TS.size,nBuf:BS.size,prog:G.prog,log:G.log.slice(0,5)});
+})()

@@ -1,0 +1,922 @@
+{
+  "labels": [
+    "Lính thường",
+    "Pháo và tên lửa",
+    "Xe khác",
+    "Trụ",
+    "Nguồn sửa",
+    "% pháo",
+    "% xe",
+    "% trụ",
+    "Xe phòng không",
+    "Mìn bị chặn",
+    "Mìn phóng",
+    "Chết do đòn vùng"
+  ],
+  "M": [
+    [
+      "Vương Thạch",
+      "65",
+      "Nghi binh đổi cánh",
+      "Khi có hai lối tiếp cận, phái một nhóm Giáp Trùng và Bọ Mảnh thăm dò lối gần. Nếu ít nhất hai nòng súng quay sang đó, cho quân nhanh đánh vào trạm sửa hoặc trận địa pháo bên kia. Giữ một phần năm quân ở cửa khe.",
+      "Sau 4 giây không ai đổi hướng bắn, thu hồi quân nhử và dồn chủ lực vào lối ít tổn thất. Chỉ có một lối thì qua khe theo đợt, tỏa sang hai mép ngay khi đủ chỗ.",
+      "Giữ một đội dự bị cạnh pháo. Đừng điều cả đội hình theo tốp Bọ đầu tiên."
+    ],
+    [
+      "Não Vực",
+      "45",
+      "Chờ sóng rồi vồ",
+      "Khi ít nhất ba lính thường có thể bị choáng cùng lúc, cho Khuyển dừng sau vật che. Sau cảnh báo 1,5 giây, chỉ lao nếu có mục tiêu thực sự bị choáng và tới kịp trước khi hết hiệu ứng. Ưu tiên Thợ Sửa Chữa rồi Bắn Tỉa.",
+      "Nếu lính tản ra, miễn nhiễm hoặc còn quá ít thời gian, giữ Khuyển. Gai Bắn đổi sang lính lẻ. Chờ đợt làm chậm hoặc tước vũ khí có hiệu lực mới thử lại.",
+      "Tách Thợ Sửa Chữa khỏi cụm xạ thủ và để Vệ Binh Khiên chặn cú nhảy."
+    ],
+    [
+      "Liệp Giáp Thạch",
+      "40",
+      "Kéo xe vào ổ phục kích",
+      "Chọn xe pháo hoặc xe tên lửa có đường móc thông. Trước khi phóng lao, để trống hành lang kéo, xếp quân hai bên điểm xe sẽ dừng. Khi xe thực sự bị kéo, khóa xe trong 5 giây.",
+      "Nếu mục tiêu khuất sau đá hoặc lao trượt, hủy vây ngay. Không cho Bọ Nổ chạy ngược lên trận địa pháo. Lùi sau Giáp Trùng trong lúc chờ móc.",
+      "Đưa xe khuất sau đá trong 1,2 giây báo lao. Dùng xe tăng giữ bên sườn."
+    ],
+    [
+      "Địa Long",
+      "45",
+      "Chia đôi hậu tuyến",
+      "Chọn vị trí sau hàng chắn, cạnh pháo hoặc đội sửa chữa. Trước khi lặn, giao quân mặt đất giữ chân tuyến trước. Khi trồi lên, chia Bọ từ cửa hầm thành hai cặp đánh hai mục tiêu khác nhau.",
+      "Nếu người chơi rời vòng báo, chiếm khoảng trống vừa bỏ lại. Nếu hầm bị phá, dừng kế hoạch tiếp viện, gom quân còn sống về lối nối với mặt trận chính.",
+      "Đưa pháo ra khỏi vòng đất rung, giữ hỏa lực gần cửa hầm. Phá hầm sẽ chặn các đợt Bọ sau."
+    ],
+    [
+      "Thiên Não Thạch",
+      "50",
+      "Đổi tuyến dưới khiên",
+      "Khi mũi đầu sắp vào tầm trụ, chọn tối đa 6 đồng minh hợp lệ trong 35 ô. Ưu tiên con đang chịu hỏa lực và con sắp dùng kỹ năng quan trọng. Quân nhận khiên đi trước, quân chưa có khiên chờ lệch phía sau.",
+      "Khi còn 2 giây khiên hoặc khiên vỡ, đổi chỗ từng con bị thương với Giáp Trùng dự bị. Không gọi cả hàng quay đầu nếu lối hẹp.",
+      "Đổi hỏa lực sang cánh chưa nhận khiên hoặc dùng phòng không bắn Thiên Não."
+    ],
+    [
+      "Bào Tử Pháo",
+      "50",
+      "Thử lưới phòng không",
+      "Phóng 6 mìn vào mục tiêu giá trị. Dơi chờ ở mép vùng nguy hiểm. Nếu ít nhất 3 quả lọt qua và còn mục tiêu, cho Phi Thạch đánh cùng góc. Dơi chuyển sang săn lính ở rìa.",
+      "Nếu mỗi loạt có ít nhất 4 quả bị chặn trong hai loạt liên tiếp, chọn hướng khác xa phòng không đã lộ. Nếu mọi hướng đều bị khóa, giữ quân bay và giao quân bộ đánh phòng không.",
+      "Đặt phòng không lệch hai cánh, giữ một khẩu dự bị cho hướng thứ hai."
+    ],
+    [
+      "Hỏa Độc Thạch",
+      "35",
+      "Dồn quân vào góc phun",
+      "Chọn một cụm bộ binh cạnh đá hoặc lối rút hẹp. Cho một cánh áp sát, cố ý để hở phía dẫn vào góc phun. Khi lính đi vào, khóa hướng, báo trước 1 giây rồi phun trong 4 giây.",
+      "Nếu đối phương thoát ngang, không đuổi theo giữa lúc phun. Cánh chặn lùi lại, Gai Bắn chuyển sang đích lẻ. Đợt sau đổi bên ép.",
+      "Thoát vuông góc với hướng phun ngay khi thấy cảnh báo. Xe bọc giáp giữ cánh trống."
+    ],
+    [
+      "Sơn Hoàng Thạch",
+      "70",
+      "Vây thành từng lớp",
+      "Chọn cụm trụ có trạm sửa phía sau. Dùng axit ép đội sửa rời vị trí. Chờ trạm bị cô lập hoặc trụ ngừng bắn mới đẩy Cự Thạch lên. Giữ lính nhỏ để tràn qua khoảng hở.",
+      "Khi chân vỡ ở dưới 75% máu, rút ngắn mặt trận. Khi mất túi sinh sản dưới 50%, giữ Tổ Mẹ sau tuyến. Mất cơ quan phóng thì bỏ lệnh chờ bão, dùng đòn giẫm bảo vệ sườn.",
+      "Dời đội sửa khỏi vùng axit, đổi góc bắn sau mỗi đợt. Hạ Tế Tinh khi Titan đã chậm."
+    ]
+  ],
+  "R": [
+    [
+      "Thăm dò từng tốp nhỏ, rút khi trụ quay nòng",
+      "Vòng cánh đối diện, nhảy vào thợ sửa lộ ra",
+      "Phun vào hàng chắn đang quay về mũi nhử",
+      "Bay qua vách đá tiếp cận xạ thủ lẻ khi phòng không bận",
+      "Đợi cánh chính mở rồi đập trụ đầu tiên",
+      "Dẫn đợt hai qua cửa rộng, giữ Bọ con ở sườn yếu",
+      "Giữ sau đá đến khi trụ đổi mục tiêu",
+      "Dẫn mũi nhử và lùi khi hỏa lực tập trung",
+      "Bắn lính chống tăng đang nhắm quân nặng",
+      "Đi cùng mũi chính, ưu tiên giữ Giáp Trùng sống",
+      "Đặt phía sau ngã rẽ để Bọ con bù vào cánh thiếu",
+      "Ném bom nhóm quân dự bị đang chuyển cánh"
+    ],
+    [
+      "Bám mép đội hình để lính khó tản về một phía",
+      "Nhảy vào lính bị choáng còn đủ thời gian tiếp cận",
+      "Canh lúc choáng có hiệu lực mới phun vào cụm",
+      "Đánh lính bắn tỉa vừa mất khả năng bắn",
+      "Đập hàng chắn khi hỏa lực sau lưng bị khóa",
+      "Giữ chân nhóm hộ vệ ngoài vòng choáng",
+      "Chỉ lao nếu cụm bị choáng còn ít nhất ba lính sát nhau",
+      "Che Não Vực trong thời gian niệm",
+      "Bắn nốt lính thoát khỏi mép vùng nhiễu",
+      "Theo sau hàng chắn, giữ Não Vực trong vùng hồi nếu an toàn",
+      "Đẻ Bọ ở mép giao tranh để quấy rối lính tản ra",
+      "Thả bom vào cụm bị khống chế còn đứng yên"
+    ],
+    [
+      "Chặn lính hộ tống, tránh đường lao",
+      "Vồ thợ sửa chạy theo xe",
+      "Phun vào nhóm hộ tống quanh điểm kéo",
+      "Đánh lính chống tăng bọc hậu",
+      "Chờ bên điểm dừng rồi đập xe",
+      "Đứng bên kia điểm dừng, ép quân cứu viện",
+      "Chờ xe dừng hẳn mới lao từng con",
+      "Giữ hai mép đường kéo, chừa giữa trống",
+      "Bắn thợ sửa từ ngoài vòng cận chiến",
+      "Giữ máu cho Liệp Giáp lúc chờ hồi lao",
+      "Cho Bọ con bám tuyến tiếp viện của xe",
+      "Ném bom nhóm giải cứu, bỏ qua xe đã chắc chết"
+    ],
+    [
+      "Mỗi lứa bốn con chia đôi, hai bám pháo và hai bám thợ sửa",
+      "Vòng theo lối đi bộ đến phía quân người rút",
+      "Phun vào quân quay về cứu hậu tuyến",
+      "Vượt địa hình đến cửa hầm lúc Địa Long trồi",
+      "Ghìm Vệ Binh Khiên ở chính diện",
+      "Dồn sức đánh trụ khi quân người quay đầu",
+      "Đợi bộ binh tập trung diệt hầm rồi tiếp cận từ mặt đất",
+      "Đứng giữ lối nối hai tuyến, tránh che cửa hầm",
+      "Bắn lính đang tập trung bắn Bọ mới sinh",
+      "Bám nhóm mặt đất, không đuổi theo Địa Long dưới đất",
+      "Sinh thêm Bọ ở chính diện tạo sức ép cùng lúc",
+      "Đánh bom vị trí pháo vừa di chuyển tới nếu đã thấy"
+    ],
+    [
+      "Đi sau quân có khiên, tản hai phía khi qua khe",
+      "Đợi loạt đạn đầu trúng khiên rồi nhảy qua tuyến",
+      "Phun qua khoảng trống giữa hai quân nặng",
+      "Bay lệch hướng Thiên Não để chia hỏa lực",
+      "Nhận khiên khi áp sát trụ rồi đập",
+      "Tiến theo Cự Thạch, thay vị trí khi Cự rút",
+      "Không chiếm suất khiên, theo sau đợt đầu",
+      "Luân phiên chắn trước khiên sắp vỡ",
+      "Bắn nhóm đang tập trung phá khiên",
+      "Hồi máu cho quân vừa rút sau lớp chắn",
+      "Ở cuối hàng, chỉ tiến khi có vị trí được che",
+      "Đánh phòng không đã lộ khi có góc an toàn"
+    ],
+    [
+      "Rải quanh trận địa để chặn cận chiến",
+      "Đón quân đột kích từ hông",
+      "Phun vào lính áp sát Bào Tử Pháo",
+      "Chờ kết quả đánh chặn rồi đi vòng từ bên ít đạn",
+      "Đập phòng không nếu có đường tiếp cận",
+      "Giữ khoảng giữa trận địa và quân phản kích",
+      "Nấp sau Giáp Trùng, chặn nhóm đột kích",
+      "Bố trí vòng cung hướng về nơi có quân người",
+      "Bắn lính chống tăng đe dọa pháo",
+      "Đứng lệch trận địa, tránh cùng trúng một quả pháo",
+      "Dùng Bọ con canh lối vào trận địa",
+      "Theo hướng mìn lọt qua để ném bom mục tiêu ưu tiên"
+    ],
+    [
+      "Ép một mép, chừa lối chạy vào vùng phun",
+      "Chặn đầu bên kia sau khi lính đổi hướng",
+      "Phun phía sau nhóm lính đang bị ép",
+      "Đuổi lính đã thoát khỏi hai cánh",
+      "Đập Vệ Binh Khiên cản hướng phun",
+      "Giữ đầu khe để ngăn viện quân",
+      "Canh lối thoát cuối đợt phun",
+      "Che sườn Hỏa Độc trong bốn giây phun",
+      "Bắn từng lính tách khỏi vùng cháy",
+      "Bám sau sườn phun, tránh tuyến bắn trực tiếp",
+      "Cho Bọ con thay nhóm ép bị thiệt hại",
+      "Đánh vào vị trí tập hợp lại ngoài vùng phun"
+    ],
+    [
+      "Qua khe theo tốp khi trụ đầu bị hạ",
+      "Vòng sau nhắm thợ sửa rời vùng axit",
+      "Phun vào đám quân giữ chân Titan",
+      "Bám theo pháo rút khỏi vùng bão khi an toàn",
+      "Phá trụ ngoài sau loạt axit",
+      "Giữ cánh đối diện để Titan không bị bao vây",
+      "Lao vào cụm quân sửa trụ, chia lần tránh phí",
+      "Chặn quân cận chiến nhắm sườn Titan",
+      "Bắn lính chống tăng trước khi bắn lính thường",
+      "Giữ Titan trong vùng hồi khi máu giảm, đứng lệch góc pháo",
+      "Duy trì quân bổ sung khi Titan mất túi sinh sản",
+      "Ném bom tuyến tiếp viện phía sau cụm công sự"
+    ]
+  ],
+  "A": [
+    "Bọ Mảnh",
+    "Khuyển Thạch",
+    "Cóc Phun",
+    "Dơi Tinh Thể",
+    "Cự Thạch",
+    "Chúa Tinh Thạch",
+    "Bọ Nổ",
+    "Giáp Trùng",
+    "Gai Bắn",
+    "Tế Tinh",
+    "Tổ Mẹ",
+    "Phi Thạch"
+  ],
+  "P": [
+    [
+      "7 Nhử xạ thủ quay về trái",
+      "2 Phun vào đội hình vừa xoay",
+      "1 Nhảy từ phải vào tổ bắn tỉa",
+      "Không ai quay nòng sau 4 giây → đổi mũi nhử thành hàng chắn, giữ Khuyển bên phải."
+    ],
+    [
+      "0 Chạy hai đợt cách nhau để lộ điểm đạn rơi",
+      "1 Men góc khuất vào tầm chết của pháo",
+      "3 Bay đến xe tên lửa đang nạp",
+      "Nếu lối vòng bị chặn → đổi sang đánh trạm quan sát gần nhất đã thấy."
+    ],
+    [
+      "7 Cản xe dẫn đầu tại chỗ hẹp",
+      "8 Bắn thợ sửa sau xe",
+      "4 Đập chiếc xe bị tách xa nhất",
+      "Xe lùi đồng loạt → chiếm khe, cấm truy đuổi qua hỏa tuyến."
+    ],
+    [
+      "4 Đánh trụ ngoài cùng làm mồi",
+      "9 Duy trì hồi máu sau Cự",
+      "6 Chia hai lượt đánh trạm sửa khi trụ chuyển đích",
+      "Trụ không đổi đích → chuyển Bọ Nổ sang hỏa điểm ngoài cùng."
+    ],
+    [
+      "7 Ép một cạnh vùng phòng không",
+      "1 Đánh xe phòng không gần mép",
+      "8 Cắt lính hộ tống đang ngắm Khuyển",
+      "Xe được che kín → đổi mục tiêu sang lính chống tăng, giữ Dơi ngoài vùng bắn."
+    ],
+    [
+      "0 Tách tốp thăm dò hai mép vùng nổ",
+      "10 Bổ sung Bọ bên mép ít tổn thất",
+      "1 Đâm sâu sau loạt đạn",
+      "Hai mép đều bị phủ → giữ dự bị, buộc đối phương bắn từng đợt nhỏ."
+    ],
+    [
+      "7 Che lúc niệm",
+      "1 Vồ lính trúng choáng",
+      "6 Chỉ lao khi còn ba lính sát nhau",
+      "Nếu choáng trượt → cho Khuyển giữ lối rút và thu Bọ Nổ về sau Giáp."
+    ],
+    [
+      "0 Buộc quân bảo vệ lộ vị trí",
+      "1 Chờ pháo bị tước vũ khí rồi áp sát",
+      "8 Hạ lính sửa pháo",
+      "Nếu pháo miễn nhiễm → khóa đội hộ tống, Khuyển chuyển sang lính lẻ."
+    ],
+    [
+      "7 Chia xe đầu khỏi xe cuối",
+      "4 Đập xe bị tước vũ khí",
+      "2 Phun vào thợ sửa bên cạnh",
+      "Nếu tước vũ khí hụt → làm chậm nhịp bắn của cụm xe, lệnh cho Cự lùi sau Giáp."
+    ],
+    [
+      "7 Dụ trụ chọn mục tiêu",
+      "6 Đánh trụ bị nhiễu",
+      "8 Ngăn thợ sửa tới cứu",
+      "Không có trụ bị vô hiệu → ngừng đợt nổ, tập trung vào lính bảo vệ."
+    ],
+    [
+      "8 Bắn xạ thủ phòng không",
+      "1 Lao vào xe khi bị gây nhiễu",
+      "7 Giữ đường vào cho Khuyển",
+      "Nếu chỉ làm choáng được người → không thả quân bay, gọi Giáp giữ sườn."
+    ],
+    [
+      "7 Dẫn dụ loạt sát thương đầu",
+      "2 Bắn cụm phun lửa bị áp chế",
+      "1 Vồ đơn vị yếu nhất trong vùng nhiễu",
+      "Kẻ địch tản ra → cho Cóc bám mép an toàn và Khuyển đón lính lẻ."
+    ],
+    [
+      "7 Đẩy hàng chắn ra khỏi đường lao",
+      "2 Phun vào cụm hộ tống",
+      "6 Nổ khi đội cứu hộ tụ lại",
+      "Không thấy xe → giữ móc, đổi hẳn sang cắt đội sửa."
+    ],
+    [
+      "7 Che hai bên trục kéo",
+      "4 Chờ điểm xe pháo rơi rồi đập",
+      "1 Khóa đường tới của thợ sửa",
+      "Móc trượt → bỏ điểm phục kích, đổi góc qua vật che."
+    ],
+    [
+      "4 Đứng tại điểm dừng xe",
+      "6 Nổ lần lượt khi xe tới",
+      "8 Bắn thợ sửa từ mép ngoài",
+      "Xe mục tiêu chết sớm → hủy lượt nổ còn lại, ra lệnh giữ góc kéo kế tiếp."
+    ],
+    [
+      "7 Giữ sườn tránh trụ bắn ngang",
+      "8 Bắn đội sửa trụ",
+      "4 Đập trụ mép ngoài",
+      "Nếu xe phòng vệ không rời trụ → bỏ phục kích, chỉ phá công trình từ một phía."
+    ],
+    [
+      "1 Lùa xe phòng không ra khỏi vật che",
+      "7 Chặn hộ tống",
+      "6 Chờ xe bị kéo mới nổ",
+      "Nếu phòng không cố định hoặc ngoài tầm → lệnh Khuyển đánh quân canh sườn."
+    ],
+    [
+      "7 Tiến hàng thưa dọc mép vùng cháy",
+      "8 Bắn lính yểm trợ",
+      "4 Đập xe phun lửa bị móc khỏi cụm",
+      "Nếu đường kéo cắt vùng nổ → chuyển cả ổ phục kích sang góc khác."
+    ],
+    [
+      "7 Giữ chân hàng đầu",
+      "2 Bắn lính quay về diệt hầm",
+      "6 Chờ lính tụ quanh hầm rồi nổ",
+      "Người chơi bỏ hầm → ra lệnh Bọ con đánh đội sửa thay vì canh cửa."
+    ],
+    [
+      "4 Đánh chắn phía trước",
+      "3 Bay tới khi đất rung",
+      "1 Chặn đường rút từ cao điểm",
+      "Pháo đã rời đi → đổi Dơi sang bám dấu xe, Khuyển giữ chân dốc."
+    ],
+    [
+      "7 Ngăn xe quay lại",
+      "8 Bắn thợ sửa phía sau xe",
+      "6 Chặn chỗ xe dồn khi tránh vòng trồi",
+      "Nếu xe tách rộng → chọn một xe tụt sau, không chia quân đuổi cả đoàn."
+    ],
+    [
+      "4 Giữ trụ ngoài bận rộn",
+      "10 Sinh Bọ ép mặt trước",
+      "1 Cắt tiếp viện chạy về cửa hầm",
+      "Nếu hầm mất → lệnh Khuyển rút về mũi Cự, giữ Bọ con sống sót đánh trạm sửa."
+    ],
+    [
+      "7 Bảo vệ lối tiếp cận mặt đất",
+      "1 Khóa xe phòng không bên cạnh điểm trồi",
+      "8 Hạ nhóm quân che xe",
+      "Nếu xe chạy khỏi cửa hầm → chuyển sang trạm quan sát gần đó, không đuổi theo."
+    ],
+    [
+      "0 Dụ bắn về phía trước",
+      "1 Chặn sau lưng nguồn sát thương",
+      "2 Phun khi lính quay về hỗ trợ",
+      "Nếu cả hai đầu bị phủ lửa → ra lệnh dạt hai mép, dừng tiếp cận cửa hầm."
+    ],
+    [
+      "7 Nhận khiên đón loạt đầu",
+      "2 Phun từ góc lệch",
+      "9 Hồi cho hàng chắn vừa đổi chỗ",
+      "Khiên tan trước lúc Cóc vào tầm → đổi sang giữ sau vật che, không cấp khiên cho Bọ."
+    ],
+    [
+      "7 Nhận khiên chia hai hướng",
+      "3 Bay vào khi pháo đang nạp",
+      "1 Lao sát chân pháo sau loạt đầu",
+      "Có phòng không khai hỏa → thu Dơi ngay, chuyển suất khiên kế cho Khuyển."
+    ],
+    [
+      "4 Nhận khiên trước lúc giáp mặt",
+      "9 Bám lệch sau Cự",
+      "8 Bắn kíp sửa xe",
+      "Khiên vỡ quá sớm → Cự giữ góc khuất, Gai ngăn truy kích."
+    ],
+    [
+      "4 Đi trước khi có khiên",
+      "7 Thay vị trí Cự khi khiên sắp hết",
+      "9 Hồi từng tuyến vừa rút",
+      "Nếu không có chỗ đổi hàng → ra lệnh tách về hai mép ngoài tầm trụ, tránh quay đầu trong khe."
+    ],
+    [
+      "7 Chịu hỏa lực mặt đất",
+      "1 Vồ phòng không đang bận",
+      "8 Bắn lính canh xe",
+      "Nếu bản thân Thiên Não bị bắn → lùi khỏi vùng nguy hiểm, giao quyền giữ đất cho Giáp theo lệnh cũ."
+    ],
+    [
+      "7 Nhận khiên tiến từng con",
+      "9 Đứng ngoài tâm nổ để hồi máu",
+      "1 Vượt khoảng trống sau loạt đạn",
+      "Một vụ nổ làm vỡ nhiều khiên → tăng khoảng cách giữa hai đợt, dừng thay quân đồng loạt."
+    ],
+    [
+      "2 Phun vào lính dồn né mìn",
+      "8 Bắn những người quay lại",
+      "11 Ném bom nơi mìn đã lọt",
+      "Nếu mìn bị chặn → cho Phi Thạch giữ ngoài, dùng Cóc bắn nhóm đánh chặn."
+    ],
+    [
+      "7 Giữ sườn trận địa",
+      "3 Bám theo xe pháo lùi",
+      "11 Ném bom điểm xe dừng",
+      "Nếu xe tản ra → đánh một xe xa phòng không nhất bằng mìn, Dơi không truy vượt vùng an toàn."
+    ],
+    [
+      "8 Bắn đội sửa",
+      "6 Phục kích xe đang né mìn",
+      "7 Cản xe phản kích trận địa",
+      "Nếu xe xông thẳng → Bọ Nổ giữ sát vòng bảo vệ, mìn nhắm xe đi đầu."
+    ],
+    [
+      "4 Ghìm trụ ở rìa",
+      "9 Giữ Cự sống qua loạt bắn",
+      "11 Ném bom cụm trạm sửa mìn đã lọt",
+      "Hai loạt bị chặn → rút Phi, lệnh Cự đổi sang xe phòng không gần nhất nếu tới được."
+    ],
+    [
+      "7 Mở đường mặt đất",
+      "1 Săn khẩu phòng không lộ vị trí",
+      "8 Bắn quân hộ tống",
+      "Mất trên nửa Khuyển trước lúc chạm xe → bỏ góc này, chuyển hướng loạt mìn sau."
+    ],
+    [
+      "3 Bay vòng ngoài vùng cháy nếu an toàn",
+      "11 Đánh nguồn sát thương từ góc khác",
+      "7 Giữ hành lang lùi cho pháo",
+      "Nếu phòng không xuất hiện → thu cả hai nhóm bay, đổi Giáp sang che rút."
+    ],
+    [
+      "0 Ép trái",
+      "1 Chặn lối quay phải",
+      "6 Nổ ở cuối lối thoát sau khi phun",
+      "Nếu lính chạy ngang → hủy chặn, xoay phía ép cho lần phun sau."
+    ],
+    [
+      "7 Che đường tới kíp pháo",
+      "1 Cắt đường hộ tống",
+      "2 Ép lính canh rời vật che",
+      "Pháo đã lùi → không truy xe, giữ chân dốc và đốt đội tiếp viện."
+    ],
+    [
+      "4 Tách xe đầu",
+      "8 Bắn lính chống tăng",
+      "1 Đuổi thợ sửa chạy khỏi góc phun",
+      "Nếu chỉ còn xe → dẫn Cự đánh chiếc gần nhất, giữ Khuyển dự bị."
+    ],
+    [
+      "7 Che sườn lúc phun",
+      "2 Ép đội sửa ra khỏi sau trụ",
+      "6 Chặn lối họ rút",
+      "Nếu không có lính sửa → tập trung Bọ Nổ vào trụ đã mất máu."
+    ],
+    [
+      "7 Che đường dẫn tới phòng không",
+      "0 Ép nhóm bảo vệ về một phía",
+      "1 Đánh xe sau khi lính vệ bị dồn",
+      "Nếu hai xe yểm trợ chéo → chọn một cạnh, không luồn giữa hai xe."
+    ],
+    [
+      "8 Đánh lính giữ mép",
+      "2 Phun ép họ rời chỗ",
+      "7 Chắn góc an toàn cho Hỏa Độc",
+      "Nếu mép cũng bị phủ lửa → lùi hẳn, chọn lối ép mới sau đợt phun."
+    ],
+    [
+      "7 Giữ chân bộ binh ở mép axit",
+      "2 Phun nơi bộ binh né bão",
+      "1 Truy đội sửa đã tách cụm",
+      "Nếu lính tản xa → chuyển sang ép trụ, không truy người lẻ."
+    ],
+    [
+      "9 Duy trì hồi máu cho Titan",
+      "1 Đánh pháo vừa di chuyển",
+      "3 Quấy xe tên lửa đang nạp",
+      "Nếu có phòng không mạnh → giữ Dơi, dùng bão đánh trận địa đã thấy."
+    ],
+    [
+      "4 Ghìm nhóm xe phía trước",
+      "8 Cắt thợ sửa xe",
+      "6 Lao vào điểm xe dồn né axit",
+      "Nếu xe tách xa → giữ Bọ Nổ ở chân Titan chống xe lao vào."
+    ],
+    [
+      "4 Đập trụ bị axit cô lập",
+      "9 Hồi mũi chịu đạn",
+      "10 Tạo Bọ cho khoảng trống vừa mở",
+      "Nếu trụ được sửa nhanh → ngừng đập nhiều trụ, chuyển toàn bộ áp lực sang một trạm sửa."
+    ],
+    [
+      "7 Che bộ binh quái tiếp cận",
+      "1 Bám xe phòng không",
+      "4 Đập hỏa điểm bảo vệ xe",
+      "Nếu không mở được góc → ra lệnh giữ cánh, lấy axit ép xe rời vị trí."
+    ],
+    [
+      "9 Hồi từ mép ngoài vùng nổ",
+      "7 Đẩy qua khe từng đợt thưa",
+      "1 Vòng đến nguồn bắn sau loạt đầu",
+      "Khi Titan chậm lại → thu Khuyển giữ sườn, ngừng đưa quân mới vào tâm nổ."
+    ]
+  ],
+  "T": [
+    [
+      "Đọc hướng xoay nòng",
+      "Đếm số nguồn bắn đổi từ cánh này sang cánh kia trong 4 giây. Từ hai nguồn trở lên mới coi nghi binh thành công.",
+      "Giữ 20% quân làm dự bị. Chỉ tung quân vào cánh đối diện khi có lối đi và cánh ấy thực sự giảm hỏa lực.",
+      "Địch không mắc mưu thì thu quân nhử. Khi có hai chỉ huy phụ, giao một con ghìm chân, con kia đánh nơi vừa mất người bảo vệ."
+    ],
+    [
+      "Đọc thời gian phản ứng",
+      "Đếm số lính có thể bị ảnh hưởng và thời gian quân mình cần để đến đích. Tính lại sau khi người chơi nghiên cứu kháng nhiễu.",
+      "Chỉ ra lệnh vồ khi thời gian tiếp cận cộng 0,5 giây nhỏ hơn thời gian khống chế còn lại. Quân thường phải đứng sẵn trước lúc niệm.",
+      "Địch có miễn nhiễm thì đổi sang cụm khác. Không đánh cược Bọ Nổ vào một lần choáng chưa thành công."
+    ],
+    [
+      "Đọc khoảng cách cứu viện",
+      "Ưu tiên xe gây nhiều sát thương mà đội hộ tống mất hơn 3 giây để tới điểm kéo. Kiểm tra đường ngắm trước và sau 1,2 giây báo lao.",
+      "Cự và Bọ Nổ phải ở đúng vị trí trước lúc phóng lao. Kéo xe về chỗ quân mình đang đợi, không gọi cả bầy chạy theo xe.",
+      "Nếu móc hụt hai lần ở một góc, cấm dùng góc đó một chu kỳ hồi móc. Có thể giữ móc để răn xe đang lùi."
+    ],
+    [
+      "Đọc khoảng trống sau lưng",
+      "So sánh quân giữ tiền tuyến với quân đứng cạnh pháo. Chọn nơi pháo đông nhưng ít vệ binh hoặc một lối rút đã quan sát được.",
+      "Trước khi lặn, giao lệnh có điều kiện cho nhóm giữ chân. Khi trồi mới nhận quân mới. Không được đổi điểm trồi sau khi hiện cảnh báo.",
+      "Nếu người chơi kéo đội dự bị về, coi việc phân tán hỏa lực là thành công và báo mũi trước tiến, không cố nuốt đơn vị xa."
+    ],
+    [
+      "Đọc ai sắp chết",
+      "So lượng máu còn lại với sát thương thực nhận mỗi giây trong 3 giây. Ưu tiên quân có thể sống đủ lâu để hoàn tất nhiệm vụ nhờ thêm 2.000 khiên.",
+      "Tối đa 6 mục tiêu hợp lệ trong 35 ô, khiên 8 giây. Để quân thay thế đi lệch đường rút. Không phí khiên cho Bọ Nổ sắp tự hủy.",
+      "Nếu đối thủ đổi đích liên tục, rút đội bị thương theo cặp. Không tự ý hồi lại khiên khi kỹ năng đang chờ."
+    ],
+    [
+      "Đọc tỷ lệ đánh chặn",
+      "Ghi từng loạt sáu mìn theo hướng phóng. Phân biệt quả bị bắn hạ với quả hết thời gian hoặc mất đích.",
+      "0–2 quả bị chặn cho phép mở đợt bay nếu thấy mìn lọt. 3 quả chỉ thăm dò. 4 trở lên thì giữ cánh bay. Cần hai loạt xấu liên tiếp để bỏ hẳn hướng.",
+      "Nếu cả hai hướng đều bị khóa, chuyển sang đột kích mặt đất. Chỉ thử lại sau khi đã thấy phòng không di chuyển hoặc bị hạ."
+    ],
+    [
+      "Đọc lối thoát",
+      "Chọn khu vực có ít nhất 3 lính và hai lối rút có thật. Dùng Bọ khóa một mép, giữ mép kia trống và đo hướng lính đang chạy.",
+      "Chỉ phun khi lính đi vào góc bắn. Báo 1 giây, giữ hướng trong 4 giây. Nếu không có lối ép, giữ chốt thay vì giả định lính sẽ tự chạy vào.",
+      "Sau một lần hụt, đổi phía ép. Đối thủ tản thành nhiều nhóm nhỏ thì chuyển sang chặn đường tiếp viện."
+    ],
+    [
+      "Đọc sức bền công sự",
+      "So máu trụ ở đầu và cuối 6 giây công kích. Nếu mất dưới 10% máu tối đa dù bị đánh liên tục và thấy sửa chữa, chuyển ưu tiên sang nguồn sửa.",
+      "Đánh lần lượt đội sửa, trụ ngoài rồi khe vừa mở. Chỉ thả quân nhỏ sau khi quân nặng đã tạo khoảng trống. Cập nhật theo bộ phận còn hoạt động.",
+      "Mất cơ quan tấn công thì gửi lệnh thay thế ngay, không để quân chờ một kỹ năng không còn tồn tại."
+    ]
+  ],
+  "L": [
+    [
+      "Lệnh tồn tại cho tới khi có lệnh mới",
+      "Mỗi con nhận mã chủ, số thứ tự lệnh, việc phải làm, mục tiêu, điểm giữ và nhánh dự phòng. Bị bắn, tụt máu, gặp địch gần hơn, ra ngoài bán kính, qua đợt mới hay có chỉ huy mạnh hơn đều không xóa lệnh. Không tự vệ nếu lệnh không cho phép. Choáng cưỡng bức chỉ tạm ngừng, hết choáng tiếp tục lệnh. Đổi đường tránh vật cản được phép, tự đổi nhiệm vụ bị cấm."
+    ],
+    [
+      "Khi hoàn tất hoặc không thể thực hiện",
+      "Hạ xong mục tiêu thì giữ điểm cuối và đợi, trừ khi lệnh gốc chỉ định sẵn đích kế tiếp. Mất dấu thì đến vị trí cuối từng thấy và giữ, không nhìn xuyên sương. Kẹt 2 giây thì báo chủ, tìm đường hợp lệ hoặc đứng ở điểm gần nhất an toàn. Không có bộ đếm tự hủy lệnh. Mọi nhánh thay thế chiến thuật do chủ phát thành lệnh mới có số thứ tự cao hơn."
+    ],
+    [
+      "Chủ chết hoặc rời vùng",
+      "Bán kính chỉ dùng để thu nhận quân tự do. Chủ còn sống vẫn truyền lệnh cho quân đã liên kết ngoài bán kính. Khi chết, toàn bộ quân trực thuộc kể cả ở xa bị tê liệt 2 giây. Sau đó chủ khác trong tầm có thể tiếp quản bằng lệnh mới. Nếu không có, quân tiếp tục lệnh cuối. Chủ đã chết không còn phát lệnh. Đây là thay đổi so với V36. Không nhân đôi choáng do nhiều chủ chết."
+    ],
+    [
+      "Phối hợp và chuyển quyền",
+      "Cứ 0,5 giây nhận báo cáo. Cứ 6 giây xét lại kế hoạch. Sự kiện móc trúng, hầm vỡ, chết đích hoặc hết khiên được xử lý ngay. Mỗi chủ chỉ ra lệnh cho quân mình. Một chủ khác muốn mượn quân phải được chủ cũ ra lệnh bàn giao đích danh. Phân quân tự do theo độ phù hợp, khoảng cách rồi ID. Không chia lại quân đã nhận lệnh."
+    ],
+    [
+      "Ba chỉ huy trở lên",
+      "Một con mở đợt, một con tận dụng kết quả, các con còn lại làm nhiệm vụ riêng. Ưu tiên cặp đang đánh, sau đó cặp sẵn kỹ năng. Vương chỉ đề nghị hướng tổng thể. Ví dụ Liệp móc, Bào Tử dồn mìn, Thiên Não che Liệp. Nếu móc trượt, Bào Tử không phóng vào đất trống. Chỉ huy thứ ba không được sửa lệnh của hai con kia."
+    ],
+    [
+      "Trước khi xuất hiện",
+      "Ở cuối đợt N, hệ thống chọn trước các chỉ huy hợp lệ của N+1 theo lịch V36. Mỗi chỉ huy chưa ra sân đọc báo cáo bầy cùng mặt trận. Từ cuối đợt 9 chuẩn bị đợt 10. Sơn Hoàng chỉ vào danh sách từ đợt 14. Nếu không có chỉ huy được chọn thì giữ đội hình gốc."
+    ],
+    [
+      "Thông tin được phép dùng",
+      "Lấy hai mẫu 12 giây có giao chiến gần nhất, không chồng nhau, trong đợt vừa qua. Mỗi mẫu đo mật độ trong cụm bán kính 25 ô và sát thương thực, loại sát thương thừa và thiên tai. Chỉ tính nguồn từng được phát hiện. Dùng điểm thấp hơn của hai mẫu cho từng nguy cơ. Mất một mẫu thì giữ tỷ lệ gốc. Bảng thử giả định hai mẫu giống nhau."
+    ],
+    [
+      "Phân quân theo mặt trận",
+      "Mỗi chỉ huy chấm điểm riêng. Từ 60 điểm gốc mới cộng ưu tiên cá nhân. Chọn cao nhất. Một chỉ huy có tiếng nói trọn vẹn. Hai chỉ huy góp 60% và 40%. Từ ba trở lên, chủ chính giữ 60%, các chủ còn lại chia đều 40%. Không đủ tín hiệu thì phần của chủ đó dùng đội hình gốc. Không chia sẻ dữ liệu giữa Bắc, Giữa và Nam."
+    ],
+    [
+      "Khóa danh sách",
+      "Chốt thành phần ngay trước khi tạo hàng đợi N+1. Thay loại quái trong suất có sẵn. Giữ số lượng, ổ xuất phát, hướng tiến công và lịch ra quân. Chỉ huy chết không xóa quân đã xếp. Khi đã vào trận chỉ thay mệnh lệnh. Người chơi đổi đội hình sẽ khiến quyết định cũ có thể sai."
+    ],
+    [
+      "Giới hạn thử nghiệm",
+      "Tỷ lệ chuẩn lấy ví dụ đợt 10/20. Trong game dùng tỷ lệ gốc của đợt tương ứng. Mỗi chủ dồn 65% vào các loài cơ động được chọn theo thứ tự ưu tiên 3, 2, 1, trừ khi chạm trần. 35% còn lại theo tỷ lệ gốc. Giới hạn mỗi loài phổ thông 45%, Bọ Nổ 20%, Giáp Trùng 18%, Tế Tinh 5%, Phi Thạch 4%, Tổ Mẹ 2%. Phần dư chuyển theo tỷ lệ gốc cho loài chưa chạm trần, làm tròn theo phần dư lớn nhất. Cự Thạch và Chúa Tinh Thạch dùng lịch riêng. Không bảo đảm độ khó ngang nhau chỉ nhờ giữ quân số."
+    ]
+  ],
+  "W": [
+    [
+      3,
+      9,
+      4,
+      6,
+      2,
+      8
+    ],
+    [
+      12,
+      2,
+      6,
+      3,
+      7,
+      4
+    ],
+    [
+      0,
+      10,
+      12,
+      1,
+      8,
+      3
+    ],
+    [
+      4,
+      12,
+      5,
+      9,
+      7,
+      2
+    ],
+    [
+      3,
+      6,
+      7,
+      9,
+      4,
+      12
+    ],
+    [
+      5,
+      9,
+      3,
+      7,
+      12,
+      4
+    ],
+    [
+      12,
+      3,
+      1,
+      4,
+      2,
+      6
+    ],
+    [
+      3,
+      6,
+      8,
+      12,
+      5,
+      9
+    ]
+  ],
+  "N": [
+    "Bộ binh tụ cụm",
+    "Pháo và tên lửa",
+    "Đội hình cơ giới",
+    "Cụm công sự",
+    "Phòng không",
+    "Hỏa lực diện rộng"
+  ],
+  "Z": [
+    [
+      14,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      2,
+      4,
+      0,
+      0,
+      0,
+      70,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      2,
+      0,
+      5,
+      0,
+      0,
+      0,
+      65,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      3,
+      0,
+      0,
+      4,
+      1,
+      0,
+      0,
+      70,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      2,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      3,
+      10,
+      12,
+      0
+    ],
+    [
+      3,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      7
+    ]
+  ],
+  "pairs": [
+    [
+      0,
+      1,
+      "Vương nhử viện binh đến rồi Não chờ chúng tụ lại mới gây nhiễu. Nếu chúng giữ vị trí, Não che cánh chính."
+    ],
+    [
+      0,
+      2,
+      "Vương để hở một sườn nhử xe tiến. Liệp móc xe đầu đàn. Nếu xe đứng xa, cánh vòng đánh trạm sửa."
+    ],
+    [
+      0,
+      3,
+      "Vương đánh chính diện khi đất bắt đầu rung. Địa Long đánh sau lưng. Hầm bị phá thì Vương mở đường rút ở sườn gần."
+    ],
+    [
+      0,
+      4,
+      "Vương chia hai cánh, Thiên Não cấp khiên cho cánh chịu đạn thật. Nếu đối phương đổi hướng, cánh còn lại tiến."
+    ],
+    [
+      0,
+      5,
+      "Bào Tử thử một phía. Vương giao quân bộ đánh vị trí phòng không lộ ra. Không thấy phòng không thì quân bay theo mìn."
+    ],
+    [
+      0,
+      6,
+      "Vương nhường một lối rút về khe, Hỏa Độc đón đầu. Địch không rút thì phun vào tuyến đang giữ."
+    ],
+    [
+      0,
+      7,
+      "Sơn Hoàng giữ chính diện, Vương chỉ huy đánh trạm sửa bên sườn. Khi Titan mất chân, Vương rút ngắn vòng đánh."
+    ],
+    [
+      1,
+      2,
+      "Não khóa đội sửa xe, Liệp mới móc. Nếu nhiễu trượt, Liệp chỉ chọn xe tách đàn."
+    ],
+    [
+      1,
+      3,
+      "Địa Long báo trồi, Não chặn hướng bộ binh chạy ra. Nếu có N09 kéo dài báo động, trì hoãn nhiễu đến gần lúc trồi."
+    ],
+    [
+      1,
+      4,
+      "Thiên Não che nhóm xung kích ngay trước lúc Não gây choáng. Nếu choáng hụt, dùng khiên rút quân."
+    ],
+    [
+      1,
+      5,
+      "Bào Tử phóng trước, Não canh lúc mìn sắp đến để khóa xạ thủ có thể bắn mìn. Không dùng choáng lính để vô hiệu xe phòng không."
+    ],
+    [
+      1,
+      6,
+      "Hỏa Độc vào tầm rồi Não mới niệm. Hỏa Độc bắt đầu báo phun khi choáng trúng. Nếu lính miễn nhiễm, đổi sang ép sườn."
+    ],
+    [
+      1,
+      7,
+      "Axit của Titan buộc lính tản ra. Não đợi chúng tụ lại cạnh trạm sửa kế tiếp, không gây choáng trên vùng đã trống."
+    ],
+    [
+      2,
+      3,
+      "Liệp kéo xe khỏi đội bảo vệ, Địa Long trồi giữa đội hộ tống. Móc hụt thì Địa Long chọn cụm pháo còn đứng yên."
+    ],
+    [
+      2,
+      4,
+      "Thiên Não cấp khiên cho Liệp trước khi lộ mình phóng lao. Nếu không đủ tầm khiên, Liệp chờ sau đá."
+    ],
+    [
+      2,
+      5,
+      "Móc trúng thì gửi điểm xe dừng cho Bào Tử trong 9 giây. Nếu xe sắp chết hoặc ngoài tầm, mìn chuyển sang đội cứu viện."
+    ],
+    [
+      2,
+      6,
+      "Liệp kéo xe sang bên, Hỏa Độc phun vào lính theo sau. Khi lao hụt, Hỏa Độc giữ lối tiếp cận Liệp."
+    ],
+    [
+      2,
+      7,
+      "Titan ép xe rời trận địa bằng axit. Liệp chờ xe ra khỏi góc khuất mới kéo, không kéo xe ra khỏi vùng axit khi nó còn đứng trong đó."
+    ],
+    [
+      3,
+      4,
+      "Thiên Não chỉ tiến khi Địa Long trồi và có đường bay an toàn. Nếu phòng không còn mạnh, che mũi chính diện."
+    ],
+    [
+      3,
+      5,
+      "Bào Tử gây áp lực buộc pháo đổi chỗ, Địa Long chặn điểm dừng đã quan sát. Nếu chưa thấy điểm dừng, đánh đội giữ pháo."
+    ],
+    [
+      3,
+      6,
+      "Địa Long ép quân rời vòng báo, Hỏa Độc phun ngang lối thoát. Nếu hai bên đều trống, ưu tiên cụm đông hơn."
+    ],
+    [
+      3,
+      7,
+      "Titan buộc tuyến trước giữ vị trí rồi Địa Long đánh trạm sửa. Nếu mất hầm, Địa Long trở về bảo vệ sườn Titan."
+    ],
+    [
+      4,
+      5,
+      "Mìn dò hướng phòng không. Thiên Não cho khiên Phi Thạch trước khi chúng vào hướng yếu. Nếu hai hướng đều nguy hiểm, giữ khiên cho quân bộ."
+    ],
+    [
+      4,
+      6,
+      "Thiên Não cấp khiên cho Hỏa Độc lúc bắt đầu báo phun. Khi khiên vỡ, Giáp Trùng che đường lui."
+    ],
+    [
+      4,
+      7,
+      "Thiên Não che quân hộ tống nếu Titan tự chịu được đạn. Khi Titan bị tập trung bắn, ưu tiên nó nếu đủ điều kiện nhận khiên."
+    ],
+    [
+      5,
+      6,
+      "Mìn ép lính rời chỗ nấp, Hỏa Độc đợi chúng qua góc đá. Nếu mìn bị chặn, Hỏa Độc giữ sườn pháo."
+    ],
+    [
+      5,
+      7,
+      "Titan dùng bão buộc quân phân tán. Bào Tử ngắm đội sửa ở ngoài vùng bão. Mất cơ quan phóng thì Bào Tử tự chọn đích."
+    ],
+    [
+      6,
+      7,
+      "Titan phá hỏa điểm đầu, Hỏa Độc dọn quân giữ cửa. Nếu cửa chưa mở, bảo vệ sườn Titan khỏi cận chiến."
+    ]
+  ],
+  "base": [
+    0.521,
+    0.15,
+    0.05,
+    0.06,
+    0,
+    0,
+    0.07,
+    0.055,
+    0.055,
+    0.018,
+    0.007,
+    0.014
+  ],
+  "cap": [
+    0.45,
+    0.45,
+    0.45,
+    0.45,
+    0,
+    0,
+    0.2,
+    0.18,
+    0.45,
+    0.05,
+    0.02,
+    0.04
+  ]
+}

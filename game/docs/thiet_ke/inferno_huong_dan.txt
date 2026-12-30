@@ -1,0 +1,24 @@
+ELYSION-9  /  SM-02 INFERNO  /  BẢN KỸ NĂNG
+
+Inferno_Skills.glb giữ 4 clip gốc và thêm 4 clip có lửa. Trong trình xem glTF, chọn tên bắt đầu bằng A_, S_, D_ hoặc F_. Phát một lần rồi trả về trạng thái di chuyển. Khi hủy chiêu hãy dừng bộ tính sát thương và thu các JetL0…3, JetR0…3 về tỉ lệ 0.00001. Mỗi nòng có ba lớp lửa và một lớp tàn lửa. Bật bloom nếu trình xem hỗ trợ. Đây là lửa dựng bằng lưới 3D, không tự co lại khi chạm tường.
+
+Các con số dưới đây dùng để thử cân bằng. Mỗi nhịp 0,1 giây, sát thương tính theo công của Inferno. Khung hình bắt đầu từ 0, tính theo 30 FPS của GLB, không dùng số khung hình của video. Thời gian hồi tính từ khi bắt đầu chiêu.
+
+A  SONG DIỆM   /   3,10 giây   /   hồi 8 giây
+Đi bộ và phun 6 nhịp luân phiên, bắt đầu bên trái. Từng nhịp quét vào nhóm bọ đang tràn qua khe. Tầm 4 ô, góc 24 độ, 24% công mỗi lần trúng. Thiêu đốt 25% công mỗi giây trong 2 giây. Trúng lại chỉ làm mới thời gian. Có thể đổi hướng khi bước.
+
+S  HỎA TỐC   /   2,53 giây   /   hồi 12 giây
+Chạy về điểm chỉ định. Khóa hướng chạy khi bắt đầu. Cả hai nòng phun từ khung 7 đến 69. Tầm 3 ô, góc 35 độ. Mỗi nhịp gây 16% công, trúng cả hai nòng là 20%. Giảm 25% tốc chạy của quái trong 1 giây. Dùng để thoát vây hoặc chạy tới cứu pháo binh. Dừng khi gặp vật cản. Walking và Running chạy tại chỗ, phía game cần điều khiển tịnh tiến cho A và S.
+
+D  LỐC LỬA   /   2,50 giây   /   hồi 16 giây
+Tận dụng cú xoay từ Axe_Spin_Attack. Phun hai phía từ khung 10 đến 44. Xét hai hình nón theo đầu nòng, không đánh cả vòng tròn cùng lúc. Tầm 5 ô, góc 38 độ. Mỗi nhịp gây 32% công. Quái nhỏ khựng 0,6 giây ở lần trúng đầu tiên trong chiêu. Quái lớn và Boss miễn khựng.
+
+F  PHẦN THÀNH   /   5,67 giây   /   hồi 32 giây
+Dựa trên Double_Blade_Spin. Khung 16–40 xoay mở đường, 58–119 quỳ giữ lửa, 135–151 quét kết thúc. Tầm 7 ô, góc 22 độ. Mỗi nhịp gây 34% công, hai nòng cùng trúng là 51%. Giảm giáp 20% trong 3 giây, làm mới khi trúng lại. Khóa di chuyển tự do khi đang quỳ, để hở hai sườn. D và F đã có chuyển động gốc, tránh cộng hai lần. Kiểm tra trước đường di chuyển để ngăn xuyên địa hình.
+
+TÍCH HỢP
+Skills.json chứa thông số và cửa sổ sát thương. skills.mjs là logic mẫu độc lập, chưa nối vào game. Nạp cấu hình và gọi createCast(skill, hooks) một lần cho mỗi lần sử dụng. Gọi hàm trả về bằng thời gian đã chạy của clip, tính bằng giây. Khi hủy, bỏ hàm đó. Phía game quản lý hồi chiêu, đường đi và các hàm sau.
+
+cast(muzzle, t, rangeTiles, coneDegrees) trả danh sách ID địch trong hình nón không bị chắn. Lấy vị trí và hướng +Z cục bộ của Muzzle_L hoặc Muzzle_R theo tư thế tại t, quy đổi ô sang đơn vị thế giới. coneDegrees là góc mở toàn phần. Đá và tường chặn sát thương.
+damage(id, fraction, t) lấy công nhân fraction, áp dụng giáp và kháng lửa của game.
+effect(id, type, seconds, value, t) áp dụng hiệu ứng, lọc miễn nhiễm, làm mới thay vì cộng dồn. burn tính theo công mỗi giây. slow và armorDown là tỷ lệ giảm. stagger chỉ áp dụng lên quái nhỏ.

@@ -1,0 +1,90 @@
+SM-03 PRAETOR — Hộ Vệ Tiên Phong bộ 4 kỹ năng thiên về đột phá đội hình, càn quét bầy quái và bảo vệ bộ binh. Tận dụng trực tiếp 6 hoạt ảnh hiện có của mô hình 3D.
+1. [A] Xung Phong Thiết Giáp
+Dùng khiên làm mũi nhọn xuyên thủng đội hình quái vật.
+- Hoạt ảnh: Combat_Stance → Standard_Forward_Charge → Left_Slash.
+- Phạm vi: 12 ô.
+- Hồi chiêu: 12 giây.
+- Sát thương: 250% công vật lý.
+Trình tự chuyển động
+Thời gian	Chuyển động và hiệu ứng
+0–0,3s	Hạ thấp trọng tâm, đưa khiên ra trước.
+0,3–1,5s	Lao nhanh về phía mục tiêu, khiên phát sáng xanh.
+1,5–1,8s	Húc văng quái vật trên đường di chuyển.
+1,8–2,5s	Vung kiếm chém ngang kết thúc.
+Cơ chế đặc biệt
+- Giảm 80% sát thương từ phía trước khi xung phong.
+- Hất văng quái nhỏ 3 ô, làm choáng 1,5 giây.
+- Dừng lại khi va chạm quái khổng lồ hoặc Boss.
+- Không thể xuyên qua núi đá và công trình.
+2. [S] Hoành Trảm Năng Lượng
+Chuyên tiêu diệt những đàn quái tập trung đông đúc.
+- Hoạt ảnh: Left_Slash.
+- Phạm vi: Bán kính 5 ô, góc chém 180°.
+- Hồi chiêu: 6 giây.
+- Sát thương: 320% công vật lý.
+Trình tự chuyển động
+- Xoay hông, kéo kiếm về phía sau.
+- Lưỡi kiếm chuyển từ vàng cam sang trắng nóng.
+- Vung kiếm ngang từ phải sang trái.
+- Để lại một vệt sáng hình bán nguyệt tồn tại 0,35 giây.
+- Thu kiếm về tư thế phòng thủ.
+Cơ chế đặc biệt
+- Không giới hạn số mục tiêu trong vùng chém.
+- Quái bị chém mất 25% giáp trong 4 giây.
+- Mỗi quái bị tiêu diệt giảm 0,3 giây hồi chiêu, tối đa 3 giây.
+3. [D] Xuyên Phá Lõi Giáp
+Đòn kết liễu chuyên đối phó quái đặc biệt và Boss.
+- Hoạt ảnh: Thrust_Slash.
+- Phạm vi: 4 ô.
+- Hồi chiêu: 15 giây.
+- Sát thương: 650% công vật lý.
+Trình tự chuyển động
+Giai đoạn	Động tác	Sát thương
+Chuẩn bị	Thu kiếm sát hông, khiên che ngực	—
+Đâm	Dồn trọng lượng về phía trước, đâm thẳng	250%
+Xé giáp	Xoay thân, kéo kiếm chém ngược lên	150%
+Kết thúc	Chém mạnh xuống mục tiêu	250%
+Cơ chế đặc biệt
+- Bỏ qua 70% giáp mục tiêu.
+- Phá 50% lượng khiên năng lượng hiện tại.
+- Ngắt kỹ năng đang vận sức của quái đặc biệt.
+- Nếu mục tiêu là chỉ huy bầy đàn, vô hiệu hóa khả năng ra lệnh trong 3 giây. Các quái thường vẫn tiếp tục thực hiện mệnh lệnh cuối cùng.
+4. [F] Pháo Đài Di Động
+Biến Praetor thành lá chắn sống cho toàn bộ đội hình phía sau.
+- Hoạt ảnh: Combat_Stance → Walking.
+- Thời gian duy trì: 10 giây.
+- Hồi chiêu: 35 giây.
+- Góc phòng thủ: 150° phía trước.
+Trình tự chuyển động
+- Cắm chân xuống đất, đưa khiên lên che toàn bộ thân người.
+- Những ô lục giác trên khiên lần lượt phát sáng.
+- Mở rộng trường chắn năng lượng sang hai bên, tổng chiều rộng 7 ô.
+- Tiến bước chậm rãi, giữ khiên hướng về nguồn sát thương.
+- Khi kết thúc, trường chắn thu hồi về khiên vật lý.
+Cơ chế đặc biệt
+- Giảm 90% sát thương trực diện.
+- Chặn đạn axit, gai sinh học và mìn bào tử bay.
+- Khiên có độ bền bằng 150% máu tối đa của Praetor.
+- Bộ binh phía sau có thể bắn xuyên qua khiên ra ngoài.
+- Giảm 60% tốc độ di chuyển.
+- Không thể sử dụng kiếm trong thời gian duy trì.
+- Vẫn chịu toàn bộ sát thương từ phía sau và các đòn đánh từ dưới lòng đất.
+Phối hợp kỹ năng
+Tình huống	Chuỗi kỹ năng
+Bầy quái nhỏ đông đảo	A → S
+Ám sát chỉ huy bầy đàn	A → D → S
+Bảo vệ bộ binh trước pháo axit	F
+Đột phá khe núi	F → A → S
+Đối đầu Boss	F → D → S
+Giải cứu đội hình bị bao vây	A → S → F
+Quy tắc tích hợp hoạt ảnh 3D
+Mình muốn Praetor có cảm giác thực sự nặng nề, mạnh mẽ và có quán tính khi chiến đấu.
+- Sát thương chỉ phát sinh khi lưỡi kiếm thực sự quét qua mục tiêu.
+- Hướng va chạm quyết định hướng quái bị đánh văng.
+- Kiếm để lại vệt sáng vàng cam, khiên phát ánh sáng xanh lam.
+- Camera rung nhẹ khi húc khiên hoặc chém trúng mục tiêu lớn.
+- Chuyển tiếp giữa các hoạt ảnh trong 0,12–0,2 giây để tránh giật khớp.
+- Khi không chiến đấu, chiến binh trở về tư thế Combat_Stance.
+Vai trò của Praetor là đánh mở đường, phá đội hình và che chắn cho đồng đội. Điểm yếu lớn nhất là khả năng chống quái bay, bị bao vây từ nhiều hướng và những đòn tấn công xuyên lòng đất.
+
+Các thông số trên là đề xuất cân bằng ban đầu. Một số động tác phụ như húc khiên và mở rộng trường chắn sẽ cần bổ sung chuyển động xương hoặc hiệu ứng khi tích hợp vào game.

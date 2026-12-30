@@ -1,0 +1,7 @@
+SM-01 ATLAS (yêu cầu ngày 21/12): 20.000 máu, bắn mỗi 0,3 giây 1 viên 500 sát thương.
+A Đột Kích Plasma (Run_and_Shoot): chạy tiến 6 ô, bắn 3 loạt × 3 viên, mỗi viên 130% công, tầm 12 ô, hồi 8 giây.
+S Phản Lực Thoát Hiểm (Back_Jump): bật lùi 4 ô, sóng xung kích tại chỗ cũ, 80% công bán kính 3 ô, quái thường chậm 35% trong 1,5 giây, hồi 11 giây.
+D Lựu Đạn Hủy Diệt (Crouch_Pull_and_Throw): ném xa 10 ô, nổ bán kính 4 ô, 300–460% công theo khoảng cách tới tâm, quái nhỏ choáng 1 giây, hồi 6 giây.
+F Xuyên Tuyến Diệt Giáp: thay lõi 0–2,6 giây, tích plasma 2,6–3,3 giây, khai hỏa 3,5 giây, giật lùi tới 4,27 giây; tầm 22 ô, mục tiêu đầu 1000% công, phía sau 600%, bỏ qua 60% giáp, hồi 28 giây.
+Mọi SM cùng kích cỡ, dùng chung một thẻ; thả xuống thành tổ hợp 3 chiến binh tự phối hợp.
+Số trong yêu cầu này được ưu tiên hơn số đề xuất trong Atlas_Skills.json; mốc thời gian lấy theo Atlas_Skills.json.

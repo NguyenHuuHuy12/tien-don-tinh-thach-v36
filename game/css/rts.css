@@ -1,0 +1,436 @@
+/* Bố cục RTS trong trận (ui/rts-hud.js). Mọi luật của trận nằm trong body.rts; bố cục Cổ điển chỉ dùng mấy dòng đầu. */
+.rto { display: none !important; }
+.tp { display: contents; }
+#top #wave { order: 1; }
+#top #wx { order: 2; }
+#top #call { order: 3; }
+#top #pause { order: 4; }
+#top #mute { order: 5; }
+
+body.rts {
+  --st: linear-gradient(180deg, rgba(17, 23, 33, .93), rgba(9, 13, 21, .93)); /* thép tối */
+  --or: #ff9a3c; /* vạch cam */
+  --cy: #5fe1ff; /* đang chọn */
+  --ed: #2f3d50;
+}
+body.rts .rto:not([hidden]) { display: flex !important; }
+body.rts #hud .panel { background: var(--st); border: 1px solid var(--ed); border-top: 2px solid var(--or); border-radius: 3px; box-shadow: none; }
+body.rts #hud button { border-radius: 3px; }
+body.rts #hud button.on { background: #0d4257; border-color: var(--cy); color: #eafaff; }
+body.rts #hud button:focus-visible { outline: 2px solid var(--cy); outline-offset: 0; }
+
+/* ---- thanh trên: ba cụm rời, khoảng giữa để trống cho chuột lọt xuống trận ---- */
+body.rts #hud #top { left: 6px; right: 6px; top: 6px; transform: none; display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; padding: 0; background: none; border: 0; pointer-events: none; }
+body.rts #top .tp { display: flex; align-items: center; gap: 8px; height: 40px; padding: 0 8px; pointer-events: auto; background: var(--st); border: 1px solid var(--ed); border-top: 2px solid var(--or); border-radius: 3px; white-space: nowrap; }
+body.rts .res { flex-direction: row; align-items: baseline; gap: 5px; min-width: 0; }
+body.rts .res small { font-size: 0; width: 9px; height: 9px; border-radius: 2px; background: #cdd8f5; align-self: center; transform: rotate(45deg); }
+body.rts .res:nth-child(2) small { background: #ff86b4; }
+body.rts .res:nth-child(3) small { background: #6affb0; }
+body.rts .res b { font-size: 15.5px; min-width: 3.4ch; }
+body.rts .res em { min-width: 0; font-size: 11.5px; margin-left: 4px; }
+body.rts .res .stock { display: none; }
+body.rts .res:hover .stock:not([hidden]) { display: block; position: absolute; top: 46px; margin-left: -6px; padding: 4px 9px; background: #0b1019; border: 1px solid var(--or); border-radius: 3px; font-size: 12px; z-index: 6; }
+body.rts #top #wave { display: flex; align-items: baseline; gap: 9px; min-width: 0; padding: 0; border: 0; }
+body.rts #top #wave b { font-size: 15.5px; }
+body.rts #top #wave span { font-size: 12px; }
+body.rts #top button { padding: 0 9px; height: 28px; font-size: 12.5px; min-width: 0; }
+body.rts #top #call { background: #7a3f0c; border-color: var(--or); color: #ffe7cf; font-weight: 700; }
+body.rts #top #call:disabled { background: #18202c; border-color: #2a3546; color: #93a3b8; }
+body.rts #rtBw { align-items: center; height: 24px; padding: 0 8px; border: 1px solid #ff6f86; background: #3a0f1b; color: #ffc4cf; font-weight: 700; font-size: 12px; border-radius: 3px; }
+body.rts #rtArmy { gap: 5px; align-items: center; }
+body.rts #rtArmy i { font-style: normal; color: var(--cy); font-size: 15px; }
+body.rts #rtArmy b { font-size: 14.5px; }
+body.rts #rtSpd { gap: 0; }
+body.rts #rtSpd button { border-radius: 0; margin-left: -1px; padding: 0 8px; }
+body.rts #rtSpd button[data-s="0"].on { background: #7a3f0c; border-color: var(--or); }
+body.rts #top #rtSet { font-size: 16px; padding: 0 8px; line-height: 1; }
+
+/* ---- bảng ⚙: bố cục, đồ họa, phím ---- */
+body.rts #perf { display: none; top: 52px; right: 6px; z-index: 12; width: 210px; font-size: 12px; }
+body.rts #perf.open { display: flex; }
+body.rts #perf.open > * { display: block !important; }
+body.rts #perf.open > #toggle30, body.rts #perf.open > #stress[hidden] { display: none !important; }
+body.rts #perf label { display: flex !important; justify-content: space-between; align-items: center; gap: 8px; }
+body.rts #perf button { font-size: 12px; }
+#may { white-space: pre-line; line-height: 1.35; opacity: .8; font-size: 11px; }
+#may:empty { display: none !important; }
+
+/* ---- cột trái: căn cứ, mỏ, thợ; dưới là thẻ mặt trận, rồi bảng hướng dẫn chiến dịch ---- */
+body.rts #hud #bases { left: 6px; top: 52px !important; flex-direction: row; gap: 3px; padding: 0; background: none; border: 0; pointer-events: none; }
+body.rts #hud #bases button { pointer-events: auto; padding: 0 7px; line-height: 20px; font-size: 11.5px; background: var(--st); border: 1px solid var(--ed); border-left: 3px solid var(--cy); }
+body.rts #hud #bases button.sup-1 { border-left-color: #35f0d0; }
+body.rts #hud #bases button.sup-2 { border-left-color: #ffc257; }
+body.rts #hud #bases button.hit { border-color: #ff4d6d; }
+body.rts #rtFr { position: fixed; left: 6px; top: 79px; flex-direction: column; gap: 4px; pointer-events: none; }
+#rtFr .fr { pointer-events: auto; position: relative; display: block; width: 176px; padding: 4px 8px 6px 10px; text-align: left; line-height: 1.3; font-size: 11.5px; background: var(--st); border: 1px solid var(--ed); border-left: 4px solid var(--k, #4d6a86); border-radius: 3px; color: #cfdae8; }
+/* tên dài đi với mức dài thì mức xuống dòng, không tràn khỏi thẻ */
+#rtFr .fr header { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 5px; }
+#rtFr .fr i { font-style: normal; font-size: 11px; color: #9fd9ef; white-space: nowrap; }
+#rtFr .fr[hidden] { display: none; }
+#rtFr .fr.l0, #rtFr .fr.lx { padding-top: 1px; padding-bottom: 2px; }
+#rtFr [data-send] { display: none; position: absolute; left: 100%; top: -1px; width: 26px; height: 24px; margin-left: 2px; padding: 0; font-size: 15px; background: #0d4257; border-color: var(--cy); }
+#rtFr.sel .fr:hover [data-send] { display: block; }
+@media (hover: none) { #rtFr.sel [data-send] { display: block; } }
+#rtFr .fr header b { font: 700 13px/1.25 "CP", "BV", sans-serif; color: #fff; white-space: nowrap; }
+#rtFr .fr header span { flex: 1; text-align: right; color: var(--k); font-weight: 700; font-size: 11.5px; white-space: nowrap; }
+#rtFr .fr p { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#rtFr .fr p.c { color: #ffd9b8; white-space: normal; }
+#rtFr .fr p.c::before { content: "· "; }
+#rtFr .fr em { font-style: normal; color: #ff9db2; font-weight: 700; }
+#rtFr .fr u { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: #0a0f17; text-decoration: none; }
+#rtFr .fr s { display: block; height: 100%; background: #6fe3a0; }
+#rtFr .fr s.mid { background: #ffb43a; }
+#rtFr .fr s.low { background: #ff5c7a; }
+#rtFr .fr.l0 { --k: #7fd9a4; }
+#rtFr .fr.l1 { --k: #cfe07a; }
+#rtFr .fr.l2 { --k: #ffcf5a; }
+#rtFr .fr.l3 { --k: #ff9a3c; border-color: #ff9a3c; }
+#rtFr .fr.l4 { --k: #ff5c7a; border-color: #ff5c7a; animation: rtHot .7s steps(2) infinite; }
+#rtFr .fr.lx { --k: #93a7bd; }
+#rtFr .fr:hover { border-color: var(--cy); border-left-color: var(--k); }
+@keyframes rtHot { 50% { background: #4a1020; } }
+
+/* ---- cảnh báo cạnh phải ---- */
+body.rts #rtAl { position: fixed; right: 6px; top: 52px; flex-direction: column; align-items: flex-end; gap: 4px; pointer-events: none; z-index: 3; }
+#rtAl button { pointer-events: auto; display: flex; align-items: center; gap: 7px; max-width: 290px; padding: 3px 9px; font-size: 12px; line-height: 1.35; text-align: left; background: var(--st); border: 1px solid var(--ed); border-right: 4px solid #7fd9a4; border-radius: 3px; opacity: 1; }
+#rtAl button.l1 { border-right-color: #ffcf5a; }
+#rtAl button.l2 { border-right-color: #ff9a3c; }
+#rtAl button.l3 { border-color: #ff5c7a; border-right-color: #ff5c7a; background: #35101b; }
+#rtAl i { font-style: normal; font-size: 14px; }
+#rtAl b { color: #ffcf5a; }
+body.rts:has(#sbBox:not([hidden])) #rtAl { right: 344px; }
+body.rts #sbBox { top: 52px; max-height: calc(100vh - 250px); }
+
+/* ---- bản đồ nhỏ góc dưới trái ---- */
+body.rts #hud #mini { left: 6px; right: auto; bottom: 6px; padding: 3px; }
+body.rts #mini canvas { cursor: crosshair; }
+body.rts #mini #pos30 { display: none; }
+body.rts #mbtns { right: 3px; bottom: auto; top: 3px; margin: 0; gap: 2px; }
+body.rts #hud #mbtns button { font-size: 0; width: 24px; height: 22px; padding: 0; opacity: .82; }
+body.rts #hud #mbtns button:hover { opacity: 1; }
+body.rts #mbtns #full::before { content: "⛶"; font-size: 14px; }
+body.rts #mbtns #tac::before { content: "▲"; font-size: 11px; }
+
+/* ---- giữa dưới: dòng lựa chọn và chín quân đoàn ---- */
+body.rts #rtMid { position: fixed; left: 50%; bottom: 6px; transform: translateX(-50%); flex-direction: column; align-items: center; gap: 4px; pointer-events: none; }
+body.rts #rtMid > .panel { position: static; pointer-events: auto; }
+#rtGrp { display: flex; gap: 3px; padding: 3px; }
+#rtGrp .g { position: relative; }
+#rtGrp .go { position: relative; display: flex; align-items: center; justify-content: flex-end; width: 66px; height: 46px; padding: 0 6px 4px 0; overflow: hidden; background: #111a27; }
+#rtGrp .go kbd { position: absolute; left: 3px; top: 1px; font: 700 11px "BV", sans-serif; color: var(--or); }
+#rtGrp .go img { position: absolute; left: 9px; top: 2px; width: 40px; height: 40px; }
+#rtGrp .go b { position: relative; font-size: 15px; text-shadow: 0 0 4px #000, 0 1px 2px #000; }
+#rtGrp .go u { position: absolute; left: 0; right: 0; bottom: 0; height: 4px; background: #0a0f17; }
+#rtGrp .go s { display: block; width: 0; height: 100%; background: #6fe3a0; }
+#rtGrp .go s.mid { background: #ffb43a; }
+#rtGrp .go s.low { background: #ff5c7a; }
+#rtGrp .emp .go { opacity: .62; }
+#rtGrp .on .go { border-color: var(--cy); background: #0d3344; box-shadow: inset 0 0 0 1px var(--cy); }
+#rtGrp .hit .go kbd::after { content: " ⚔"; color: #ff8a9d; }
+#rtGrp .as { display: none; position: absolute; left: 0; right: 0; bottom: 100%; margin-bottom: 5px; height: 17px; padding: 0; font-size: 11px; line-height: 15px; background: #14202e; border-color: #3a5068; }
+#rtGrp.sel .g:hover .as, #rtGrp.sel .emp .as { display: block; }
+#rtGrp .emp .as { bottom: 5px; left: 14px; right: 4px; margin: 0; height: 22px; line-height: 20px; }
+@media (hover: none) { #rtGrp.sel .as { display: block; } }
+body.rts #rtSel { display: flex; align-items: center; gap: 7px; height: 32px; padding: 0 8px; font-size: 12.5px; white-space: nowrap; max-width: min(760px, 94vw); }
+#rtSel[hidden] { display: none !important; }
+#rtSel > b { font-size: 16px; color: var(--cy); }
+#rtSel button { display: flex; align-items: center; gap: 2px; height: 26px; padding: 0 6px 0 1px; font-size: 12.5px; font-weight: 700; background: #111a27; }
+#rtSel button img { width: 26px; height: 26px; }
+#rtSel button.more { padding: 0 7px; font-weight: 400; font-size: 11.5px; }
+#rtSel em { font-style: normal; color: #93a7bd; }
+#rtSel .hp { color: #8fe8b4; }
+#rtSel .od { color: #fff; font-weight: 600; }
+#rtSel .fm { color: #bcd3ea; }
+#rtSel .mu { color: #ffb0bd; font-weight: 700; }
+#rtSel .sq { color: #cfe3f7; margin-left: -3px; }
+#rtSel .lv { color: #ffd98a; display: inline-flex; align-items: center; gap: 4px; }
+#rtCtx .fo .fb.on { color: #ffcf7a; }
+#rtCtx .fo .sn.on { color: #ff9a6b; border-color: #a8492a; background: #33180f; }
+body.rts #info { width: 210px; pointer-events: none; }
+
+/* lời chào bố cục mới, chỉ hiện lần đầu */
+#rtHello { width: min(690px, 94vw); padding: 7px 12px 8px; font-size: 12.5px; line-height: 1.4; border-left: 3px solid var(--cy); }
+#rtHello > b { font-size: 14.5px; color: #fff; }
+#rtHello ul { display: grid; grid-template-columns: 1fr 1fr; gap: 2px 22px; margin: 4px 0 7px; padding: 0 0 0 16px; }
+#rtHello li { margin: 2px 0; color: #c9d6e6; }
+#rtHello u { text-decoration: none; color: #ffcf5a; font-weight: 700; }
+#rtHello div { display: flex; gap: 6px; }
+#rtHello button { padding: 4px 12px; font-size: 12.5px; }
+#rtHello button:first-child { border-color: var(--cy); background: #0d3344; }
+
+/* ---- góc dưới phải: bảng ngữ cảnh và nút mở bảng ---- */
+body.rts #rtBR { position: fixed; right: 6px; bottom: 6px; width: 260px; flex-direction: column; gap: 4px; pointer-events: none; }
+body.rts #rtBR > .panel { position: static; pointer-events: auto; }
+#rtCtx[hidden] { display: none; }
+#rtCtx { padding: 4px; }
+#rtCtx .or { display: grid; grid-template-columns: repeat(5, 1fr); gap: 3px; }
+#rtCtx .or button { position: relative; height: 41px; padding: 0; font-size: 10.5px; line-height: 1.15; letter-spacing: -.02em; background: #131d2b; border-color: #2b3b50; white-space: nowrap; overflow: hidden; }
+#rtCtx .or i { display: block; font: 700 16px/18px "BV", sans-serif; color: var(--c); }
+#rtCtx .or em { position: absolute; right: 2px; top: 0; font: 700 9.5px/12px "BV", sans-serif; font-style: normal; color: #ffcf5a; }
+/* có số "làm được trên tổng" thì biểu tượng dạt sang trái, không chồng chữ */
+#rtCtx .or button:has(em) i { text-align: left; padding-left: 5px; }
+#rtCtx .or .cur { border-color: var(--c); box-shadow: inset 0 -3px 0 var(--c); }
+#rtCtx .fo { display: flex; gap: 3px; margin-top: 3px; }
+#rtCtx .fo button { flex: 1; height: 24px; padding: 0; font-size: 13px; line-height: 1; background: #131d2b; border-color: #2b3b50; }
+#rtCtx .fo .w { flex: 0 0 auto; padding: 0 6px; font-size: 11px; }
+#rtCtx .fo.tx .w { flex: 1 1 auto; }
+#rtCtx h4 { font: 700 13px/1.3 "CP", "BV", sans-serif; color: #fff; }
+#rtCtx .ln { margin: 1px 0 5px; font-size: 12px; line-height: 1.4; color: #c5d3e2; }
+#rtCtx .bt { display: flex; flex-wrap: wrap; gap: 3px; }
+#rtCtx .bt button { flex: 1 1 auto; padding: 4px 7px; font-size: 12px; background: #131d2b; border-color: #2b3b50; }
+#rtTools { padding: 3px; }
+#rtTools .tb, #rtTools .ac { display: flex; gap: 3px; }
+#rtTools .ac { margin-top: 3px; }
+#rtTools .tb button { flex: 1 1 auto; height: 27px; padding: 0 4px; font-size: 12px; font-weight: 700; white-space: nowrap; background: #1a2534; }
+#rtTools #acts { position: static; display: flex; flex-direction: row; gap: 3px; flex: 2.3; margin: 0; background: none; box-shadow: none; }
+#rtTools .ac button { position: relative; flex: 1 1 0; min-width: 0; height: 37px; padding: 2px 5px; font-size: 11.5px; line-height: 1.2; text-align: left; white-space: nowrap; overflow: hidden; background: #131d2b; }
+#rtTools .ac small { display: block; font-size: 10.5px; color: #9fb2c8; overflow: hidden; text-overflow: ellipsis; }
+#rtTools .ac kbd { float: right; font: 700 10px "BV", sans-serif; color: var(--or); }
+#rtTools .ac b { font-weight: 600; }
+#rtTools #clear { display: none; }
+#rtTools #strike { flex: 1.45 1 0; border-color: var(--or); }
+#rtTools #strike .cmd-mini { margin: -1px 5px 0 -3px; }
+
+/* ---- bảng mở theo nhóm: chính là thanh thẻ cũ, xếp thành lưới ---- */
+body.rts #hud #bar { display: none; left: auto; right: 6px; transform: none; width: min(620px, calc(100vw - 12px)); max-width: none; max-height: calc(100vh - 170px); flex-wrap: wrap; align-content: flex-start; gap: 4px; padding: 6px; overflow: hidden auto; z-index: 8; }
+body.rts #hud #bar.open { display: flex; }
+/* chín công trình nằm gọn một hàng */
+body.rts #hud #bar[data-p="xay"] { width: min(692px, calc(100vw - 12px)); }
+body.rts #bar #tabs { display: none; }
+body.rts #bar .rt-h { flex: 1 0 100%; display: flex; align-items: center; gap: 8px; }
+body.rts #bar .rt-h b { font: 700 15px "CP", "BV", sans-serif; }
+body.rts #bar .rt-h span { flex: 1; font-size: 11.5px; color: #93a7bd; }
+body.rts #bar .rt-h button { min-width: 0; padding: 3px 9px; font-size: 12px; }
+body.rts #bar button.unit { flex: 0 0 70px; width: 70px; min-width: 70px; }
+body.rts #bar button.unit img { width: 48px; height: 48px; }
+body.rts #bar .ugrp { margin-left: 0; }
+body.rts #bar .ugrp-empty { display: none; }
+body.rts #bar button.up { flex: 1 1 140px; }
+
+/* ---- kế hoạch lúc dừng ---- */
+body.rts #hud #rtPlan { position: fixed; left: 50%; top: 52px; transform: translateX(-50%); align-items: center; gap: 9px; height: 36px; padding: 0 8px; font-size: 12.5px; white-space: nowrap; z-index: 6; border-color: var(--or); }
+#rtPlan b { color: var(--or); font: 700 13.5px "CP", "BV", sans-serif; }
+#rtPlan button { height: 25px; padding: 0 9px; font-size: 12px; }
+#rtPlan .r { background: #0d4257; border-color: var(--cy) !important; font-weight: 700; }
+
+/* ---- bảng hướng dẫn chiến dịch: gọn, thu lại sau vài giây, bấm tiêu đề để mở ---- */
+body.rts #campObj { left: 6px; width: 268px; padding: 7px 10px 8px 11px; font-size: 12.5px; line-height: 1.42; }
+body.rts #campObj header { cursor: pointer; }
+body.rts #campObj header b { font-size: 15px; margin-top: 0; }
+body.rts #campObj header small { font-size: 11px; }
+body.rts #campObj header small::after { content: " ▾ thu gọn"; color: #93a7bd; letter-spacing: 0; text-transform: none; font-weight: 400; }
+body.rts #campObj.mini header small::after { content: " ▸ xem đủ"; }
+/* đã có nút "Xem vị trí" ở góc thì chỉ giữ mũi tên, khỏi chồng chữ */
+body.rts #campObj.mini:has(.see) header small::after { content: " ▸"; }
+body.rts #campObj .pg { margin: 4px 0 6px; }
+body.rts #campObj ul { margin-top: 6px; padding-top: 6px; }
+body.rts #campObj li { grid-template-columns: 15px 1fr; gap: 7px; }
+body.rts #campObj .see { margin-top: 6px; padding: 3px 9px; font-size: 12px; }
+body.rts #campObj .go { margin-top: 6px; }
+body.rts #campObj .buy, body.rts #campObj .hint { margin-top: 6px; padding: 4px 8px; }
+body.rts #campObj.mini { width: 236px; }
+body.rts #campObj.mini :is(.pr, .pg) { display: none; }
+body.rts #campObj.mini li span { font-size: 12px; font-weight: 500; }
+/* thu gọn: chỉ còn số bước, việc cần làm và nút xem vị trí; tên bước, gợi ý, thanh đếm có trong lúc bước mới mở đủ và khi bấm mũi tên */
+body.rts #campObj.mini { padding: 5px 8px 6px 10px; line-height: 1.34; }
+body.rts #campObj.mini :is(header b, .hint), body.rts #campObj.mini .go:not(.run):not(.ok) { display: none; }
+body.rts #campObj.mini ul { margin-top: 4px; padding-top: 0; border-top: 0; }
+body.rts #campObj.mini .see { position: absolute; top: 3px; right: 5px; margin: 0; padding: 1px 7px; font-size: 11px; }
+
+/* ---- những bảng có sẵn: nép quanh bố cục mới ---- */
+body.rts #boss { top: 52px; width: min(420px, 40vw); }
+body.rts:has(#rtPlan:not([hidden])) #boss { top: 94px; }
+body.rts #toast { top: 52px; width: min(480px, 60vw); }
+body.rts #toast div { padding: 4px 12px; font-size: 12.5px; background: rgba(9, 13, 21, .9); border-color: var(--ed); }
+body.rts #toast div.bad { border-color: #ff5c7a; }
+body.rts #ttBar { left: auto; right: 6px; bottom: 180px; max-width: 360px; }
+body.rts #mod { bottom: 130px; }
+body.rts #tip { z-index: 9; }
+
+/* ---- cỡ theo cửa sổ ---- */
+@media (max-width: 1500px) {
+  body.rts #hud #top { top: 4px; left: 4px; right: 4px; }
+  body.rts #top .tp { height: 34px; gap: 6px; padding: 0 6px; }
+  body.rts #top button { height: 24px; padding: 0 7px; }
+  body.rts #top #wave b, body.rts .res b { font-size: 14.5px; }
+  #rtGrp .go { width: 52px; height: 38px; padding-right: 5px; }
+  #rtGrp .go img { left: 8px; width: 34px; height: 34px; }
+  #rtCtx .or button { height: 34px; font-size: 10.2px; }
+  #rtCtx .or i { font-size: 14px; line-height: 16px; }
+  #rtTools .ac button { height: 33px; }
+  #rtTools .tb button { height: 24px; font-size: 11.5px; }
+  body.rts #hud #bases { top: 42px !important; }
+  body.rts #rtFr { top: 67px; }
+  body.rts #rtAl, body.rts #boss, body.rts #toast, body.rts #hud #rtPlan { top: 42px; }
+  #rtFr .fr { width: 172px; font-size: 11px; padding: 3px 6px 5px 8px; }
+  /* đang điều quân trên màn hình nhỏ: hàng nút mở bảng và kỹ năng gộp làm một */
+  #rtBR.army #rtTools { display: flex; gap: 3px; }
+  #rtBR.army #rtTools .tb button { font-size: 0; height: 28px; padding: 0 3px; }
+  #rtBR.army #rtTools .tb button::before { content: attr(data-s); font-size: 11.5px; }
+  #rtBR.army #rtTools .ac { margin: 0; flex: 1; min-width: 0; }
+  #rtBR.army #rtTools #acts { flex: 1; min-width: 0; }
+  #rtBR.army #rtTools .ac button { height: 28px; padding: 0 2px; font-size: 0; text-align: center; }
+  #rtBR.army #rtTools .ac button :is(small, kbd, b) { display: none; }
+  #rtBR.army #rtTools #strike .cmd-mini { float: none; margin: 0; width: 24px; height: 24px; }
+  #rtBR.army #rtTools #strike { flex: 1 1 0; }
+  #rtBR.army #rtTools #strike small { display: inline-block; max-width: 17px; text-overflow: clip; font-size: 10.5px; line-height: 24px; vertical-align: top; }
+  #rtBR.army #rtTools :is(#carpet, #rtAgain) { flex: 0 0 20px; padding: 0; }
+  #rtBR.army #rtTools #carpet::before { content: "✈"; font-size: 15px; }
+  #rtBR.army #rtTools #rtAgain::before { content: "↻"; font-size: 15px; }
+  body.rts #pause, body.rts #mute { font-size: 0 !important; width: 28px; padding: 0 !important; }
+  body.rts #pause::before { content: "❚❚"; font-size: 10px; }
+  body.rts #mute::before { content: "🔊"; font-size: 13px; }
+  body.rts #mute.off::before { content: "🔇"; }
+  #rtSel .fm { display: none; }
+  body.rts #rtSel { height: 28px; }
+  #rtSel button { height: 23px; }
+  #rtSel button img { width: 22px; height: 22px; }
+}
+@media (max-width: 1180px) {
+  body.rts #top #wave span { display: none; }
+  body.rts #hud #bar { width: min(560px, calc(100vw - 12px)); }
+}
+/* cửa sổ nhỏ, cảm ứng: vẫn dùng được, quân đoàn thành hai hàng */
+@media (max-width: 1000px) {
+  body.rts #hud #top { flex-wrap: wrap; justify-content: flex-start; }
+  body.rts .res em { display: none; }
+  body.rts #hud #bases { top: 80px !important; }
+  body.rts #rtFr { top: 105px; }
+  body.rts #rtAl { top: 80px; }
+  body.rts #rtMid { bottom: 154px; }
+  body.rts #rtGrp { max-width: 96vw; overflow-x: auto; }
+}
+/* điện thoại nằm ngang tự chọn RTS: chín quân đoàn nằm giữa bản đồ nhỏ và bảng công cụ, vuốt ngang để xem hết */
+@media (max-width: 1000px) and (max-height: 520px) {
+  body.rts #rtMid { left: 212px; right: 256px; bottom: 6px; transform: none; }
+  body.rts #rtMid > .panel { max-width: 100%; }
+  body.rts #campObj.mini .see { position: static; margin-top: 4px; }
+}
+
+/* ---- bảng đổi phím ---- */
+#rtKeys { z-index: 60; }
+#rtKeys[hidden] { display: none; }
+#rtKeys .card { width: min(860px, 100%); max-height: 92vh; overflow: auto; }
+#rtKeys header { display: flex; align-items: center; gap: 8px; }
+#rtKeys header h2 { flex: 1; margin: 0; }
+#rtKeys p { font-size: 13px; line-height: 1.55; }
+#rtKeys .fx { color: #d9e4f2; }
+#rtKeys .msg { min-height: 22px; margin: 6px 0; color: #ffcf5a; font-weight: 600; }
+#rtKeys .ls { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 3px 16px; }
+#rtKeys .ls div { display: grid; grid-template-columns: 1fr 96px 64px; align-items: center; gap: 8px; font-size: 13px; border-bottom: 1px solid #1d2740; padding: 2px 0; }
+#rtKeys .ls button { padding: 3px 4px; font-weight: 700; }
+#rtKeys .ls .w button { border-color: #ff9a3c; background: #4a2a0c; }
+#rtKeys .ls em { font-style: normal; color: #8f9cc4; font-size: 12px; text-align: center; }
+
+/* ---- bản đồ chiến thuật: chừa cột thẻ mặt trận, quân đoàn và bảng lệnh ---- */
+body.rts #hud #bigmap { left: 190px; right: 6px; top: 79px; transform: none; width: auto; max-height: none; padding: 6px 8px 8px; overflow: hidden; box-shadow: 0 0 0 1px #000, 0 12px 40px #000b; background: rgba(9, 13, 21, .96); z-index: 5; }
+body.rts :is(#zones30, #keys30, #land30) { display: none !important; }
+body.rts #bmTop { margin: 0 0 5px; gap: 12px; }
+body.rts #bmTop b { font-size: 14px; white-space: nowrap; }
+body.rts #bmTop span { font-size: 11.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+body.rts #bm { width: auto; height: auto; outline: 1px solid #42576c; cursor: crosshair; }
+body.rts #read30 { min-height: 0; font-size: 11.5px; line-height: 1.6; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: #a9bccf; }
+body.rts #tmBar { flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; margin-bottom: 6px; }
+#tmBar > div { display: flex; flex-wrap: wrap; gap: 3px; }
+#tmBar button { height: 26px; padding: 0 9px; font-size: 12px; white-space: nowrap; }
+#tmBar .l button { opacity: .6; }
+#tmBar .l button[aria-pressed="true"] { opacity: 1; background: #1c3444; border-color: var(--cy); }
+#tmBar i, #tmLeg i { display: inline-block; width: 9px; height: 9px; margin-right: 6px; border-radius: 2px; }
+body.rts #tmLeg { flex-wrap: wrap; gap: 0 14px; margin-top: 3px; font-size: 11px; line-height: 1.5; color: #b4c4d4; max-width: calc(100% - 270px); }
+body.rts #rtMid, body.rts #rtBR { z-index: 6; }
+/* màn kết thúc và menu tạm dừng nằm trên mọi bảng của trận */
+body.rts #end, body.rts #paused { z-index: 30; }
+@media (max-width: 1500px) {
+  body.rts #hud #bigmap { left: 182px; top: 66px; }
+}
+
+/* ---- hậu cần: yêu thích, hàng đợi, biên chế, mẫu xây (V40) ---- */
+#bar .lg { flex: 1 0 100%; font-size: 12px; color: #cfdae8; }
+body:not(.rts) #bar .lg, body:not(.rts) #bar :is(.st, .pl) { display: none; }
+#bar .lg[hidden] { display: none; }
+#lgTop .sub { display: flex; gap: 3px; }
+#bar .lg button { min-width: 0; height: 24px; padding: 0 8px; font-size: 12px; background: #131d2b; border-color: #2b3b50; white-space: nowrap; }
+#bar .lg button.on { border-color: var(--cy); background: #0d3344; }
+#lgTop .sub button { flex: 1; font-weight: 700; }
+#bar .lg button { text-align: center; }
+#lgTop .sub b { display: inline; margin-left: 5px; color: #ffcf5a; font-size: 11px; }
+#lgTop .fav { display: flex; flex-wrap: wrap; gap: 3px; align-items: center; margin-top: 4px; }
+#lgTop .fav:empty { display: none; }
+#lgTop .fav button { position: relative; display: flex; align-items: center; gap: 3px; height: 34px; padding: 0 22px 0 2px; font-weight: 600; border-color: #6a5426; }
+#lgTop .fav button.off { opacity: .6; }
+#lgTop .fav img { width: 30px; height: 30px; }
+#lgTop .fav em, #bar .lg .g { font-style: normal; color: #93a7bd; font-size: 11.5px; white-space: normal; }
+#lgTop .fav i { position: absolute; right: 2px; top: 7px; width: 18px; height: 18px; font: 700 15px/17px "BV", sans-serif; text-align: center; color: #7dffb0; background: #0c141e; border-radius: 2px; }
+body.rts #bar.m-hang > .unit[data-tab="quan"], body.rts #bar.m-hang > :is(.ugrp, .ugrp-empty), body.rts #bar.m-bc > .unit[data-tab="quan"], body.rts #bar.m-bc > :is(.ugrp, .ugrp-empty), #bar.m-hang .fav, #bar.m-bc .fav, #bar:not(.m-hang) #lgQ, #bar:not(.m-bc) #lgB { display: none; }
+#bar button.unit { position: relative; }
+#bar button.unit :is(.st, .pl) { position: absolute; top: 0; width: 20px; height: 20px; font: 13px/20px "BV", sans-serif; text-align: center; color: #5b6d82; opacity: .85; }
+#bar button.unit .st { right: 0; }
+#bar button.unit .st.on { color: #ffcf5a; }
+#bar button.unit .pl { right: 0; top: 22px; color: #7dffb0; font-size: 16px; font-weight: 700; background: rgba(9, 13, 21, .7); border-radius: 2px; }
+#bar button.unit .pl:hover, #bar button.unit .st:hover { background: #0d4257; color: #fff; }
+#bar .lg .r { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; margin: 5px 0; }
+#bar .lg .r > span:first-child:not(.g):not(.tp1) { color: #93a7bd; }
+#bar .lg .r .g { flex: 1 1 200px; }
+#bar .lg .r em { font-style: normal; margin-left: 4px; }
+#bar .lg .ic { width: 32px; height: 30px; padding: 0; }
+#bar .lg img { margin: 0; }
+#bar .lg .ic img { width: 28px; height: 28px; }
+#bar .lg p { margin: 6px 0; color: #93a7bd; }
+#lgQ .o { display: flex; align-items: center; gap: 7px; padding: 2px 4px; margin-top: 3px; background: #111a27; border-left: 3px solid var(--or); }
+#lgQ .o img { width: 26px; height: 26px; }
+#lgQ .o em { font-style: normal; color: #93a7bd; }
+#lgQ .o span { flex: 1; color: #ffd9b8; }
+#lgB .nn button:not(.sw) { width: 27px; padding: 0; font-weight: 700; }
+#lgB .nn button[data-l="take"] { width: auto; padding: 0 8px; font-weight: 400; }
+#lgB .nn .act { color: #7dffb0; box-shadow: inset 0 -3px 0 #7dffb0; }
+#lgB .sw { margin-left: auto; font-weight: 700; }
+#lgB .sw.on { border-color: #7dffb0; color: #7dffb0; background: #10321f; }
+#lgB table { width: 100%; border-collapse: collapse; }
+#lgB th { font-weight: 400; font-size: 11px; color: #93a7bd; text-align: center; }
+#lgB th:first-child { text-align: left; }
+#lgB td { padding: 1px 3px; text-align: center; border-top: 1px solid #22303f; font-size: 13px; }
+#lgB td:first-child { text-align: left; white-space: nowrap; }
+#lgB td img { display: inline-block; width: 24px; height: 24px; vertical-align: middle; margin-right: 4px; }
+#lgB .tg { white-space: nowrap; }
+#lgB .tg button, #lgB [data-l="keep"] { width: 22px; height: 21px; padding: 0; }
+#lgB .tg b { display: inline-block; min-width: 38px; }
+#lgB .mi td:last-child, #lgB .mi td:nth-child(4) { color: #ffcf5a; font-weight: 700; }
+#rtGrp .ro { position: absolute; left: 2px; bottom: 5px; z-index: 1; padding: 0 3px; font: 700 10.5px/13px "BV", sans-serif; font-style: normal; color: #7dffb0; background: rgba(6, 12, 18, .85); border-radius: 2px; cursor: pointer; }
+#rtGrp .ro.w { color: #ffcf5a; }
+#tplTop .tp1 { display: inline-flex; }
+#tplTop .tp1.on button { border-color: var(--cy); background: #0d3344; }
+#tplTop .tp1 button + button { padding: 0 6px; border-left: 0; color: #ff9db2; }
+body.rts #hud #rtTpl { position: fixed; left: 50%; top: 52px; transform: translateX(-50%); align-items: center; gap: 8px; height: 36px; padding: 0 8px; font-size: 12.5px; white-space: nowrap; z-index: 7; border-color: var(--cy); }
+body.rts #hud #rtTpl[hidden] { display: none; }
+body.rts:has(#rtPlan:not([hidden])) #hud #rtTpl { top: 92px; }
+#rtTpl b { font: 700 13.5px "CP", "BV", sans-serif; }
+#rtTpl button { height: 25px; padding: 0 9px; font-size: 12px; }
+#rtTpl .pt { background: #0d4257; border-color: var(--cy) !important; font-weight: 700; }
+#rtTpl .pt[hidden] { display: none; }
+@media (max-width: 1500px) { body.rts #hud #rtTpl { top: 42px; } body.rts:has(#rtPlan:not([hidden])) #hud #rtTpl { top: 82px; } }
+@media (max-width: 1320px) and (max-height: 740px) {
+  #rtGrp .go { width: 47px; height: 34px; }
+  #rtGrp .go img { width: 30px; height: 30px; }
+  body.rts #rtBR { width: 244px; }
+  #rtTools .tb button { padding: 0 2px; font-size: 11px; }
+  #rtCtx .or button { height: 30px; }
+  body.rts #rtSel { height: 26px; }
+  body.rts #top .tp { height: 32px; }
+  #rtCtx .or i { font-size: 13px; line-height: 14px; }
+  #rtCtx .fo button { height: 21px; }
+  #rtGrp .emp .as { height: 18px; line-height: 16px; bottom: 4px; }
+}
+
+/* bảng nhắc lần đầu nhường chỗ khi đang mở bảng quân, công trình hoặc bản đồ chiến thuật */
+body.rts #hud:has(#bar.open, #bigmap:not([hidden])) #rtHello { display: none; }
+
+/* bản đồ chiến thuật của 20 bản đồ Thử thách: ghi chú thế trận ở chỗ trống bên phải (ui/tactical-map.js) */
+body.rts #tmTt.rto:not([hidden]) { display: block !important; }
+#tmTt { position: absolute; overflow-y: auto; overscroll-behavior: contain; padding: 2px 10px 8px 14px; border-left: 1px solid rgba(140,180,210,.25); font-size: 13px; line-height: 1.45; color: #c3d0e0; }
+#tmTt h3 { margin: 0; font: 700 19px/1.25 "CP", "BV", sans-serif; color: #fff; }
+#tmTt h3 small { margin-left: 10px; font: 500 12.5px/1 "BV", sans-serif; color: #9fb2c8; }
+#tmTt h4 { margin: 10px 0 3px; font: 700 13px/1.2 "BV", sans-serif; color: #ffce7a; }
+#tmTt p { margin: 4px 0 0; }
+#tmTt ul { margin: 0; padding: 0; list-style: none; }
+#tmTt li { margin-top: 3px; }
+#tmTt li b, #tmTt p b { color: #fff; }
