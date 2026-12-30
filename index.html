@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <title>Tiền Đồn Tinh Thạch — V60.1</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-<link rel="stylesheet" href="css/fonts.css">
-<link rel="stylesheet" href="css/base.css">
-<link rel="stylesheet" href="css/map-long.css">
-<link rel="stylesheet" href="css/hud.css">
-<link rel="stylesheet" href="css/tutorial.css">
-<link rel="stylesheet" href="css/screens.css">
-<link rel="stylesheet" href="css/rts.css">
-<link rel="stylesheet" href="css/phong.css">
+<link rel="stylesheet" href="game/css/fonts.css">
+<link rel="stylesheet" href="game/css/base.css">
+<link rel="stylesheet" href="game/css/map-long.css">
+<link rel="stylesheet" href="game/css/hud.css">
+<link rel="stylesheet" href="game/css/tutorial.css">
+<link rel="stylesheet" href="game/css/screens.css">
+<link rel="stylesheet" href="game/css/rts.css">
+<link rel="stylesheet" href="game/css/phong.css">
 </head>
 <body>
 <canvas id="gl"></canvas>
@@ -126,7 +126,7 @@
       <h1 class="st-title">TIỀN ĐỒN<span>TINH THẠCH</span></h1>
       <p class="st-label">CHỌN CÁCH CHƠI</p>
       <button id="goCamp" class="st-mode camp" disabled>
-        <span class="pic" aria-hidden="true"><img src="assets/chi_huy/phao-dung.webp" alt=""><img src="assets/chi_huy/bo-dung.webp" alt=""></span>
+        <span class="pic" aria-hidden="true"><img src="game/assets/chi_huy/phao-dung.webp" alt=""><img src="game/assets/chi_huy/bo-dung.webp" alt=""></span>
         <span class="tx"><b>CHIẾN DỊCH</b><small>Hai chương, mười hai màn. Hai vị tướng hướng dẫn từng bước, hợp cho người mới.</small><em id="campCount">0/12 màn</em></span><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
       </button>
       <button id="goChal" class="st-mode chal" disabled>
@@ -281,39 +281,39 @@
   <p id="mhTip" style="font-size:12px">Nếu lỗi lặp lại: đóng bớt thẻ và phần mềm nặng, cập nhật trình điều khiển card đồ họa, hoặc chọn “nhẹ máy” ở mục Đồ họa.</p><p id="mhInfo" class="num"></p></div></div>
 
 <!-- Phim mở đầu, chiếu trong lúc tải dữ liệu bên dưới (js/intro.js, bản dựng ở tools/phim_mo_dau/). -->
-<div id="intro"><video muted playsinline autoplay preload="auto" aria-label="Phim mở đầu: con người rời Trái Đất cạn kiệt, đổ bộ xuống hành tinh tinh thạch Elysion-9 và bầy quái thức giấc"><source src="assets/phim/mo_dau.mp4" type='video/mp4; codecs="avc1.64001F"'><source src="assets/phim/mo_dau.webm" type='video/webm; codecs="vp9"'></video><div class="intro-bar"></div><div class="intro-play" aria-hidden="true">▶</div></div>
-<script src="js/intro.js"></script>
+<div id="intro"><video muted playsinline autoplay preload="auto" aria-label="Phim mở đầu: con người rời Trái Đất cạn kiệt, đổ bộ xuống hành tinh tinh thạch Elysion-9 và bầy quái thức giấc"><source src="game/assets/phim/mo_dau.mp4" type='video/mp4; codecs="avc1.64001F"'><source src="game/assets/phim/mo_dau.webm" type='video/webm; codecs="vp9"'></video><div class="intro-bar"></div><div class="intro-play" aria-hidden="true">▶</div></div>
+<script src="game/js/intro.js"></script>
 
 <!-- Dữ liệu dựng sẵn (bản đồ, mô hình 3D, nhân vật). Thứ tự nạp quan trọng, nạp trước js/game.js. -->
-<script src="data/ban_do/banDo.js"></script>
-<script src="data/ban_do/bandoV33.js"></script>
-<script src="data/ban_do/vatlieu.js"></script>
-<script src="js/mat-dat-net.js"></script>
-<script src="js/mat-dat.js"></script>
-<script src="data/mo_hinh/mohinh1.js"></script>
-<script src="data/mo_hinh/mohinh2.js"></script>
-<script src="data/mo_hinh/mohinh3.js"></script>
-<script src="data/mo_hinh/mohinh4.js"></script>
-<script src="data/mo_hinh/mohinh5.js"></script>
-<script src="data/mo_hinh/mohinh6.js"></script>
-<script src="data/mo_hinh/mohinh7.js"></script>
-<script src="data/mo_hinh/mohinh8.js"></script>
-<script src="data/mo_hinh/mohinh9.js"></script>
-<script src="data/mo_hinh/mohinh10.js"></script>
-<script src="data/mo_hinh/mohinh11.js"></script>
-<script src="data/mo_hinh/mohinh12.js"></script>
-<script src="data/mo_hinh/khuat.js"></script>
-<script src="data/nhan_vat/linh.js"></script>
-<script src="data/nhan_vat/xe.js"></script>
-<script src="data/nhan_vat/praetor.js"></script>
-<script src="data/nhan_vat/chinhUy.js"></script>
-<script src="data/nhan_vat/siQuan.js"></script>
-<script src="data/nhan_vat/inferno.js"></script>
-<script src="data/nhan_vat/atlas.js"></script>
-<script src="data/nhan_vat/thoMo.js"></script>
-<script src="data/nhan_vat/moPhu.js"></script>
+<script src="game/data/ban_do/banDo.js"></script>
+<script src="game/data/ban_do/bandoV33.js"></script>
+<script src="game/data/ban_do/vatlieu.js"></script>
+<script src="game/js/mat-dat-net.js"></script>
+<script src="game/js/mat-dat.js"></script>
+<script src="game/data/mo_hinh/mohinh1.js"></script>
+<script src="game/data/mo_hinh/mohinh2.js"></script>
+<script src="game/data/mo_hinh/mohinh3.js"></script>
+<script src="game/data/mo_hinh/mohinh4.js"></script>
+<script src="game/data/mo_hinh/mohinh5.js"></script>
+<script src="game/data/mo_hinh/mohinh6.js"></script>
+<script src="game/data/mo_hinh/mohinh7.js"></script>
+<script src="game/data/mo_hinh/mohinh8.js"></script>
+<script src="game/data/mo_hinh/mohinh9.js"></script>
+<script src="game/data/mo_hinh/mohinh10.js"></script>
+<script src="game/data/mo_hinh/mohinh11.js"></script>
+<script src="game/data/mo_hinh/mohinh12.js"></script>
+<script src="game/data/mo_hinh/khuat.js"></script>
+<script src="game/data/nhan_vat/linh.js"></script>
+<script src="game/data/nhan_vat/xe.js"></script>
+<script src="game/data/nhan_vat/praetor.js"></script>
+<script src="game/data/nhan_vat/chinhUy.js"></script>
+<script src="game/data/nhan_vat/siQuan.js"></script>
+<script src="game/data/nhan_vat/inferno.js"></script>
+<script src="game/data/nhan_vat/atlas.js"></script>
+<script src="game/data/nhan_vat/thoMo.js"></script>
+<script src="game/data/nhan_vat/moPhu.js"></script>
 
 <!-- Mã game: ghép từ src/ bằng "node tools/build.mjs". Có sẵn three.js r160 (giấy phép MIT) bên trong. -->
-<script src="js/game.js"></script>
+<script src="game/js/game.js"></script>
 </body>
 </html>
